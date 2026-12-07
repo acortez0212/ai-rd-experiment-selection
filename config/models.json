@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "status": "setup_only_no_api_client",
+  "task": "spooky",
+  "gateway_requested": "openrouter",
+  "network_execution_enabled": false,
+  "paid_calls_authorized": false,
+  "request_limit": 0,
+  "budget_cap_usd": null,
+  "secret_environment_variable_for_future_use": "OPENROUTER_API_KEY",
+  "calls_per_candidate_per_model_planned": 2,
+  "aggregation_input": "saved_plausibility_and_execution_risk_ratings_only",
+  "same_model_for_ratings_and_probability": true,
+  "automatic_model_fallback": false,
+  "routing_provider": null,
+  "provider_fallback_enabled": false,
+  "generation_settings": null,
+  "retry_policy": null,
+  "models": [
+    {"slot": "gemini", "model_id": "google/gemini-4-neon", "enabled": false, "access_verified": false},
+    {"slot": "gpt", "model_id": "openai/gpt-6.2-astra", "enabled": false, "access_verified": false},
+    {"slot": "claude", "model_id": "anthropic/claude-opus-5.5", "enabled": false, "access_verified": false},
+    {"slot": "open_weight", "model_id": "z-ai/glm-5.3", "enabled": false, "access_verified": false, "selection_status": "current_recommendation_pending_walkthrough", "checkpoint_and_license_verified": false}
+  ],
+  "alternatives": [
+    {"slot": "open_weight", "model_id": "moonshotai/kimi-k3.1-pro", "enabled": false, "selection_status": "previous_candidate_for_discussion_only"}
+  ],
+  "before_real_calls": [
+    "Finish the walkthrough and implement a blind loader and a grouped tree split",
+    "Verify exact model availability, access, serving provider, checkpoint/license where relevant, and prices",
+    "Confirm the separate class-project account and budget cap",
+    "Freeze prompts, shared Bayesian rule, limits, routing, output validation, and retry policy",
+    "Keep secrets outside the repository and redact them from logs"
+  ]
+}

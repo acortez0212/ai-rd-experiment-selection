@@ -1,0 +1,10 @@
+{
+  "fixture_only": true,
+  "model_id": "fixture/simulated-model",
+  "model_version": "fictional-v1",
+  "provider": "offline-fixture",
+  "authorship_attempt": 1,
+  "program_provenance": "Handwritten fictional stand-in for a future model-authored response. No real model authored this fixture.",
+  "structure": "improve -> plausibility; improve -> execution_risk; plausibility -> execution_risk. No hidden nodes. The extra rating-to-rating edge allows dependence conditional on improve.",
+  "meaning": "A diagnostic joint distribution over outcome and ratings; edge directions do not establish causation. The fixed baseline instead has two independent latent causes feeding separate rating channels and the improve target."
+}

@@ -1,0 +1,19 @@
+# Credentials belong outside the project.
+.env
+.env.*
+secrets/
+credentials/
+*.pem
+*.key
+
+# Independent checkout; provenance is in docs/upstream.json.
+/vendor/
+
+# Local run artifacts; retain the folder's instructions.
+/runs/*
+!/runs/README.md
+
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store

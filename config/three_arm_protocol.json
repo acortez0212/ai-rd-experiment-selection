@@ -1,0 +1,51 @@
+{
+  "protocol_version": "spooky-three-arms/1",
+  "status": "offline_fictional_proof_of_concept_only",
+  "supersedes": "The two-arm real-study description in the initial README; its original offline fixture remains a regression example.",
+  "task": "spooky",
+  "network_execution_enabled": false,
+  "paid_calls_authorized": false,
+  "request_limit": 0,
+  "real_model_ids": ["google/gemini-4-neon", "openai/gpt-6.2-astra", "anthropic/claude-opus-5.5", "z-ai/glm-5.3"],
+  "arms": {
+    "A": "Direct probability from blind proposal and actual-parent context in a fresh call; does not see ratings or program output.",
+    "B": "One reusable model-authored finite discrete Bayesian network per model for spooky, conditioned only on that model's two saved ratings.",
+    "C": "One shared fixed Bayesian baseline, conditioned on the exact same saved ratings used by B."
+  },
+  "interpretation": {
+    "B_vs_C": "Holds candidate-level ratings and inference semantics fixed; compares authored structure and CPT assumptions against the shared fixed design. Does not isolate structure from parameters or prove a benefit of a framework itself.",
+    "A_vs_B_or_C": "End-to-end comparison with different evidence representations and computation. Not a matched-information test of aggregation."
+  },
+  "authorship": {
+    "unit": "one reusable program per exact model/version for spooky, before holdout",
+    "inputs": "Common task definition, frozen rating rubric, bounded-language contract, and task-level parent-method description from development only; no holdout proposals or labels.",
+    "labeled_development_examples": false,
+    "maximum_attempts": 2,
+    "retry_policy": "First attempt plus at most one repair of validator-reported syntax/schema/coverage errors, including impossible evidence. No performance feedback, manual CPT edits, candidate-specific repairs, or selection among multiple valid programs. Freeze the first program that passes all nine evidence combinations.",
+    "on_final_failure": "Record B authorship failure for that model; no substitution by C. Report full coverage and compare matched valid rows, retaining A and C results separately."
+  },
+  "language": {
+    "version": "finite-bn-json/1",
+    "max_utf8_bytes": 65536,
+    "max_json_depth": 8,
+    "max_hidden_binary_nodes": 3,
+    "max_parents_per_node": 3,
+    "max_decimal_places": 12,
+    "allow_scientific_notation": false,
+    "dag_restrictions": "Any acyclic edges among the declared nodes; no self edges. No imposed causal direction or fixed latent-factor graph.",
+    "observed_names": ["execution_risk", "plausibility"],
+    "target_name": "improve",
+    "hidden_names_allowed": ["h0", "h1", "h2"],
+    "binary_states": ["false", "true"],
+    "rating_states": ["low", "medium", "high"],
+    "require_all_nine_evidence_pairs_positive_mass": true
+  },
+  "split": {
+    "group": "whole tree",
+    "real_manifest": null,
+    "note": "No real split or labels read in this pass. Initial inspection found three 12-candidate spooky trees; reserving one entire tree for development leaves at most 24 holdout candidates."
+  },
+  "future_call_accounting": "Two per candidate per model (fresh direct forecast A and shared B/C ratings), plus one authorship request per model and at most one repair. B/C inference adds no calls. Existing config/models.json stays disabled.",
+  "pre_holdout_freeze": ["model/version and provider", "authored spec raw and canonical checksums", "shared baseline checksum", "rubric", "authoring and per-candidate prompts", "trusted evaluator version/source checksum", "protocol", "whole-tree manifest and blind inputs", "budget, retries, exclusions and tie-breaking"],
+  "metrics": "Brier score per model/arm with failure and matched-row accounting; descriptive top-three gain/regret and common-row comparison. Ties resolved by predeclared opaque candidate ID."
+}

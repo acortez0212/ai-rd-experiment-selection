@@ -1,0 +1,124 @@
+{
+  "inspection_date": "2026-12-06",
+  "source_file": "vendor/EV-estimation/data/ideas.jsonl",
+  "source_sha256": "d7c4fabbc8ad1b1ad1a117efe3053fa3e41fdddc9441c7e9c706ab2e24ade031",
+  "all_rows": 288,
+  "source_fields": {
+    "change": [
+      "float"
+    ],
+    "change_sigma": [
+      "float"
+    ],
+    "diff": [
+      "str"
+    ],
+    "excluded_reason": [
+      "NoneType",
+      "str"
+    ],
+    "id": [
+      "str"
+    ],
+    "idea": [
+      "str"
+    ],
+    "in_main_results": [
+      "bool"
+    ],
+    "level": [
+      "int"
+    ],
+    "lower_is_better": [
+      "bool"
+    ],
+    "metric": [
+      "str"
+    ],
+    "new_score": [
+      "float"
+    ],
+    "node": [
+      "str"
+    ],
+    "parent_node": [
+      "str"
+    ],
+    "parent_score": [
+      "float"
+    ],
+    "prompted_direction": [
+      "str"
+    ],
+    "sigma": [
+      "float"
+    ],
+    "task": [
+      "str"
+    ],
+    "task_short": [
+      "str"
+    ],
+    "title": [
+      "str"
+    ],
+    "tree": [
+      "str"
+    ],
+    "writer": [
+      "str"
+    ]
+  },
+  "spooky_rows": 36,
+  "spooky_main_results_rows": 35,
+  "spooky_metric_values": [
+    "3-class log loss"
+  ],
+  "spooky_lower_is_better": [
+    true
+  ],
+  "trees": {
+    "spooky-fable": {
+      "rows": 12,
+      "main_results_rows": 12,
+      "levels": {
+        "1": 4,
+        "2": 8
+      }
+    },
+    "spooky-gpt": {
+      "rows": 12,
+      "main_results_rows": 12,
+      "levels": {
+        "1": 4,
+        "2": 8
+      }
+    },
+    "spooky-kimi": {
+      "rows": 12,
+      "main_results_rows": 11,
+      "levels": {
+        "1": 4,
+        "2": 8
+      }
+    }
+  },
+  "unique_spooky_ids": 36,
+  "duplicate_spooky_idea_text_groups": [],
+  "id_format_errors": [],
+  "missing_nonroot_parent_rows": [],
+  "parent_level_errors": [],
+  "parent_score_comparison": {
+    "nonroot_rows": 24,
+    "differences_over_1e_minus_10": 4,
+    "max_abs_difference": 0.002334081829640011
+  },
+  "max_raw_change_error": 0.0,
+  "max_normalized_change_error": 0.0,
+  "finite_scores_and_positive_sigma": true,
+  "empty_spooky_idea_rows": 0,
+  "empty_spooky_diff_rows": 0,
+  "upstream_code_executed": false,
+  "near_duplicate_review_completed": false,
+  "real_split_created": false
+}
