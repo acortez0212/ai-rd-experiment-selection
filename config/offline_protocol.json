@@ -7,7 +7,7 @@
   "mock_runs_allowed_split": "development",
   "authorship_maximum_attempts": 2,
   "authorship_policy": "First valid reusable program per model; at most one syntax/schema/zero-support-only repair. Keep valid flat/nonmonotone programs; no performance feedback or fixed-baseline substitution.",
-  "prior_information_policy": "No empirical base rates, outcomes or labeled development examples are supplied to any arm. The same explicitly provisional, subjective reference P(improve) implied by C is disclosed to A, the rating call and B authorship. B may choose its own graph and probabilities. This is symmetric information, not a requirement of equal forecasts.",
+  "prior_information_policy": "No empirical base rates, outcomes, labeled development examples or reference probabilities are supplied to any arm. A and B form their own starting belief; C's built-in prior stays inside C's frozen formula and is never shown to a model.",
   "baseline_status": "Original fixture Bayesian baseline remains provisional and uncalibrated, for offline engineering checks only. Justify and freeze real parameters before model runs.",
   "tie_policy": "Exact expectation over uniformly chosen boundary-tie subsets at k=3, identically across all arms. Report rating-bucket occupancy, merged probability ties and cutoff slots.",
   "holdout_outcome_policy": "Never decoded in preparation or any mock run. Holdout outcome export remains disabled until a separately authorized real frozen-prediction runner is built.",

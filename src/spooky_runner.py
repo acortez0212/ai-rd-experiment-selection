@@ -93,11 +93,10 @@ def run_offline(root, prepared, out_dir, provider, *, limit=5):
                       "authorship_attempt": 1, "source_sha256": frozen_sources["config/fixture_bayes.json"]}
     fixed_receipt = freeze_program(fixed_text, fixed_bindings)
     fixed = verify_frozen(fixed_text, fixed_receipt, fixed_bindings)
-    prior = sum(Fraction(row["improve_joint_mass_exact"]) for row in fixed_receipt["evidence_grid"])
-    prior_information = {"policy": "no_empirical_base_rate", "empirical_rate": None, "shared_subjective_reference_p_improve_exact": str(prior),
-                         "reference_status": "provisional uncalibrated C prior; not an observed dataset rate", "event": EVENT}
-    author_input = {"task": "spooky", "task_description": TASK, "event": EVENT, "rubric": rubric,
-                    "prior_information": prior_information, "language": language,
+    # No reference probability is given to any model: each arm forms its own starting belief.
+    # C's prior stays inside C's own frozen formula and is never shown to a model.
+    prior_information = {"policy": "none_supplied", "empirical_rate": None, "reference_probability": None}
+    author_input = {"task": "spooky", "task_description": TASK, "event": EVENT, "rubric": rubric, "language": language,
                     "json_contract": {"top_keys": ["schema_version", "task", "nodes"], "node_keys": ["name", "kind", "parents", "cpt"],
                      "parent_order": "unique lexicographic", "cpt_rows": "all parent assignments joined with |, empty string for no parents", "cpt_values": "object mapping every child state to a numeric probability; exact row sum one"},
                     "instructions": "Author one reusable program for the task, not a candidate. Return strict bounded JSON only. Never execute source text, use tools or read files. No outcomes or labeled examples are supplied."}
@@ -158,7 +157,7 @@ def run_offline(root, prepared, out_dir, provider, *, limit=5):
                 authored[model_id] = {"status": "failed", "reason": previous_error["code"], "attempts": attempt}
         for candidate in selected:
             payload = copy.deepcopy(candidate["payload"])
-            shared = {"blind_input": payload, "prior_information": prior_information}
+            shared = {"blind_input": payload}
             row = {"model_id": model_id, "served_model_id": None, "model_version": provider.version, "provider": provider.name,
                    "candidate_id": candidate["candidate_id"], "mode": "mock", "ratings": None,
                    "blind_payload_sha256": sha256(canonical(payload).encode()).hexdigest(), "arms": {}}

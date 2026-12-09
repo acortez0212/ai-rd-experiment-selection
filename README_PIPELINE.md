@@ -34,15 +34,15 @@ Prepared files:
 
 The pinned release currently yields 12 development and 24 holdout candidates, with 24 nonroot joins. The previous four paired-parent-score discrepancies remain a source-provenance caveat; preparation does not reread those numerical differences. Evaluation uses each row's recorded paired baseline rather than replacing it with its parent's earlier result.
 
-## Three arms and symmetric information
+## Three arms and shared information
 
 `src/spooky_runner.py` supplies an injectable `MockProvider` interface. The CLI permits only mock mode and development input. Requested model IDs label the experimental slots; `served_model_id` is null, provider/version are explicitly local-mock, and API-call count is zero. The four slots are not four actual model responses or independent replications.
 
 1. Each slot authors one reusable Spooky JSON program before its candidate calls. It receives the common task/rubric/language contract and prior-information policy, with no candidate or outcome. The first program covering all nine rating pairs is frozen to disk. At most one validator-only repair is allowed for malformed schema or impossible evidence. Valid flat/nonmonotone programs are retained. Exhausting authorship leaves B explicitly failed; C never substitutes for B.
-2. A fresh direct request and a fresh rating request receive exactly the same blind candidate and immediate-parent payload, along with identical prior information. Histories are empty and each provider receives a separate copy. A does not see the saved ratings or B/C predictions.
+2. A fresh direct request and a fresh rating request receive exactly the same blind candidate and immediate-parent payload, with no reference probability. Histories are empty and each provider receives a separate copy. A does not see the saved ratings or B/C predictions.
 3. The rating response is validated and **persisted before inference**. Both B and C condition on that exact saved record. C is the original fixed provisional Bayesian model, evaluated by the same exact interpreter. B/C therefore compares authored graph and CPT design under identical compressed evidence; A is the end-to-end benchmark, not a matched-information aggregation control.
 
-The explicit policy in `config/offline_protocol.json` supplies **no empirical base rate or labeled examples to any arm**. All receive the same disclosed subjective reference P(improve) implied by C: `46/125 = 0.368`. This is not an observed dataset rate. B may choose a different prior or graph; symmetric information does not force equal forecasts. The real baseline parameters are still provisional, uncalibrated fixture choices and must be justified/frozen before live inference.
+The explicit policy in `config/offline_protocol.json` supplies **no empirical base rate, labeled examples or reference probability to any arm**. An earlier version told every arm the subjective P(improve) implied by C (`46/125 = 0.368`); that was removed because it anchored A and B to C's hand-set placeholder numbers. A and B now form their own starting belief, and C's prior stays inside C's formula. The real baseline parameters are still provisional, uncalibrated fixture choices and must be justified/frozen before live inference.
 
 Runtime audit guards block sockets and subprocesses. Mock prediction also has an explicit read allowlist: its development inputs, manifest, trusted code/configuration and authored fixture only, plus its newly created artifacts. It cannot read holdout input, the private index, vendor, answer keys or expected test answers. `requests.jsonl` logs the actual development-only input envelopes; it is local and ignored by Git. No credentials or environment keys are read.
 

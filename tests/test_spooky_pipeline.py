@@ -116,6 +116,24 @@ class PipelineTests(unittest.TestCase):
         self.assertNotIn("0.123456789", report)
         self.assertIn("possible_measured_result_in_text", report)
 
+    def test_score_numbers_in_parent_source_are_masked_not_quarantined(self):
+        root = self.vendor / "data/code/spooky-fable/root/train.py"
+        root.write_text('"""Targets the historical leaderboard median (~0.42 log loss).\nUses 3-class log loss; C=0.42."""\n' + root.read_text())
+        manifest = self.prepare()
+        self.assertEqual(manifest["eligible_counts"]["development"], 2)
+        texts = [r["payload"]["parent_context"]["text"] for r in read_jsonl(self.prepared / "development.inputs.jsonl")]
+        root_text = next(t for t in texts if "PARENT_ROOT" in t)
+        self.assertIn("([SCORE] log loss)", root_text)
+        self.assertNotIn("0.42 log loss", root_text)
+        self.assertIn("3-class log loss", root_text)  # metric name is not a score
+        self.assertIn("C=0.42", root_text)  # unrelated numbers are left alone
+        report = read_json(self.prepared / "leakage_report.json")["rows"]
+        self.assertEqual(sum(r["score_replacements"] for r in report), 1)
+        altered = read_jsonl(self.prepared / "development.inputs.jsonl")[0]
+        altered["payload"]["parent_context"]["text"] += "\n# about 0.40 log loss"
+        with self.assertRaises(DataError):
+            validate_blind(altered)
+
     def test_cross_split_exact_duplicates_quarantined(self):
         self.rows[2]["idea"] = self.rows[0]["idea"]
         self.save_source()
@@ -160,21 +178,24 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(outcome["new_log_loss"], "0.6")
         self.assertEqual(run["split"], "development")
 
-    def test_identical_payloads_symmetric_prior_and_independent_calls(self):
+    def test_identical_payloads_no_reference_probability_and_independent_calls(self):
         manifest = self.run_mock()
         requests = read_jsonl(self.run / "requests.jsonl")
         self.assertEqual(manifest["api_calls"], 0)
         self.assertEqual(manifest["provider_calls"], 4 + 4 * 2 * 2)
-        self.assertEqual(manifest["prior_information"]["shared_subjective_reference_p_improve_exact"], "46/125")
+        self.assertEqual(manifest["prior_information"], {"policy": "none_supplied", "empirical_rate": None, "reference_probability": None})
         self.assertTrue(all(r["history"] == [] and r["served_model_id"] is None for r in requests))
+        for request in requests:
+            # C's built-in prior (46/125 = 0.368) must never reach a model, in any form.
+            self.assertNotIn("prior_information", request["model_input"])
+            text = json.dumps(request["model_input"])
+            for leaked in ("46/125", "0.368"):
+                self.assertNotIn(leaked, text)
         for model in manifest["model_ids"]:
-            author = next(r for r in requests if r["kind"] == "author" and r["model_id"] == model)
             for cid in manifest["candidate_ids"]:
                 direct = next(r for r in requests if r["kind"] == "direct" and r["model_id"] == model and r["candidate_id"] == cid)
                 rating = next(r for r in requests if r["kind"] == "ratings" and r["model_id"] == model and r["candidate_id"] == cid)
                 self.assertEqual(direct["model_input"]["blind_input"], rating["model_input"]["blind_input"])
-                self.assertEqual(direct["model_input"]["prior_information"], rating["model_input"]["prior_information"])
-                self.assertEqual(direct["model_input"]["prior_information"], author["model_input"]["prior_information"])
         for row in read_jsonl(self.run / "predictions.jsonl"):
             self.assertEqual(row["arms"]["B"]["trace"]["evidence"], row["arms"]["C"]["trace"]["evidence"])
             self.assertEqual(row["ratings"], row["arms"]["B"]["trace"]["evidence"])

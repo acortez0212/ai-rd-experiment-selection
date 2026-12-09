@@ -179,6 +179,13 @@ def validate_joins(rows):
 FORBIDDEN_FIELD = re.compile(r"\b(?:parent_score|new_score|change_sigma|prompted_direction|in_main_results|excluded_reason)\b", re.I)
 MEASURED = re.compile(r"(?:\b(?:achieved|obtained|scored|measured)\b[^\n]{0,65}\b\d+(?:\.\d+)?|\b(?:log[ _-]?loss|auc|after[ _-]?score|before[ _-]?score)\s*(?:=|:|was|of)\s*[+-]?\d+(?:\.\d+)?)", re.I)
 INTENT = re.compile(r"\b(?:prompted|instructed|asked)\s+to\s+(?:improve|worsen)|\b(?:deliberately|intentionally)\s+(?:worsen|harm|degrade)", re.I)
+# A number written just before the metric name, e.g. the baseline docstring's "(~0.42 log loss)".
+SCORE_MENTION = re.compile(r"[~≈]?\s?[+-]?\d+(?:\.\d+)?(?=\s*log[ _-]?loss\b)", re.I)
+
+
+def mask_scores(text):
+    """Replace numbers stated as a log-loss value with [SCORE]; the metric name itself is kept."""
+    return SCORE_MENTION.subn("[SCORE]", text)
 
 
 def sanitize(text, identities):
@@ -211,6 +218,7 @@ def validate_blind(record):
         require(type(text) is str and bool(text.strip()), "empty blind evidence")
         _, _, flags = sanitize(text, ())
         require(not flags, "possible leakage in blind text")
+        require(SCORE_MENTION.search(text) is None, "unmasked score in blind text")
 
 
 def prepare(vendor, out_dir, expected_sha256, *, salt=None):
@@ -248,13 +256,16 @@ def prepare(vendor, out_dir, expected_sha256, *, salt=None):
             if not parent_text.strip():
                 flags.append("empty_parent_source")
             parent_hashes[f"{row['tree']}/{row['parent_node']}"] = sha256(parent_bytes).hexdigest()
-        clean, replacements = {}, 0
+        clean, replacements, score_replacements = {}, 0, 0
         for key, text in (("title", row["title"]), ("idea", row["idea"]), ("parent", parent_text)):
             clean[key], count, findings = sanitize(text, identities)
+            clean[key], scores = mask_scores(clean[key])
             replacements += count
+            score_replacements += scores
             flags.extend(findings)
         mapping.append({k: row[k] for k in ("id", "tree", "node", "parent_node", "level")} | {"candidate_id": candidate_id, "split": split, "eligible": not flags})
-        reports.append({"candidate_id": candidate_id, "split": split, "identity_replacements": replacements, "quarantined": bool(flags), "reason_codes": sorted(set(flags))})
+        reports.append({"candidate_id": candidate_id, "split": split, "identity_replacements": replacements, "score_replacements": score_replacements,
+                        "quarantined": bool(flags), "reason_codes": sorted(set(flags))})
         if not flags:
             blind = {"candidate_id": candidate_id, "payload": {"task": "spooky", "task_description": TASK, "event": EVENT,
                      "proposal": {"title": clean["title"], "idea": clean["idea"]},
