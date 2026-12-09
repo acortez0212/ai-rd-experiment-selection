@@ -31,11 +31,12 @@
   },
   "models": [
     {"slot": "gemini", "model_id": "google/gemini-4-neon", "enabled": false, "access_verified": true},
-    {"slot": "gpt", "model_id": "openai/gpt-6.2-astra", "enabled": false, "access_verified": true},
+    {"slot": "gpt", "model_id": "openai/gpt-6.2-sol", "enabled": false, "access_verified": false},
     {"slot": "claude", "model_id": "anthropic/claude-opus-5.5", "enabled": false, "access_verified": true},
     {"slot": "open_weight", "model_id": "z-ai/glm-5.3", "enabled": false, "access_verified": true, "selection_status": "confirmed_catalog_verified", "checkpoint_and_license_verified": false}
   ],
   "alternatives": [
+    {"slot": "gpt", "model_id": "openai/gpt-6.2-astra", "enabled": false, "selection_status": "previous_higher_cost_candidate_replaced_by_sol"},
     {"slot": "open_weight", "model_id": "moonshotai/kimi-k3.1-pro", "enabled": false, "selection_status": "previous_candidate_for_discussion_only"}
   ],
   "before_real_calls": [

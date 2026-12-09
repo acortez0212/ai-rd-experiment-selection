@@ -6,7 +6,7 @@
   "network_execution_enabled": false,
   "paid_calls_authorized": false,
   "request_limit": 0,
-  "real_model_ids": ["google/gemini-4-neon", "openai/gpt-6.2-astra", "anthropic/claude-opus-5.5", "z-ai/glm-5.3"],
+  "real_model_ids": ["google/gemini-4-neon", "openai/gpt-6.2-sol", "anthropic/claude-opus-5.5", "z-ai/glm-5.3"],
   "arms": {
     "A": "Direct probability from blind proposal and actual-parent context in a fresh call; does not see ratings or program output.",
     "B": "One reusable model-authored finite discrete Bayesian network per model for spooky, conditioned only on that model's two saved ratings.",

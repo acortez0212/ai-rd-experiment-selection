@@ -77,6 +77,7 @@ Finalized study decisions (recorded in `config/offline_protocol.json`, `config/m
 - **Primary evaluation cohort:** all 24 holdout candidates (`spooky-gpt` + `spooky-kimi`), with `spooky-fable` (12) as the development pilot split.
 - **Parent context:** full immediate-parent `train.py` as inert plain text, with no candidate implementation diff.
 - **Arm C baseline:** `config/arm_c_baseline_v1.json` (implied prior `8/25 = 0.320`), chosen a priori without inspecting outcomes.
+- **Models & settings:** `google/gemini-4-neon`, `openai/gpt-6.2-sol`, `anthropic/claude-opus-5.5`, `z-ai/glm-5.3` at `reasoning_effort: "high"`, `temperature: null` (omitted), `max_tokens: 16384`.
 - **Budget & caching:** hard budget cap of $30 (`budget_cap_usd: 30`), prompt caching disabled (`prompt_caching_enabled: false`).
 - **Outcome reveal policy (5B):** `spooky-fable` may inspect development outcomes during the real dev pilot (making `spooky-fable` strictly development, not an untouched headline cohort), while all 24 holdout outcomes remain strictly sealed until the complete `4 models x 24 candidates x 3 arms` holdout prediction grid is frozen and verified.
 
