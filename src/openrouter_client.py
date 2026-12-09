@@ -8,6 +8,7 @@ from decimal import Decimal
 from hashlib import sha256
 import json
 import os
+from pathlib import Path
 import re
 import time
 import urllib.error
@@ -42,6 +43,27 @@ def redact_secrets(text, secret=None):
     for pattern in _SECRET_PATTERNS:
         cleaned = pattern.sub("[REDACTED]", cleaned)
     return cleaned
+
+
+def _load_key_from_env_or_dotenv(env_var, dotenv_path=None):
+    value = os.environ.get(env_var, "")
+    if value and value.strip():
+        return value.strip()
+    path = Path(dotenv_path) if dotenv_path is not None else Path(__file__).resolve().parents[1] / ".env"
+    if path.is_file():
+        for raw_line in path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            if line.startswith("export "):
+                line = line[len("export "):].strip()
+            k, v = line.split("=", 1)
+            if k.strip() == env_var:
+                v = v.strip()
+                if len(v) >= 2 and v[0] == v[-1] and v[0] in ("'", '"'):
+                    v = v[1:-1]
+                return v.strip()
+    return ""
 
 
 def _validate_openrouter_url(url):
@@ -109,7 +131,9 @@ def _extract_content(body):
     choices = body.get("choices")
     if not isinstance(choices, list) or not choices:
         raise TransportError("OpenRouter response missing choices")
-    message = choices[0].get("message")
+    choice = choices[0]
+    finish_reason = choice.get("finish_reason")
+    message = choice.get("message")
     if not isinstance(message, dict):
         raise TransportError("OpenRouter response missing message")
     content = message.get("content")
@@ -117,8 +141,8 @@ def _extract_content(body):
         parts = [item.get("text", "") for item in content if isinstance(item, dict) and item.get("type") == "text"]
         content = "".join(parts)
     if not isinstance(content, str) or not content.strip():
-        raise TransportError("OpenRouter response returned empty content")
-    return content
+        raise TransportError(f"OpenRouter response returned empty content (finish_reason={finish_reason})")
+    return content, finish_reason
 
 
 def _extract_usage(body):
@@ -167,8 +191,8 @@ class OpenRouterProvider:
         budget = config.get("budget_cap_usd")
         require(type(budget) in (int, float) and budget > 0, "budget_cap_usd must be positive for live runs")
         env_var = config.get("secret_environment_variable_for_future_use") or "OPENROUTER_API_KEY"
-        key = api_key if api_key is not None else os.environ.get(env_var, "")
-        require(type(key) is str and bool(key.strip()), f"missing API key in environment variable {env_var}")
+        key = api_key if api_key is not None else _load_key_from_env_or_dotenv(env_var)
+        require(type(key) is str and bool(key.strip()), f"missing API key in environment or .env ({env_var})")
 
         self._api_key = key.strip()
         self.prompts = prompts
@@ -178,7 +202,7 @@ class OpenRouterProvider:
         gen = config.get("generation_settings") or {}
         retry = config.get("retry_policy") or {}
         self.temperature = gen.get("temperature")
-        self.max_tokens = int(gen.get("max_tokens", 16384))
+        self.max_tokens = int(gen.get("max_tokens", 32768))
         self.reasoning_effort = gen.get("reasoning_effort")
         self.timeout_seconds = float(gen.get("timeout_seconds", 300))
         self.max_transport_retries = int(retry.get("max_transport_retries", 2))
@@ -265,14 +289,24 @@ class OpenRouterProvider:
                 if status != 200:
                     raise TransportError(redact_secrets(f"OpenRouter HTTP {status}: {raw_body[:240]}", self._api_key))
                 body = loads(raw_body)
-                content = _extract_content(body)
                 usage = _extract_usage(body)
+                try:
+                    content, finish_reason = _extract_content(body)
+                except TransportError as exc:
+                    self.requests_made += 1
+                    self._record_usage(model_id, usage)
+                    last_error = str(exc)
+                    if attempt < self.max_transport_retries and self.requests_made < self.request_limit and self.total_cost_usd < self.budget_cap_usd:
+                        self._sleep(self.backoff_initial * (self.backoff_multiplier ** attempt))
+                        continue
+                    raise
                 self.requests_made += 1
                 self._record_usage(model_id, usage)
                 meta = {
                     "served_model_id": body.get("model") or model_id,
                     "serving_provider": body.get("provider"),
                     "generation_id": body.get("id"),
+                    "finish_reason": finish_reason,
                     "http_status": status,
                     "transport_attempts": attempts,
                     "latency_ms": latency_ms,
@@ -310,7 +344,7 @@ def check_openrouter_models(config, *, api_key=None, opener=None):
     """Read-only $0 metadata lookup of the 4 configured models on OpenRouter."""
     _validate_openrouter_url(MODELS_URL)
     env_var = config.get("secret_environment_variable_for_future_use") or "OPENROUTER_API_KEY"
-    key = api_key if api_key is not None else os.environ.get(env_var, "")
+    key = api_key if api_key is not None else _load_key_from_env_or_dotenv(env_var)
     headers = {"Accept": "application/json"}
     if key and key.strip():
         headers["Authorization"] = f"Bearer {key.strip()}"

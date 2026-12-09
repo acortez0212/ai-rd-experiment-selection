@@ -310,6 +310,7 @@ def run_live(root, prepared, out_dir, provider, *, split="development", limit=No
                 "served_model_id": meta.get("served_model_id"),
                 "serving_provider": meta.get("serving_provider"),
                 "generation_id": meta.get("generation_id"),
+                "finish_reason": meta.get("finish_reason"),
                 "http_status": meta.get("http_status"),
                 "transport_attempts": meta.get("transport_attempts"),
                 "latency_ms": meta.get("latency_ms"),

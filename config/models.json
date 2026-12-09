@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "setup_only_no_api_client",
+  "status": "study1_complete_disabled_by_default",
   "task": "spooky",
   "gateway_requested": "openrouter",
   "network_execution_enabled": false,
@@ -17,7 +17,7 @@
   "provider_fallback_enabled": false,
   "generation_settings": {
     "temperature": null,
-    "max_tokens": 16384,
+    "max_tokens": 65536,
     "reasoning_effort": "high",
     "timeout_seconds": 300
   },
@@ -31,7 +31,7 @@
   },
   "models": [
     {"slot": "gemini", "model_id": "google/gemini-4-neon", "enabled": false, "access_verified": true},
-    {"slot": "gpt", "model_id": "openai/gpt-6.2-sol", "enabled": false, "access_verified": false},
+    {"slot": "gpt", "model_id": "openai/gpt-6.2-sol", "enabled": false, "access_verified": true},
     {"slot": "claude", "model_id": "anthropic/claude-opus-5.5", "enabled": false, "access_verified": true},
     {"slot": "open_weight", "model_id": "z-ai/glm-5.3", "enabled": false, "access_verified": true, "selection_status": "confirmed_catalog_verified", "checkpoint_and_license_verified": false}
   ],

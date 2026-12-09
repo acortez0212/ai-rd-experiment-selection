@@ -139,7 +139,7 @@ class LivePipelineTests(unittest.TestCase):
         self.assertEqual(sent["provider"], {"allow_fallbacks": False, "require_parameters": True})
         self.assertNotIn("temperature", sent)
         self.assertNotIn("usage", sent)
-        self.assertEqual(sent["max_tokens"], 16384)
+        self.assertEqual(sent["max_tokens"], 65536)
         self.assertEqual(sent["reasoning"], {"effort": "high"})
         self.assertNotIn("cache_control", json.dumps(sent))
         self.assertNotIn("8/25", json.dumps(sent))
