@@ -123,11 +123,17 @@ def _extract_content(body):
 
 def _extract_usage(body):
     usage = body.get("usage") if isinstance(body.get("usage"), dict) else {}
-    details = usage.get("completion_tokens_details") if isinstance(usage.get("completion_tokens_details"), dict) else {}
+    comp_details = usage.get("completion_tokens_details") if isinstance(usage.get("completion_tokens_details"), dict) else {}
+    out_details = usage.get("output_tokens_details") if isinstance(usage.get("output_tokens_details"), dict) else {}
     prompt_tokens = int(usage.get("prompt_tokens") or 0)
     completion_tokens = int(usage.get("completion_tokens") or 0)
     total_tokens = int(usage.get("total_tokens") or (prompt_tokens + completion_tokens))
-    reasoning_tokens = int(details.get("reasoning_tokens") or usage.get("reasoning_tokens") or 0)
+    reasoning_tokens = int(
+        comp_details.get("reasoning_tokens")
+        or out_details.get("reasoning_tokens")
+        or usage.get("reasoning_tokens")
+        or 0
+    )
     raw_cost = usage.get("cost")
     cost_reported = raw_cost is not None
     cost_usd = Decimal(str(raw_cost)) if cost_reported else Decimal("0")
@@ -171,10 +177,10 @@ class OpenRouterProvider:
         self.routing_provider = config.get("routing_provider")
         gen = config.get("generation_settings") or {}
         retry = config.get("retry_policy") or {}
-        self.temperature = gen.get("temperature", 0)
-        self.max_tokens = int(gen.get("max_tokens", 4096))
+        self.temperature = gen.get("temperature")
+        self.max_tokens = int(gen.get("max_tokens", 16384))
         self.reasoning_effort = gen.get("reasoning_effort")
-        self.timeout_seconds = float(gen.get("timeout_seconds", 120))
+        self.timeout_seconds = float(gen.get("timeout_seconds", 300))
         self.max_transport_retries = int(retry.get("max_transport_retries", 2))
         self.backoff_initial = float(retry.get("backoff_initial_seconds", 2.0))
         self.backoff_multiplier = float(retry.get("backoff_multiplier", 2.0))
@@ -225,11 +231,11 @@ class OpenRouterProvider:
         payload = {
             "model": model_id,
             "messages": messages,
-            "temperature": self.temperature,
             "max_tokens": self.max_tokens,
-            "provider": {"allow_fallbacks": False},
-            "usage": {"include": True},
+            "provider": {"allow_fallbacks": False, "require_parameters": True},
         }
+        if self.temperature is not None:
+            payload["temperature"] = self.temperature
         if self.routing_provider:
             payload["provider"]["order"] = [self.routing_provider]
         if self.reasoning_effort:
@@ -330,5 +336,6 @@ def check_openrouter_models(config, *, api_key=None, opener=None):
             "context_length": found.get("context_length") if found else None,
             "prompt_price_per_token": pricing.get("prompt"),
             "completion_price_per_token": pricing.get("completion"),
+            "supported_parameters": found.get("supported_parameters") if found else None,
         })
     return {"checked_endpoint": MODELS_URL, "paid_calls": 0, "models": report}

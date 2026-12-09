@@ -136,8 +136,10 @@ class LivePipelineTests(unittest.TestCase):
         self.assertEqual(meta["reasoning_tokens"], 220)
         self.assertEqual(meta["cost_usd"], "0.04")
         sent = calls[0]["payload"]
-        self.assertEqual(sent["provider"], {"allow_fallbacks": False})
-        self.assertEqual(sent["usage"], {"include": True})
+        self.assertEqual(sent["provider"], {"allow_fallbacks": False, "require_parameters": True})
+        self.assertNotIn("temperature", sent)
+        self.assertNotIn("usage", sent)
+        self.assertEqual(sent["max_tokens"], 16384)
         self.assertEqual(sent["reasoning"], {"effort": "medium"})
         self.assertNotIn("cache_control", json.dumps(sent))
         self.assertNotIn("8/25", json.dumps(sent))
@@ -176,13 +178,15 @@ class LivePipelineTests(unittest.TestCase):
         cfg = read_json(ROOT / "config/models.json")
         fake_catalog = {
             "data": [
-                {"id": m["model_id"], "context_length": 200000, "pricing": {"prompt": "0.000003", "completion": "0.000015"}}
+                {"id": m["model_id"], "context_length": 200000,
+                 "pricing": {"prompt": "0.000003", "completion": "0.000015"},
+                 "supported_parameters": ["max_tokens", "reasoning"]}
                 for m in cfg["models"]
             ]
         }
         result = check_openrouter_models(cfg, opener=lambda req, t: (200, json.dumps(fake_catalog)))
         self.assertEqual(result["paid_calls"], 0)
-        self.assertTrue(all(m["available_on_openrouter"] for m in result["models"]))
+        self.assertTrue(all(m["available_on_openrouter"] and "reasoning" in m["supported_parameters"] for m in result["models"]))
 
     def test_live_holdout_rejects_partial_limit_and_gates_reveal_until_complete(self):
         cfg = read_json(self.root / "config/models.json")

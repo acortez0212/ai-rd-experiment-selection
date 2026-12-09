@@ -16,10 +16,10 @@
   "routing_provider": null,
   "provider_fallback_enabled": false,
   "generation_settings": {
-    "temperature": 0,
-    "max_tokens": 4096,
+    "temperature": null,
+    "max_tokens": 16384,
     "reasoning_effort": "medium",
-    "timeout_seconds": 120
+    "timeout_seconds": 300
   },
   "retry_policy": {
     "max_transport_retries": 2,
