@@ -19,7 +19,7 @@ We evaluate four models (`google/gemini-4-neon`, `openai/gpt-6.2-sol`, `anthropi
 
 Empirical holdout improvement rate: **10 / 24 (41.7%)** overall; **8 / 12 (66.7%)** on `prompted_direction == improve`. Total holdout spend: **$13.62** (204 API calls).
 
-![Study 1 Holdout Brier Score](docs/figures/study1_brier_comparison.svg)
+![Study 1 Holdout Forecasting Skill (Brier Skill Score, Higher Is Better)](docs/figures/study1_brier_comparison.svg)
 
 | Model | Matched `n` | Arm A Brier | Arm B Brier | Arm C Brier | Common `n=18` Arm A | Arm A Regret@3 | Arm B & C Regret@3 | Spend |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -42,7 +42,7 @@ Empirical holdout improvement rate: **10 / 24 (41.7%)** overall; **8 / 12 (66.7%
 
 Empirical improvement rates: **5 / 8 (62.5%)** on Level 1; **5 / 16 (31.2%)** on unseen Level 2. Raising `max_tokens` to `65536` yielded **100% coverage (`16/16` Level 2, `24/24` total)** across all three closed frontier models.
 
-![Study 2 Unseen Level-2 Brier Comparison](docs/figures/study2_level2_brier.svg)
+![Study 2 Unseen Level-2 Forecasting Skill (Brier Skill Score, Higher Is Better)](docs/figures/study2_level2_brier.svg)
 
 | Model | Coverage (L2) | **A1** Direct (0-shot) | **A2** Direct (+L1 hist) | **B1** Static $M_0$ | **B2** Revised $M_4$ | **A2 Regret@3** | **B1 / B2 Regret@3** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
