@@ -83,14 +83,14 @@ def run_offline(root, prepared, out_dir, provider, *, limit=5):
     model_ids = [m["model_id"] for m in config["models"]]
     require(len(model_ids) == len(set(model_ids)) == 4, "expected four distinct configured models")
     frozen_sources = {name: checksum(root / name) for name in (
-        "config/models.json", "config/fixture_bayes.json", "config/rating_rubric_v1.json",
+        "config/models.json", "config/arm_c_baseline_v1.json", "config/rating_rubric_v1.json",
         "config/three_arm_protocol.json", "config/offline_protocol.json", "src/finite_bn.py",
         "src/spooky_data.py", "src/spooky_eval.py", "src/spooky_runner.py", "spooky.py")}
     common = {"fixture_only": True, "rubric_sha256": frozen_sources["config/rating_rubric_v1.json"],
               "protocol_sha256": frozen_sources["config/offline_protocol.json"], "evaluator_sha256": frozen_sources["src/finite_bn.py"]}
-    fixed_text = fixed_baseline_spec((root / "config/fixture_bayes.json").read_text())
-    fixed_bindings = {**common, "model_id": "shared-fixed-baseline", "model_version": "provisional-fixture/1", "provider": "trusted-local",
-                      "authorship_attempt": 1, "source_sha256": frozen_sources["config/fixture_bayes.json"]}
+    fixed_text = fixed_baseline_spec((root / "config/arm_c_baseline_v1.json").read_text())
+    fixed_bindings = {**common, "model_id": "shared-fixed-baseline", "model_version": "arm-c-baseline/1", "provider": "trusted-local",
+                      "authorship_attempt": 1, "source_sha256": frozen_sources["config/arm_c_baseline_v1.json"]}
     fixed_receipt = freeze_program(fixed_text, fixed_bindings)
     fixed = verify_frozen(fixed_text, fixed_receipt, fixed_bindings)
     # No reference probability is given to any model: each arm forms its own starting belief.
@@ -208,7 +208,7 @@ def verify_run(run_dir):
     manifest = read_json(run_dir / "run_manifest.json")
     require(manifest["version"] == VERSION and manifest["mode"] == "mock" and manifest["split"] == "development", "unsupported offline run")
     root = Path(__file__).resolve().parents[1]
-    expected_sources = {"config/models.json", "config/fixture_bayes.json", "config/rating_rubric_v1.json", "config/three_arm_protocol.json",
+    expected_sources = {"config/models.json", "config/arm_c_baseline_v1.json", "config/rating_rubric_v1.json", "config/three_arm_protocol.json",
                         "config/offline_protocol.json", "src/finite_bn.py", "src/spooky_data.py", "src/spooky_eval.py", "src/spooky_runner.py", "spooky.py"}
     require(set(manifest["source_sha256"]) == expected_sources, "invalid frozen source inventory")
     for name in expected_sources:
@@ -226,8 +226,8 @@ def verify_run(run_dir):
     common = {"fixture_only": True, "rubric_sha256": manifest["source_sha256"]["config/rating_rubric_v1.json"],
               "protocol_sha256": manifest["source_sha256"]["config/offline_protocol.json"], "evaluator_sha256": manifest["source_sha256"]["src/finite_bn.py"]}
     require(checksum(Path(__file__).with_name("finite_bn.py")) == common["evaluator_sha256"], "trusted interpreter changed since freeze")
-    fixed_bindings = {**common, "model_id": "shared-fixed-baseline", "model_version": "provisional-fixture/1", "provider": "trusted-local",
-                      "authorship_attempt": 1, "source_sha256": manifest["source_sha256"]["config/fixture_bayes.json"]}
+    fixed_bindings = {**common, "model_id": "shared-fixed-baseline", "model_version": "arm-c-baseline/1", "provider": "trusted-local",
+                      "authorship_attempt": 1, "source_sha256": manifest["source_sha256"]["config/arm_c_baseline_v1.json"]}
     verify_frozen(fixed["spec"], fixed["receipt"], fixed_bindings)
     for index, model_id in enumerate(manifest["model_ids"]):
         if manifest["authorship"][model_id]["status"] == "ok":

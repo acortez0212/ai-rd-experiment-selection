@@ -22,7 +22,7 @@ def offline_guard(command, prepared=None, out_dir=None):
     prepared = Path(prepared).resolve() if prepared else None
     vendor = (ROOT / "vendor").resolve()
     allowed = {(ROOT / name).resolve() for name in (
-        "config/models.json", "config/fixture_bayes.json", "config/rating_rubric_v1.json", "config/three_arm_protocol.json", "config/offline_protocol.json",
+        "config/models.json", "config/arm_c_baseline_v1.json", "config/fixture_bayes.json", "config/rating_rubric_v1.json", "config/three_arm_protocol.json", "config/offline_protocol.json",
         "src/finite_bn.py", "src/spooky_data.py", "src/spooky_eval.py", "src/spooky_runner.py", "spooky.py", "tests/fixtures/three_arm/authored_program.json")}
     if prepared:
         allowed.update({(prepared / "manifest.json").resolve(), (prepared / "development.inputs.jsonl").resolve()})

@@ -176,11 +176,15 @@ def validate_joins(rows):
     return joined
 
 
+_NUMBER = r"[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?"
 FORBIDDEN_FIELD = re.compile(r"\b(?:parent_score|new_score|change_sigma|prompted_direction|in_main_results|excluded_reason)\b", re.I)
-MEASURED = re.compile(r"(?:\b(?:achieved|obtained|scored|measured)\b[^\n]{0,65}\b\d+(?:\.\d+)?|\b(?:log[ _-]?loss|auc|after[ _-]?score|before[ _-]?score)\s*(?:=|:|was|of)\s*[+-]?\d+(?:\.\d+)?)", re.I)
+MEASURED = re.compile(
+    rf"(?:\b(?:achieved|obtained|scored|measured)\b[^\n]{{0,65}}(?<!\w){_NUMBER}|\b(?:log[ _-]?loss|auc|after[ _-]?score|before[ _-]?score)\s*(?:=|:|was|of)\s*(?<!\w){_NUMBER})",
+    re.I,
+)
 INTENT = re.compile(r"\b(?:prompted|instructed|asked)\s+to\s+(?:improve|worsen)|\b(?:deliberately|intentionally)\s+(?:worsen|harm|degrade)", re.I)
-# A number written just before the metric name, e.g. the baseline docstring's "(~0.42 log loss)".
-SCORE_MENTION = re.compile(r"[~≈]?\s?[+-]?\d+(?:\.\d+)?(?=\s*log[ _-]?loss\b)", re.I)
+# A number written just before the metric name, e.g. "(~0.42 log loss)", "(.42 log loss)", or "4.2e-1 log loss".
+SCORE_MENTION = re.compile(rf"(?:[~≈]\s*)?(?<!\w){_NUMBER}(?=\s*log[ _-]?loss\b)", re.I)
 
 
 def mask_scores(text):

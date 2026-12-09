@@ -6,7 +6,8 @@
   "network_execution_enabled": false,
   "paid_calls_authorized": false,
   "request_limit": 0,
-  "budget_cap_usd": null,
+  "budget_cap_usd": 30,
+  "prompt_caching_enabled": false,
   "secret_environment_variable_for_future_use": "OPENROUTER_API_KEY",
   "calls_per_candidate_per_model_planned": 2,
   "aggregation_input": "saved_plausibility_and_execution_risk_ratings_only",
@@ -20,7 +21,7 @@
     {"slot": "gemini", "model_id": "google/gemini-4-neon", "enabled": false, "access_verified": false},
     {"slot": "gpt", "model_id": "openai/gpt-6.2-astra", "enabled": false, "access_verified": false},
     {"slot": "claude", "model_id": "anthropic/claude-opus-5.5", "enabled": false, "access_verified": false},
-    {"slot": "open_weight", "model_id": "z-ai/glm-5.3", "enabled": false, "access_verified": false, "selection_status": "current_recommendation_pending_walkthrough", "checkpoint_and_license_verified": false}
+    {"slot": "open_weight", "model_id": "z-ai/glm-5.3", "enabled": false, "access_verified": false, "selection_status": "confirmed_pending_access_verification", "checkpoint_and_license_verified": false}
   ],
   "alternatives": [
     {"slot": "open_weight", "model_id": "moonshotai/kimi-k3.1-pro", "enabled": false, "selection_status": "previous_candidate_for_discussion_only"}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "approved_v1_baseline_not_empirically_fitted",
+  "version": "arm-c-baseline/1",
+  "event": "candidate_log_loss_strictly_lower_than_its_actual_parent",
+  "assumptions": [
+    "Soundness and execution_ok are independent before observing ratings",
+    "Plausibility rating depends only on soundness",
+    "Execution risk rating depends only on execution_ok",
+    "Given the two hidden factors, improvement is independent of the ratings"
+  ],
+  "priors": {
+    "sound": 0.5,
+    "execution_ok": 0.7
+  },
+  "plausibility_likelihood": {
+    "sound": {"low": 0.1, "medium": 0.3, "high": 0.6},
+    "unsound": {"low": 0.6, "medium": 0.3, "high": 0.1}
+  },
+  "execution_risk_likelihood": {
+    "execution_ok": {"low": 0.6, "medium": 0.3, "high": 0.1},
+    "execution_problem": {"low": 0.1, "medium": 0.3, "high": 0.6}
+  },
+  "improvement_probability": {
+    "sound_and_execution_ok": 0.7,
+    "sound_and_execution_problem": 0.1,
+    "unsound_and_execution_ok": 0.15,
+    "unsound_and_execution_problem": 0.05
+  },
+  "implied_prior_p_improve_exact": "8/25",
+  "justification": "Neutral 50/50 soundness prior, 70% clean-execution prior for focused single-step ML edits, symmetric 6:3:1 noisy-sensor rating likelihoods, and calibrated improvement probabilities (0.70/0.10/0.15/0.05) avoiding the 0.90 overconfidence of the initial toy fixture. Chosen a priori without inspecting dataset outcomes."
+}

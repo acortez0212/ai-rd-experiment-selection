@@ -118,21 +118,40 @@ class PipelineTests(unittest.TestCase):
 
     def test_score_numbers_in_parent_source_are_masked_not_quarantined(self):
         root = self.vendor / "data/code/spooky-fable/root/train.py"
-        root.write_text('"""Targets the historical leaderboard median (~0.42 log loss).\nUses 3-class log loss; C=0.42."""\n' + root.read_text())
+        root.write_text(
+            '"""Targets the historical leaderboard median (~0.42 log loss, ~.41 log loss, 4.2e-1 log loss, ~1.2E-01 log loss).\n'
+            'Uses 3-class log loss; C=0.42."""\n' + root.read_text()
+        )
         manifest = self.prepare()
         self.assertEqual(manifest["eligible_counts"]["development"], 2)
         texts = [r["payload"]["parent_context"]["text"] for r in read_jsonl(self.prepared / "development.inputs.jsonl")]
         root_text = next(t for t in texts if "PARENT_ROOT" in t)
-        self.assertIn("([SCORE] log loss)", root_text)
-        self.assertNotIn("0.42 log loss", root_text)
+        self.assertIn("([SCORE] log loss, [SCORE] log loss, [SCORE] log loss, [SCORE] log loss)", root_text)
+        for leaked in ("0.42 log loss", ".41 log loss", "4.2e-1", "1.2E-01"):
+            self.assertNotIn(leaked, root_text)
         self.assertIn("3-class log loss", root_text)  # metric name is not a score
         self.assertIn("C=0.42", root_text)  # unrelated numbers are left alone
         report = read_json(self.prepared / "leakage_report.json")["rows"]
-        self.assertEqual(sum(r["score_replacements"] for r in report), 1)
-        altered = read_jsonl(self.prepared / "development.inputs.jsonl")[0]
-        altered["payload"]["parent_context"]["text"] += "\n# about 0.40 log loss"
+        self.assertEqual(sum(r["score_replacements"] for r in report), 4)
+        for suffix in ("\n# about 0.40 log loss", "\n# about .40 log loss", "\n# 4.0e-1 log loss", "\n# log loss = .42", "\n# log loss: 4.2e-1"):
+            altered = copy.deepcopy(read_jsonl(self.prepared / "development.inputs.jsonl")[0])
+            altered["payload"]["parent_context"]["text"] += suffix
+            with self.assertRaises(DataError):
+                validate_blind(altered)
+
+    def test_leading_decimal_and_scientific_measured_results_quarantined(self):
+        self.rows[0]["idea"] = "Variant achieved .41 on validation"
+        self.rows[1]["idea"] = "Baseline had log loss = 4.2e-1"
+        self.save_source()
         with self.assertRaises(DataError):
-            validate_blind(altered)
+            self.prepare()  # all development rows quarantined -> no eligible development candidates
+        self.rows[1]["idea"] = "Safe feature engineering idea"
+        self.save_source()
+        manifest = self.prepare()
+        self.assertEqual(manifest["eligible_counts"]["development"], 1)
+        report = (self.prepared / "leakage_report.json").read_text()
+        self.assertNotIn(".41", report)
+        self.assertIn("possible_measured_result_in_text", report)
 
     def test_cross_split_exact_duplicates_quarantined(self):
         self.rows[2]["idea"] = self.rows[0]["idea"]
@@ -186,10 +205,10 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(manifest["prior_information"], {"policy": "none_supplied", "empirical_rate": None, "reference_probability": None})
         self.assertTrue(all(r["history"] == [] and r["served_model_id"] is None for r in requests))
         for request in requests:
-            # C's built-in prior (46/125 = 0.368) must never reach a model, in any form.
+            # C's built-in prior (8/25 = 0.32, or legacy 46/125 = 0.368) must never reach a model, in any form.
             self.assertNotIn("prior_information", request["model_input"])
             text = json.dumps(request["model_input"])
-            for leaked in ("46/125", "0.368"):
+            for leaked in ("8/25", "0.32", "46/125", "0.368"):
                 self.assertNotIn(leaked, text)
         for model in manifest["model_ids"]:
             for cid in manifest["candidate_ids"]:
@@ -353,6 +372,27 @@ print('both blocked before access')
         self.assertTrue(all(sum(m["rating_bucket_counts"].values()) == 2 for m in result["models"].values()))
         self.assertTrue(all(m["improve_direction_subset"]["eligible_n"] == 1 for m in result["models"].values()))
         self.assertEqual(len(manifest["model_ids"]), 4)
+
+    def test_approved_arm_c_baseline_and_protocol_settings(self):
+        manifest = self.run_mock()
+        fixed = read_json(self.run / "fixed.freeze.json")
+        self.assertEqual(fixed["receipt"]["bindings"]["model_version"], "arm-c-baseline/1")
+        grid = fixed["receipt"]["evidence_grid"]
+        prior = sum(Fraction(row["improve_joint_mass_exact"]) for row in grid)
+        self.assertEqual(prior, Fraction(8, 25))
+        by_pair = {(row["evidence"]["plausibility"], row["evidence"]["execution_risk"]): Fraction(row["probability_exact"]) for row in grid}
+        # Exact closed-form checks: P(sound|high)=6/7, P(exec_ok|low)=14/15; P(sound|low)=1/7, P(exec_ok|high)=7/25.
+        self.assertEqual(by_pair[("high", "low")], Fraction(6, 7) * Fraction(14, 15) * Fraction(7, 10) + Fraction(6, 7) * Fraction(1, 15) * Fraction(1, 10) + Fraction(1, 7) * Fraction(14, 15) * Fraction(3, 20) + Fraction(1, 7) * Fraction(1, 15) * Fraction(1, 20))
+        self.assertEqual(by_pair[("low", "high")], Fraction(1, 7) * Fraction(7, 25) * Fraction(7, 10) + Fraction(1, 7) * Fraction(18, 25) * Fraction(1, 10) + Fraction(6, 7) * Fraction(7, 25) * Fraction(3, 20) + Fraction(6, 7) * Fraction(18, 25) * Fraction(1, 20))
+        models = read_json(ROOT / "config/models.json")
+        protocol = read_json(ROOT / "config/offline_protocol.json")
+        self.assertEqual(models["budget_cap_usd"], 30)
+        self.assertFalse(models["prompt_caching_enabled"])
+        self.assertFalse(models["network_execution_enabled"])
+        self.assertEqual(protocol["budget_cap_usd"], 30)
+        self.assertFalse(protocol["prompt_caching_enabled"])
+        self.assertEqual(protocol["primary_evaluation_cohort"], "holdout_24")
+        self.assertEqual(manifest["api_calls"], 0)
 
 
 class MetricTests(unittest.TestCase):
