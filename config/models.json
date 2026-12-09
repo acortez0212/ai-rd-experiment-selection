@@ -18,7 +18,7 @@
   "generation_settings": {
     "temperature": null,
     "max_tokens": 16384,
-    "reasoning_effort": "medium",
+    "reasoning_effort": "high",
     "timeout_seconds": 300
   },
   "retry_policy": {
@@ -30,10 +30,10 @@
     "max_candidate_format_retries": 0
   },
   "models": [
-    {"slot": "gemini", "model_id": "google/gemini-4-neon", "enabled": false, "access_verified": false},
-    {"slot": "gpt", "model_id": "openai/gpt-6.2-astra", "enabled": false, "access_verified": false},
-    {"slot": "claude", "model_id": "anthropic/claude-opus-5.5", "enabled": false, "access_verified": false},
-    {"slot": "open_weight", "model_id": "z-ai/glm-5.3", "enabled": false, "access_verified": false, "selection_status": "confirmed_pending_access_verification", "checkpoint_and_license_verified": false}
+    {"slot": "gemini", "model_id": "google/gemini-4-neon", "enabled": false, "access_verified": true},
+    {"slot": "gpt", "model_id": "openai/gpt-6.2-astra", "enabled": false, "access_verified": true},
+    {"slot": "claude", "model_id": "anthropic/claude-opus-5.5", "enabled": false, "access_verified": true},
+    {"slot": "open_weight", "model_id": "z-ai/glm-5.3", "enabled": false, "access_verified": true, "selection_status": "confirmed_catalog_verified", "checkpoint_and_license_verified": false}
   ],
   "alternatives": [
     {"slot": "open_weight", "model_id": "moonshotai/kimi-k3.1-pro", "enabled": false, "selection_status": "previous_candidate_for_discussion_only"}
