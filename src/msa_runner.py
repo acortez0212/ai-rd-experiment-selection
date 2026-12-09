@@ -164,10 +164,14 @@ def _synthetic_level1_outcome(candidate_id, step_index):
     }
 
 
-def run_msa(root, prepared, out_dir, provider, *, mode="mock", split="development", vendor=None, level2_limit=None):
+def run_msa(root, prepared, out_dir, provider, *, mode="mock", split="development", vendor=None, level2_limit=None, resume=False):
     """Run Study 2 sequential MSA (M_0 -> observe L1_1 -> M_1 ... -> M_4 -> predict L2)."""
     root, prepared, out_dir = Path(root), Path(prepared), Path(out_dir)
-    require(not out_dir.exists(), "MSA run output already exists")
+    if resume:
+        require(out_dir.is_dir(), "resume requires an existing run directory")
+        require(not (out_dir / "run_manifest.json").exists(), "run is already complete (run_manifest.json exists)")
+    else:
+        require(not out_dir.exists(), "MSA run output already exists")
     require(mode in ("mock", "live"), "mode must be mock or live")
     require(split in ("development", "holdout"), "split must be development or holdout")
     if mode == "mock":
@@ -213,15 +217,48 @@ def run_msa(root, prepared, out_dir, provider, *, mode="mock", split="developmen
         "evaluator_sha256": frozen_sources["src/msa_bn.py"],
     }
 
-    out_dir.mkdir(parents=True, exist_ok=False)
     ratings_path = out_dir / "ratings.jsonl"
     preds_path = out_dir / "predictions.jsonl"
-    ratings_path.open("x").close()
-    preds_path.open("x").close()
+    requests_path = out_dir / "requests.jsonl"
+    existing_preds = {}
+    if resume:
+        require(preds_path.is_file() and ratings_path.is_file(), "resume directory missing predictions.jsonl or ratings.jsonl")
+        for row in read_jsonl(preds_path):
+            existing_preds[(row["model_id"], row["candidate_id"])] = row
+    else:
+        out_dir.mkdir(parents=True, exist_ok=False)
+        ratings_path.open("x").close()
+        preds_path.open("x").close()
+        requests_path.open("x").close()
 
     requests = []
     synthesis_log = {m: {} for m in model_ids}
     observed_l1_log = {m: {} for m in model_ids}
+
+    def load_existing_freeze(model_index, model_id, tree_id, stage, *, must_match_net=None):
+        fname = f"model-{model_index:02d}-{tree_id}-{stage}.freeze.json"
+        fpath = out_dir / fname
+        if not fpath.is_file():
+            return None, None, None
+        item = read_json(fpath)
+        rec = item["receipt"]
+        bindings = rec["bindings"]
+        require(bindings["model_id"] == model_id and bindings["tree_id"] == tree_id and bindings["stage"] == stage,
+                f"resume freeze binding mismatch in {fname}")
+        require(bindings["protocol_sha256"] == common["protocol_sha256"] and bindings["evaluator_sha256"] == common["evaluator_sha256"],
+                f"protocol or evaluator changed since {fname} was frozen")
+        verified = verify_frozen_msa(item["text"], rec, bindings, expected_task="leaf")
+        if must_match_net is not None:
+            check_observed_schema_preserved(must_match_net, verified)
+        info = {
+            "status": "ok", "attempts": bindings["attempt"], "file": fname,
+            "spec_sha256": verified.spec_sha256, "model_version": bindings["model_version"], "provider": bindings["provider"],
+            "implied_prior": rec["implied_prior_p_improve_exact"],
+            "hidden_nodes": rec["hidden_nodes"], "edges": rec["edges"],
+            "revision_note": rec["revision_note"], "diagnostics": rec["diagnostics"],
+            "resumed": True,
+        }
+        return verified, item["text"], info
 
     def call(kind, model_id, payload, *, tree_id, candidate_id=None, stage=None):
         messages = render_msa_messages(kind, payload, prompts)
@@ -256,6 +293,8 @@ def run_msa(root, prepared, out_dir, provider, *, mode="mock", split="developmen
             raise
         finally:
             requests.append(req)
+            with requests_path.open("a") as stream:
+                stream.write(canonical(req) + "\n")
 
     def synthesize_or_revise(model_index, model_id, tree_id, stage, base_kind, base_payload, *, must_match_net=None):
         previous_error = None
@@ -367,14 +406,16 @@ def run_msa(root, prepared, out_dir, provider, *, mode="mock", split="developmen
         return row
 
     for model_index, model_id in enumerate(model_ids):
-        persisted_for_model = set()
+        persisted_for_model = {cid for (m, cid) in existing_preds if m == model_id}
         for tree_id in selected_trees:
             root_info = roots[tree_id]
-            m0_net, m0_text, m0_info = synthesize_or_revise(
-                model_index, model_id, tree_id, "m0", "synthesize_m0",
-                {"task": "leaf", "task_description": root_info["task_description"],
-                 "event": root_info["event"], "root_train_py": root_info["root_train_py"]},
-            )
+            m0_net, m0_text, m0_info = (load_existing_freeze(model_index, model_id, tree_id, "m0") if resume else (None, None, None))
+            if m0_net is None:
+                m0_net, m0_text, m0_info = synthesize_or_revise(
+                    model_index, model_id, tree_id, "m0", "synthesize_m0",
+                    {"task": "leaf", "task_description": root_info["task_description"],
+                     "event": root_info["event"], "root_train_py": root_info["root_train_py"]},
+                )
             tree_stages = {"m0": m0_info}
             current_net, current_text, active_stage = m0_net, m0_text, "m0"
             history = []
@@ -382,10 +423,14 @@ def run_msa(root, prepared, out_dir, provider, *, mode="mock", split="developmen
 
             # Sequential Level-1 loop: predict t -> persist -> observe t -> revise M_{t-1} -> M_t
             for step_idx, cand in enumerate(by_tree[tree_id][1], start=1):
-                row = predict_candidate(
-                    model_id, tree_id, cand, step_label=f"L1_{step_idx}",
-                    history=history, m0_net=m0_net, current_net=current_net, active_stage=active_stage,
-                )
+                existing = existing_preds.get((model_id, cand["candidate_id"]))
+                if existing is not None:
+                    row = existing
+                else:
+                    row = predict_candidate(
+                        model_id, tree_id, cand, step_label=f"L1_{step_idx}",
+                        history=history, m0_net=m0_net, current_net=current_net, active_stage=active_stage,
+                    )
                 persisted_for_model.add(cand["candidate_id"])
 
                 # Strictly causal single-row Level-1 observation AFTER prediction persistence.
@@ -414,18 +459,23 @@ def run_msa(root, prepared, out_dir, provider, *, mode="mock", split="developmen
                 # Revise M_{t-1} -> M_t if we have a valid initial schema.
                 if m0_net is not None:
                     stage = f"m{step_idx}"
-                    rev_net, rev_text, rev_info = synthesize_or_revise(
-                        model_index, model_id, tree_id, stage, "revise_model",
-                        {
-                            "task": "leaf",
-                            "task_description": root_info["task_description"],
-                            "event": root_info["event"],
-                            "previous_stage": active_stage,
-                            "previous_model": json.loads(current_text),
-                            "observed_level1_history": history,
-                        },
-                        must_match_net=m0_net,
+                    rev_net, rev_text, rev_info = (
+                        load_existing_freeze(model_index, model_id, tree_id, stage, must_match_net=m0_net)
+                        if resume else (None, None, None)
                     )
+                    if rev_net is None:
+                        rev_net, rev_text, rev_info = synthesize_or_revise(
+                            model_index, model_id, tree_id, stage, "revise_model",
+                            {
+                                "task": "leaf",
+                                "task_description": root_info["task_description"],
+                                "event": root_info["event"],
+                                "previous_stage": active_stage,
+                                "previous_model": json.loads(current_text),
+                                "observed_level1_history": history,
+                            },
+                            must_match_net=m0_net,
+                        )
                     if rev_net is not None:
                         current_net, current_text, active_stage = rev_net, rev_text, stage
                         tree_stages[stage] = rev_info
@@ -434,19 +484,22 @@ def run_msa(root, prepared, out_dir, provider, *, mode="mock", split="developmen
 
             # Evaluate ALL Level-2 candidates blindly using frozen final revised model (M_4) & static M_0.
             for l2_idx, cand in enumerate(by_tree[tree_id][2], start=1):
-                predict_candidate(
-                    model_id, tree_id, cand, step_label=f"L2_{l2_idx}",
-                    history=history, m0_net=m0_net, current_net=current_net, active_stage=active_stage,
-                )
+                if (model_id, cand["candidate_id"]) not in existing_preds:
+                    predict_candidate(
+                        model_id, tree_id, cand, step_label=f"L2_{l2_idx}",
+                        history=history, m0_net=m0_net, current_net=current_net, active_stage=active_stage,
+                    )
                 persisted_for_model.add(cand["candidate_id"])
 
             synthesis_log[model_id][tree_id] = tree_stages
             observed_l1_log[model_id][tree_id] = observed_records
 
-    write_jsonl(out_dir / "requests.jsonl", requests)
+    if not requests_path.exists():
+        requests_path.open("x").close()
     usage = provider.usage_summary()
     manifest = {
         "version": MSA_RUN_VERSION, "study": "study2_msa_leaf", "mode": mode, "split": split,
+        "resumed_from_checkpoint": bool(resume),
         "scientific_results": (mode == "live"),
         "api_calls": usage["requests_made"], "provider_calls": len(requests),
         "model_ids": model_ids, "tree_ids": selected_trees, "candidate_ids": selected_ids,

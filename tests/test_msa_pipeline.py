@@ -210,6 +210,37 @@ class MsaPipelineTests(unittest.TestCase):
         self.assertIn("Scientific results:** `True`", text)
         self.assertIn("Authored Observed Variable Usage", text)
 
+    def test_resume_after_interrupt_skips_completed_work_and_passes_gate(self):
+        cfg = read_json(self.root / "config/models.json")
+        prompts = read_json(ROOT / "config/prompts_v1.json")
+        mock = MockMsaProvider()
+        counter = [0]
+
+        def make_provider(stop_after=None):
+            def opener(request, timeout):
+                counter[0] += 1
+                if stop_after is not None and counter[0] > stop_after:
+                    raise KeyboardInterrupt("simulated interrupt")
+                payload = json.loads(request.data.decode("utf-8"))
+                content, _ = mock.call_messages(payload["messages"], payload["model"])
+                return 200, json.dumps({
+                    "id": "gen-res", "model": payload["model"], "provider": "mock-or",
+                    "choices": [{"finish_reason": "stop", "message": {"role": "assistant", "content": content}}],
+                    "usage": {"prompt_tokens": 200, "completion_tokens": 100, "total_tokens": 300, "cost": 0.01},
+                })
+            return OpenRouterProvider(cfg, prompts, api_key="sk-or-v1-test", opener=opener, sleep=lambda _: None)
+
+        out = self.work / "resumed-holdout"
+        with self.assertRaises(KeyboardInterrupt):
+            run_msa(self.root, self.prepared, out, make_provider(stop_after=15), mode="live", split="holdout", vendor=self.vendor)
+        self.assertFalse((out / "run_manifest.json").exists())
+        manifest = run_msa(self.root, self.prepared, out, make_provider(stop_after=None), mode="live", split="holdout", vendor=self.vendor, resume=True)
+        self.assertTrue(manifest["resumed_from_checkpoint"])
+        self.assertTrue(manifest["holdout_complete_pool"])
+        verify_msa_run(out, root=self.root)
+        n = export_msa_outcomes(self.vendor, self.prepared, out / "run_manifest.json", self.work / "resumed-outcomes.json", expected_split="holdout", root=self.root)
+        self.assertEqual(n, 8)
+
 
 if __name__ == "__main__":
     unittest.main()

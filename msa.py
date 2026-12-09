@@ -59,11 +59,13 @@ def main():
     p.add_argument("--prepared", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--level2-limit", type=int, default=2)
+    p.add_argument("--resume", action="store_true", help="Resume an interrupted run without re-running completed freeze/prediction rows")
     p = sub.add_parser("run-live", help="Authorized live sequential MSA run on leaf (requires config/models.json opt-in)")
     p.add_argument("--prepared", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--split", choices=("development", "holdout"), required=True)
     p.add_argument("--level2-limit", type=int, default=None, help="Development pilot limit only; forbidden for holdout")
+    p.add_argument("--resume", action="store_true", help="Resume an interrupted live run without re-running completed freeze/prediction rows")
     p = sub.add_parser("synthetic-outcomes", help="Create synthetic outcomes for mock MSA evaluator checks")
     p.add_argument("--run", required=True)
     p.add_argument("--out", required=True)
@@ -89,7 +91,11 @@ def main():
     out = output_path(args.out)
     split = getattr(args, "split", "development")
     msa_guard(args.command, prepared, split=split)
-    require(not out.exists(), "output already exists; choose a fresh name")
+    resume = getattr(args, "resume", False)
+    if resume:
+        require(out.is_dir() and not (out / "run_manifest.json").exists(), "resume requires an incomplete existing run directory")
+    else:
+        require(not out.exists(), "output already exists; choose a fresh name")
 
     if args.command == "prepare":
         lock = read_json(ROOT / "docs/upstream.json")
@@ -98,7 +104,7 @@ def main():
                    "eligible_counts": res["eligible_counts"], "depth2_joins": res["depth2_immediate_parent_joins_verified"],
                    "outcome_values_decoded": False}
     elif args.command == "run":
-        res = run_msa(ROOT, prepared, out, MockMsaProvider(), mode="mock", split="development", level2_limit=args.level2_limit)
+        res = run_msa(ROOT, prepared, out, MockMsaProvider(), mode="mock", split="development", level2_limit=args.level2_limit, resume=resume)
         summary = {"stage": "msa-mock-run", "models": len(res["model_ids"]), "candidates": len(res["candidate_ids"]),
                    "provider_calls": res["provider_calls"], "api_calls": 0, "scientific_results": False}
     elif args.command == "run-live":
@@ -106,7 +112,7 @@ def main():
         prompts = read_json(ROOT / "config/prompts_v1.json")
         provider = OpenRouterProvider(config, prompts)
         res = run_msa(ROOT, prepared, out, provider, mode="live", split=args.split,
-                      vendor=ROOT / "vendor/EV-estimation", level2_limit=args.level2_limit)
+                      vendor=ROOT / "vendor/EV-estimation", level2_limit=args.level2_limit, resume=resume)
         summary = {"stage": "msa-live-run", "split": res["split"], "models": len(res["model_ids"]),
                    "candidates": len(res["candidate_ids"]), "api_calls": res["api_calls"],
                    "total_cost_usd": res["usage_summary"]["total_cost_usd"],

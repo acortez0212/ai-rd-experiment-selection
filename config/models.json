@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "study1_complete_disabled_by_default",
+  "status": "studies_1_and_2_complete_disabled_by_default",
   "task": "spooky",
   "gateway_requested": "openrouter",
   "network_execution_enabled": false,
