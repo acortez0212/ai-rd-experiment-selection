@@ -80,6 +80,17 @@ Finalized study decisions (recorded in `config/offline_protocol.json`, `config/m
 - **Budget & caching:** hard budget cap of $30 (`budget_cap_usd: 30`), prompt caching disabled (`prompt_caching_enabled: false`).
 - **Outcome reveal policy (5B):** `spooky-fable` may inspect development outcomes during the real dev pilot (making `spooky-fable` strictly development, not an untouched headline cohort), while all 24 holdout outcomes remain strictly sealed until the complete `4 models x 24 candidates x 3 arms` holdout prediction grid is frozen and verified.
 
-Still remaining before paid calls: complete manual/semantic leakage review of the blind inputs, finalize exact chat prompts, generation/reasoning limits, and retry policy, verify OpenRouter access/routing/pricing for the four confirmed models, and implement the separately authorized live transport and complete-grid holdout reveal gate. All four real models remain disabled and no network client is included here.
+Still remaining before paid calls:
+
+1. Run `python3 -B -I spooky.py check-models` (a read-only `$0` OpenRouter catalog check) to verify availability and live pricing for the four confirmed models.
+2. Perform a final review of the blind inputs and frozen prompts in `config/prompts_v1.json`.
+3. When ready to run the dev pilot on `spooky-fable`, set `OPENROUTER_API_KEY` in the process environment, enable the four models and `network_execution_enabled` / `paid_calls_authorized` / `request_limit` in `config/models.json`, and run:
+   - `python3 -B -I spooky.py run-live --prepared runs/<prepared> --out runs/<dev-pilot> --split development --limit 5`
+   - `python3 -B -I spooky.py export-development-outcomes --prepared runs/<prepared> --run runs/<dev-pilot> --out runs/<dev-pilot>/dev-outcomes.json`
+   - `python3 -B -I spooky.py score --run runs/<dev-pilot> --outcomes runs/<dev-pilot>/dev-outcomes.json --out runs/<dev-pilot>/scores.json`
+   - `python3 -B -I spooky.py report --run runs/<dev-pilot> --scores runs/<dev-pilot>/scores.json --out runs/<dev-pilot>/report.md`
+4. After freezing everything for the final primary evaluation, run the complete 24-candidate holdout (`--split holdout`, no `--limit`), reveal via `export-holdout-outcomes`, score, and generate `report.md`.
+
+All four real models remain disabled in `config/models.json` (`network_execution_enabled: false`, `paid_calls_authorized: false`, `request_limit: 0`) and zero paid calls have been made.
 
 No pulls, pushes, installs, training or upstream/model-authored code execution are part of this pipeline. Program specifications are strict data interpreted by trusted code. The existing fixtures and `README_THREE_ARMS.md` remain available as historical demonstrations; this README and `config/offline_protocol.json` define the current offline pipeline and supersede the older opaque-ID tie-break policy.

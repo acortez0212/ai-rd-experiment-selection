@@ -18,6 +18,6 @@
   "baseline_status": "Approved a priori v1 baseline in config/arm_c_baseline_v1.json (P(sound)=0.50, P(execution_ok)=0.70, symmetric 0.60/0.30/0.10 likelihoods, 0.70/0.10/0.15/0.05 improvement table; implied prior 8/25 = 0.320). Chosen without inspecting dataset outcomes; config/fixture_bayes.json is preserved unchanged for historical fixture tests.",
   "tie_policy": "Exact expectation over uniformly chosen boundary-tie subsets at k=3, identically across all arms. Report rating-bucket occupancy, merged probability ties and cutoff slots.",
   "outcome_reveal_policy": "5B: spooky-fable (12) is the development pilot split and may inspect development outcomes for pilot debugging/verification once real dev predictions are frozen (making spooky-fable strictly development, not an untouched headline cohort). All 24 holdout outcomes remain strictly sealed until the complete 4-model x 24-candidate x 3-arm holdout prediction grid is frozen and verified.",
-  "holdout_outcome_policy": "Never decoded in preparation or any mock run. Holdout outcome export remains disabled until a separately authorized real frozen-prediction runner verifies the complete frozen 24-candidate holdout grid.",
-  "real_transport": "Not implemented; providers are mock/injectable offline objects. No network-capable client is included."
+  "holdout_outcome_policy": "Never decoded in preparation, mock runs, or partial holdout runs. export-holdout-outcomes enforces a complete-grid 24-candidate verified live holdout run before decoding any holdout label.",
+  "real_transport": "Implemented in src/openrouter_client.py (stdlib HTTPS, no fallback, $30 cap, secret redaction) and disabled by default in config/models.json until explicitly enabled with OPENROUTER_API_KEY."
 }

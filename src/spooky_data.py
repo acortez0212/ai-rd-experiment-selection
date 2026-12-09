@@ -309,15 +309,15 @@ def load_prepared(prepared, split="development"):
     return manifest, rows
 
 
-def export_development_outcomes(vendor, prepared, run_manifest, out_path):
-    """Evaluation-only extraction. Never called by preparation or mock runs.
+def export_development_outcomes(vendor, prepared, run_manifest, out_path, *, root=None):
+    """Evaluation-only extraction for development split (policy 5B).
 
-    Held-out extraction deliberately remains unavailable for mock runs. The later
-    real benchmark must verify complete frozen holdout predictions before reveal.
+    Never called by preparation or mock prediction runs. Works only for
+    verified development runs (mock or live) and never decodes holdout rows.
     """
-    from spooky_runner import verify_run
-    run = verify_run(Path(run_manifest).parent)
-    require(run["split"] == "development", "holdout outcome extraction is disabled in the offline pipeline")
+    from spooky_runner import verify_any_run
+    run = verify_any_run(Path(run_manifest).parent, root=root)
+    require(run["split"] == "development", "holdout outcome extraction is disabled in export_development_outcomes")
     prepared = Path(prepared)
     manifest, inputs = load_prepared(prepared, "development")
     require(run["prepared_manifest_sha256"] == checksum(prepared / "manifest.json"), "prepared manifest changed")
@@ -339,4 +339,49 @@ def export_development_outcomes(vendor, prepared, run_manifest, out_path):
                              "new_log_loss": str(row["new_score"]), "prompted_direction": row["prompted_direction"]})
     require(len(outcomes) == len(selected), "missing evaluation outcomes")
     write_json(out_path, {"provenance": "real_development_outcomes_evaluation_only", "split": "development", "rows": outcomes})
+    return len(outcomes)
+
+
+def export_holdout_outcomes(vendor, prepared, run_manifest, out_path, *, root=None):
+    """Strict 5B complete-grid holdout reveal gate.
+
+    Refuses to decode any holdout outcome unless a verified LIVE holdout run
+    has frozen complete predictions for every eligible holdout candidate across
+    all four models (all 24 holdout rows in the pinned release).
+    """
+    from spooky_runner import verify_live_run
+    run_dir = Path(run_manifest).parent
+    run = verify_live_run(run_dir, root=root)
+    require(run["mode"] == "live" and run["api_calls"] > 0, "holdout outcome extraction requires a verified live run")
+    require(run["split"] == "holdout", "run manifest is not a holdout run")
+    require(run.get("holdout_complete_pool") is True, "holdout run is not marked as complete pool")
+    prepared = Path(prepared)
+    manifest, holdout_inputs = load_prepared(prepared, "holdout")
+    require(run["prepared_manifest_sha256"] == checksum(prepared / "manifest.json"), "prepared manifest changed")
+    require(run["holdout_inputs_sha256"] == manifest["files_sha256"]["holdout.inputs.jsonl"], "holdout inputs changed")
+    expected_ids = {r["candidate_id"] for r in holdout_inputs}
+    require(set(run["candidate_ids"]) == expected_ids, "partial holdout reveal is forbidden; all eligible holdout candidates must be frozen")
+    require(checksum(prepared / "private_index.json") == manifest["files_sha256"]["private_index.json"], "private index changed")
+    index = read_json(prepared / "private_index.json")["records"]
+    selected = {r["id"]: r["candidate_id"] for r in index if r["candidate_id"] in expected_ids and r["split"] == "holdout"}
+    require(len(selected) == len(expected_ids), "missing holdout evaluation mapping")
+    source = Path(vendor) / "data/ideas.jsonl"
+    require(checksum(source) == manifest["source_sha256"], "outcome source changed")
+    outcomes = []
+    with source.open() as stream:
+        for line in stream:
+            identity = project_object(line, {"id"})
+            if identity.get("id") not in selected:
+                continue  # Never decode outcomes outside the verified holdout pool.
+            row = project_object(line, {"id", "parent_score", "new_score", "prompted_direction"})
+            outcomes.append({"candidate_id": selected[row["id"]], "parent_log_loss": str(row["parent_score"]),
+                             "new_log_loss": str(row["new_score"]), "prompted_direction": row["prompted_direction"]})
+    require(len(outcomes) == len(selected), "missing holdout evaluation outcomes")
+    write_json(out_path, {
+        "provenance": "real_holdout_outcomes_evaluation_only",
+        "split": "holdout",
+        "complete_holdout_pool": True,
+        "run_manifest_sha256": checksum(run_dir / "run_manifest.json"),
+        "rows": outcomes,
+    })
     return len(outcomes)
