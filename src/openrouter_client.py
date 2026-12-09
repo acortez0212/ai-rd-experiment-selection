@@ -243,7 +243,8 @@ class OpenRouterProvider:
             },
         }
 
-    def call_with_meta(self, kind, model_id, model_input):
+    def call_messages(self, messages, model_id):
+        """Send pre-rendered [system, user] messages with full cap/retry/redaction enforcement."""
         require(model_id in self.enabled_models, f"model {model_id} is not enabled in config/models.json")
         if self.requests_made >= self.request_limit:
             raise BudgetExceededError(f"request_limit ({self.request_limit}) reached")
@@ -251,7 +252,6 @@ class OpenRouterProvider:
             raise BudgetExceededError(f"budget_cap_usd (${self.budget_cap_usd}) reached")
 
         _validate_openrouter_url(CHAT_COMPLETIONS_URL)
-        messages = render_messages(kind, model_input, self.prompts)
         payload = {
             "model": model_id,
             "messages": messages,
@@ -338,6 +338,10 @@ class OpenRouterProvider:
                     continue
                 raise TransportError(last_error) from None
         raise TransportError(last_error or "OpenRouter request failed")
+
+    def call_with_meta(self, kind, model_id, model_input):
+        messages = render_messages(kind, model_input, self.prompts)
+        return self.call_messages(messages, model_id)
 
 
 def check_openrouter_models(config, *, api_key=None, opener=None):
