@@ -1,3 +1,5 @@
+> **Current status (December 8, 2026):** The real-input, mock-only offline pipeline is implemented. Start with [README_PIPELINE.md](README_PIPELINE.md) and `python3 -B -I spooky.py --help`. The original walkthrough below is preserved as an initial fixture description; its two-arm design and initial Git status are historical.
+
 # LING 3800: AI R&D experiment selection
 
 Can one small Bayesian model help LLMs combine their judgments about an ML experiment? We will study **Spooky Author Identification (`spooky`)** and compare two probabilities made from the same two ratings. The predicted event is that a candidate improves on its **actual immediate parent** in 3-class log loss.
