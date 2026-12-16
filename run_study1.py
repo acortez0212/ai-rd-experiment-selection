@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
 """Study 1 (Spooky): Fixed-Variable Authored Bayesian Networks vs. Direct Forecasting.
 
-Commands:
-  python3 run_study1.py prepare --out runs/study1-prepared
-  python3 run_study1.py check-models
-  python3 run_study1.py run --prepared runs/study1-prepared --out runs/study1-live --split holdout
-  python3 run_study1.py reveal --prepared runs/study1-prepared --run runs/study1-live
+How Study 1 works:
+  1. prepare: Build blind Spooky inputs (proposal + parent train.py only, scores masked).
+  2. run: For each model,
+       - Arm B: Author ONE reusable Bayesian network over (plausibility, execution_risk).
+       - Arm A: Predict P(improve) directly for each blind candidate.
+       - Shared rating call: Rate each candidate's (plausibility, execution_risk) in {low, medium, high}.
+       - Compute exact Arm B (model's BN) and Arm C (fixed human baseline BN) posteriors on those ratings.
+  3. reveal: Export ground-truth holdout outcomes once all 24 candidates are predicted.
+  4. score: Print exact Brier scores and tie-averaged Regret@3.
+
+Examples:
   python3 run_study1.py score --run results/study1_spooky
+  python3 run_study1.py check-models
 """
 
 from __future__ import annotations
@@ -18,139 +25,141 @@ from pathlib import Path
 import sys
 from typing import Any
 
+# Ensure local src/ imports work even when invoked with `python3 -I`
 ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.bn import BNError, BayesianNetwork, TERTIARY_STATES, arm_c_network, infer, parse_bn
 from src.data import export_holdout_outcomes, prepare_task, read_json, read_jsonl, write_json, write_jsonl
-from src.eval import format_study1_table, score_study1
+from src.eval import print_study1_table, score_study1
 from src.llm import LLMError, OpenRouterClient, check_models
 
 
-def _parse_direct(raw: str) -> Fraction:
+def parse_direct_probability(raw: str) -> Fraction:
+    """Parse {"probability": x} into an exact Fraction in [0, 1]."""
     obj = json.loads(raw)
     if set(obj.keys()) != {"probability"}:
-        raise ValueError("expected only {'probability'}")
+        raise ValueError("expected JSON with only {'probability'}")
     p = Fraction(str(obj["probability"]))
     if not (0 <= p <= 1):
-        raise ValueError("probability out of [0, 1]")
+        raise ValueError(f"probability {p} out of [0, 1]")
     return p
 
 
-def _parse_ratings(raw: str) -> dict[str, str]:
+def parse_two_ratings(raw: str) -> dict[str, str]:
+    """Parse {"plausibility": ..., "execution_risk": ...} in {low, medium, high}."""
     obj = json.loads(raw)
     if set(obj.keys()) != {"plausibility", "execution_risk"}:
-        raise ValueError("expected plausibility and execution_risk")
-    for k in ("plausibility", "execution_risk"):
-        if obj[k] not in TERTIARY_STATES:
-            raise ValueError(f"invalid rating for {k}: {obj[k]!r}")
+        raise ValueError("expected exactly plausibility and execution_risk")
+    for field in ("plausibility", "execution_risk"):
+        if obj[field] not in TERTIARY_STATES:
+            raise ValueError(f"invalid {field}: {obj[field]!r}")
     return obj
 
 
-def _author_bn(client: OpenRouterClient, model_id: str, cfg: dict[str, Any], max_attempts: int) -> tuple[BayesianNetwork | None, str | None]:
-    """Author one reusable Study 1 BN (1 initial attempt + at most 1 validator-only repair)."""
-    sys_prompt = cfg["system_prompt"]
+def author_study1_bn(client: OpenRouterClient, model_id: str, cfg: dict[str, Any], max_attempts: int) -> tuple[BayesianNetwork | None, str | None]:
+    """Ask the model to author one reusable Study 1 BN (with at most 1 validator-only repair)."""
     payload: dict[str, Any] = {
         "instruction": cfg["prompts"]["author"],
         "json_contract": cfg["prompts"]["author_contract"],
         "rubric": cfg["rubric"],
     }
-    last_err = ""
-    for attempt in range(1, max_attempts + 1):
+    for _ in range(max_attempts):
         try:
-            text, _ = client.call(model_id, sys_prompt, payload)
+            text = client.call(model_id, cfg["system_prompt"], payload)
             return parse_bn(text, expected_task="spooky", schema_version=1), text
         except (BNError, LLMError) as exc:
-            last_err = str(exc)
+            # On validation error, send ONLY the error message back for a repair attempt
             payload = {
                 "instruction": cfg["prompts"]["author_repair"],
-                "validation_error": last_err,
+                "validation_error": str(exc),
                 "json_contract": cfg["prompts"]["author_contract"],
             }
     return None, None
 
 
 def run_live(prepared_dir: Path, out_dir: Path, split: str) -> None:
+    """Run all enabled models across Arms A, B, and C on a prepared blind split."""
     models_cfg = read_json(ROOT / "config/models.json")
-    s1_cfg = read_json(ROOT / "config/study1.json")
-    enabled = [m["model_id"] for m in models_cfg["models"] if m.get("enabled")]
-    if not enabled:
+    cfg = read_json(ROOT / "config/study1.json")
+    enabled_models = [m["model_id"] for m in models_cfg["models"] if m.get("enabled")]
+    if not enabled_models:
         raise SystemExit("No models enabled in config/models.json (enable models and network_enabled=true to run live).")
 
     client = OpenRouterClient(models_cfg, root=ROOT)
-    arm_c = arm_c_network(s1_cfg)
+    arm_c = arm_c_network(cfg)
     candidates = read_jsonl(prepared_dir / f"{split}.inputs.jsonl")
     out_dir.mkdir(parents=True, exist_ok=True)
     predictions: list[dict[str, Any]] = []
 
-    for idx, model_id in enumerate(enabled):
-        arm_b, raw_bn = _author_bn(client, model_id, s1_cfg, models_cfg["retries"]["authorship_attempts"])
+    for idx, model_id in enumerate(enabled_models):
+        # Step 1: Author and freeze this model's reusable Arm B Bayesian network before seeing candidates
+        arm_b, raw_bn = author_study1_bn(client, model_id, cfg, models_cfg["retries"]["authorship_attempts"])
         if raw_bn is not None:
             write_json(out_dir / f"authored-{idx:02d}.freeze.json", {"model_id": model_id, "text": raw_bn})
 
         for row in candidates:
-            cid = row["candidate_id"]
-            # Arm A: direct forecast
+            # Step 2: Arm A — direct forecast from blind proposal + parent train.py
             try:
-                raw_a, _ = client.call(model_id, s1_cfg["system_prompt"], {"instruction": s1_cfg["prompts"]["direct"], "candidate": row["payload"]})
-                arm_a_res = {"status": "ok", "p_exact": str(_parse_direct(raw_a))}
+                raw_a = client.call(model_id, cfg["system_prompt"], {"instruction": cfg["prompts"]["direct"], "candidate": row["payload"]})
+                arm_a = {"status": "ok", "p_exact": str(parse_direct_probability(raw_a))}
             except Exception as exc:
-                arm_a_res = {"status": "failed", "error": str(exc)}
+                arm_a = {"status": "failed", "error": str(exc)}
 
-            # Shared rating call for Arms B and C
+            # Step 3: Shared rating call -> exact inference in Arm B (authored) and Arm C (fixed)
             try:
-                raw_r, _ = client.call(model_id, s1_cfg["system_prompt"], {"instruction": s1_cfg["prompts"]["ratings"], "rubric": s1_cfg["rubric"], "candidate": row["payload"]})
-                ratings = _parse_ratings(raw_r)
+                raw_r = client.call(model_id, cfg["system_prompt"], {"instruction": cfg["prompts"]["ratings"], "rubric": cfg["rubric"], "candidate": row["payload"]})
+                ratings = parse_two_ratings(raw_r)
                 p_c, _ = infer(arm_c, ratings)
-                arm_c_res = {"status": "ok", "p_exact": str(p_c)}
+                arm_c_out = {"status": "ok", "p_exact": str(p_c)}
                 if arm_b is not None:
                     p_b, _ = infer(arm_b, ratings)
-                    arm_b_res = {"status": "ok", "p_exact": str(p_b)}
+                    arm_b_out = {"status": "ok", "p_exact": str(p_b)}
                 else:
-                    arm_b_res = {"status": "failed", "error": "authorship_failed"}
+                    arm_b_out = {"status": "failed", "error": "authorship_failed"}
             except Exception as exc:
                 ratings = None
-                arm_b_res = {"status": "failed", "error": str(exc)}
-                arm_c_res = {"status": "failed", "error": str(exc)}
+                arm_b_out = {"status": "failed", "error": str(exc)}
+                arm_c_out = {"status": "failed", "error": str(exc)}
 
             predictions.append({
                 "model_id": model_id,
-                "candidate_id": cid,
+                "candidate_id": row["candidate_id"],
                 "split": split,
                 "ratings": ratings,
-                "arms": {"A": arm_a_res, "B": arm_b_res, "C": arm_c_res},
+                "arms": {"A": arm_a, "B": arm_b_out, "C": arm_c_out},
             })
 
     write_jsonl(out_dir / "predictions.jsonl", predictions)
-    print(json.dumps({"stage": "study1-live", "predictions": len(predictions), "calls": client.calls, "cost_usd": str(client.total_cost)}))
+    print(json.dumps({"stage": "study1", "predictions": len(predictions), "calls": client.calls, "cost_usd": str(client.total_cost)}))
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Study 1 (Spooky) CLI")
-    sub = p.add_subparsers(dest="cmd", required=True)
+    parser = argparse.ArgumentParser(description="Study 1 (Spooky) CLI")
+    sub = parser.add_subparsers(dest="cmd", required=True)
 
-    sp = sub.add_parser("prepare", help="Prepare blind Spooky inputs from vendor/EV-estimation")
-    sp.add_argument("--vendor", default="vendor/EV-estimation")
-    sp.add_argument("--out", default="runs/study-prepared-v1")
+    p_prep = sub.add_parser("prepare", help="Prepare blind Spooky inputs from vendor/EV-estimation")
+    p_prep.add_argument("--vendor", default="vendor/EV-estimation")
+    p_prep.add_argument("--out", default="runs/study-prepared-v1")
 
     sub.add_parser("check-models", help="Check model availability and pricing on OpenRouter ($0)")
 
-    sr = sub.add_parser("run", help="Run live Study 1 evaluation")
-    sr.add_argument("--prepared", required=True)
-    sr.add_argument("--out", required=True)
-    sr.add_argument("--split", choices=["development", "holdout"], default="holdout")
+    p_run = sub.add_parser("run", help="Run live Study 1 evaluation")
+    p_run.add_argument("--prepared", required=True)
+    p_run.add_argument("--out", required=True)
+    p_run.add_argument("--split", choices=["development", "holdout"], default="holdout")
 
-    sv = sub.add_parser("reveal", help="Export holdout outcomes after complete prediction grid")
-    sv.add_argument("--prepared", required=True)
-    sv.add_argument("--run", required=True)
-    sv.add_argument("--vendor", default="vendor/EV-estimation")
+    p_rev = sub.add_parser("reveal", help="Export holdout outcomes after all 24 candidates are predicted")
+    p_rev.add_argument("--prepared", required=True)
+    p_rev.add_argument("--run", required=True)
+    p_rev.add_argument("--vendor", default="vendor/EV-estimation")
 
-    ss = sub.add_parser("score", help="Score a completed Study 1 run directory")
-    ss.add_argument("--run", default="results/study1_spooky")
-    ss.add_argument("--outcomes", default=None)
+    p_score = sub.add_parser("score", help="Score a completed Study 1 run directory")
+    p_score.add_argument("--run", default="results/study1_spooky")
+    p_score.add_argument("--outcomes", default=None)
 
-    args = p.parse_args()
+    args = parser.parse_args()
     if args.cmd == "prepare":
         print(json.dumps(prepare_task("spooky", ROOT / args.vendor, ROOT / args.out), indent=2))
     elif args.cmd == "check-models":
@@ -161,10 +170,8 @@ def main() -> None:
         run_dir = ROOT / args.run
         print(json.dumps(export_holdout_outcomes(ROOT / args.prepared, run_dir, ROOT / args.vendor, run_dir / "holdout-outcomes.json"), indent=2))
     elif args.cmd == "score":
-        run_dir = ROOT / args.run
         outcomes_path = (ROOT / args.outcomes) if args.outcomes else None
-        summary = score_study1(run_dir, outcomes_path)
-        print(format_study1_table(summary))
+        print_study1_table(score_study1(ROOT / args.run, outcomes_path))
 
 
 if __name__ == "__main__":
