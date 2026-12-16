@@ -1,0 +1,139 @@
+{
+  "receipt": {
+    "bindings": {
+      "authorship_attempt": 1,
+      "evaluator_sha256": "4d8b6e3ff96dba2b1f13da07ab37373b469f53c0b678147aca108f79f8b2f0a4",
+      "fixture_only": false,
+      "model_id": "anthropic/claude-opus-5.5",
+      "model_version": "anthropic/claude-opus-5.5",
+      "protocol_sha256": "c0edc040d4bb09da71964ba1ad8b9239c0138092c97422f0dea891ae72247bca",
+      "provider": "Claude Platform on AWS",
+      "rubric_sha256": "79769f327b902cc624fb0378eef4216f4748b84583129ea1bb3530d566f0f874",
+      "source_sha256": "197df97d35a05ef666286e1d4964e7e442ab8bc15f1acdda8a228b8434001f5e"
+    },
+    "diagnostics": {
+      "constant_forecast": false,
+      "distinct_probabilities": 8,
+      "maximum_exact": "3/5",
+      "minimum_exact": "9/50"
+    },
+    "evidence_grid": [
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "execution_risk": "low",
+          "plausibility": "low"
+        },
+        "evidence_mass_exact": "21/200",
+        "improve_joint_mass_exact": "63/2000",
+        "probability": 0.3,
+        "probability_exact": "3/10",
+        "spec_sha256": "9a74f900cbfdaefd354aea016df1e84510bcdd7aee5592dcf869172beaa2f3cd"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "execution_risk": "medium",
+          "plausibility": "low"
+        },
+        "evidence_mass_exact": "3/25",
+        "improve_joint_mass_exact": "3/100",
+        "probability": 0.25,
+        "probability_exact": "1/4",
+        "spec_sha256": "9a74f900cbfdaefd354aea016df1e84510bcdd7aee5592dcf869172beaa2f3cd"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "execution_risk": "high",
+          "plausibility": "low"
+        },
+        "evidence_mass_exact": "3/40",
+        "improve_joint_mass_exact": "27/2000",
+        "probability": 0.18,
+        "probability_exact": "9/50",
+        "spec_sha256": "9a74f900cbfdaefd354aea016df1e84510bcdd7aee5592dcf869172beaa2f3cd"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "execution_risk": "low",
+          "plausibility": "medium"
+        },
+        "evidence_mass_exact": "63/400",
+        "improve_joint_mass_exact": "567/8000",
+        "probability": 0.45,
+        "probability_exact": "9/20",
+        "spec_sha256": "9a74f900cbfdaefd354aea016df1e84510bcdd7aee5592dcf869172beaa2f3cd"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "execution_risk": "medium",
+          "plausibility": "medium"
+        },
+        "evidence_mass_exact": "9/50",
+        "improve_joint_mass_exact": "171/2500",
+        "probability": 0.38,
+        "probability_exact": "19/50",
+        "spec_sha256": "9a74f900cbfdaefd354aea016df1e84510bcdd7aee5592dcf869172beaa2f3cd"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "execution_risk": "high",
+          "plausibility": "medium"
+        },
+        "evidence_mass_exact": "9/80",
+        "improve_joint_mass_exact": "63/2000",
+        "probability": 0.28,
+        "probability_exact": "7/25",
+        "spec_sha256": "9a74f900cbfdaefd354aea016df1e84510bcdd7aee5592dcf869172beaa2f3cd"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "execution_risk": "low",
+          "plausibility": "high"
+        },
+        "evidence_mass_exact": "7/80",
+        "improve_joint_mass_exact": "21/400",
+        "probability": 0.6,
+        "probability_exact": "3/5",
+        "spec_sha256": "9a74f900cbfdaefd354aea016df1e84510bcdd7aee5592dcf869172beaa2f3cd"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "execution_risk": "medium",
+          "plausibility": "high"
+        },
+        "evidence_mass_exact": "1/10",
+        "improve_joint_mass_exact": "1/20",
+        "probability": 0.5,
+        "probability_exact": "1/2",
+        "spec_sha256": "9a74f900cbfdaefd354aea016df1e84510bcdd7aee5592dcf869172beaa2f3cd"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "execution_risk": "high",
+          "plausibility": "high"
+        },
+        "evidence_mass_exact": "1/16",
+        "improve_joint_mass_exact": "19/800",
+        "probability": 0.38,
+        "probability_exact": "19/50",
+        "spec_sha256": "9a74f900cbfdaefd354aea016df1e84510bcdd7aee5592dcf869172beaa2f3cd"
+      }
+    ],
+    "format_version": 1,
+    "hidden_nodes": 0,
+    "joint_mass_exact": "1",
+    "raw_sha256": "197df97d35a05ef666286e1d4964e7e442ab8bc15f1acdda8a228b8434001f5e",
+    "spec_sha256": "9a74f900cbfdaefd354aea016df1e84510bcdd7aee5592dcf869172beaa2f3cd",
+    "task": "spooky",
+    "validator_version": "finite-bn-json/1"
+  },
+  "text": "{\"schema_version\":1,\"task\":\"spooky\",\"nodes\":[{\"name\":\"plausibility\",\"kind\":\"observed\",\"parents\":[],\"cpt\":{\"\":{\"low\":0.3,\"medium\":0.45,\"high\":0.25}}},{\"name\":\"execution_risk\",\"kind\":\"observed\",\"parents\":[],\"cpt\":{\"\":{\"low\":0.35,\"medium\":0.4,\"high\":0.25}}},{\"name\":\"improve\",\"kind\":\"target\",\"parents\":[\"execution_risk\",\"plausibility\"],\"cpt\":{\"low|low\":{\"false\":0.7,\"true\":0.3},\"low|medium\":{\"false\":0.55,\"true\":0.45},\"low|high\":{\"false\":0.4,\"true\":0.6},\"medium|low\":{\"false\":0.75,\"true\":0.25},\"medium|medium\":{\"false\":0.62,\"true\":0.38},\"medium|high\":{\"false\":0.5,\"true\":0.5},\"high|low\":{\"false\":0.82,\"true\":0.18},\"high|medium\":{\"false\":0.72,\"true\":0.28},\"high|high\":{\"false\":0.62,\"true\":0.38}}}]}"
+}

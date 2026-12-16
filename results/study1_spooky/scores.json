@@ -1,0 +1,2088 @@
+{
+  "common_all_models_all_arms_n": 18,
+  "metric_interpretation": "Brier scores probability of any positive gain; top-3 regret evaluates observed gain magnitude and is descriptive.",
+  "mode": "live",
+  "models": {
+    "anthropic/claude-opus-5.5": {
+      "arms": {
+        "A": {
+          "common_all_models_pool": {
+            "brier": {
+              "exact": "3079/36000",
+              "value": 0.08552777777777777
+            },
+            "n": 18,
+            "selection": {
+              "boundary_is_partial_tie": false,
+              "boundary_slots": 1,
+              "boundary_tie_size": 1,
+              "distinct_probabilities": 15,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "1436654643404523/20000000000000000",
+                "value": 0.07183273217022615
+              },
+              "oracle_best_gain": {
+                "exact": "1436654643404523/20000000000000000",
+                "value": 0.07183273217022615
+              },
+              "pool_size": 18,
+              "probability_group_counts": {
+                "1/10": 1,
+                "1/25": 1,
+                "1/5": 4,
+                "11/20": 1,
+                "16/25": 1,
+                "2/25": 1,
+                "21/50": 1,
+                "3/5": 1,
+                "3/50": 1,
+                "33/100": 1,
+                "4/5": 1,
+                "41/50": 1,
+                "43/50": 1,
+                "67/100": 1,
+                "7/50": 1
+              },
+              "regret_at_3": {
+                "exact": "0",
+                "value": 0.0
+              },
+              "requested_k": 3,
+              "tied_candidates": 4,
+              "uniform_boundary_subsets": 1
+            }
+          },
+          "failed_n": 1,
+          "matched_all_arms_pool": {
+            "brier": {
+              "exact": "863/5750",
+              "value": 0.15008695652173912
+            },
+            "n": 23,
+            "selection": {
+              "boundary_is_partial_tie": false,
+              "boundary_slots": 1,
+              "boundary_tie_size": 1,
+              "distinct_probabilities": 18,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "1436654643404523/20000000000000000",
+                "value": 0.07183273217022615
+              },
+              "oracle_best_gain": {
+                "exact": "1436654643404523/20000000000000000",
+                "value": 0.07183273217022615
+              },
+              "pool_size": 23,
+              "probability_group_counts": {
+                "1/10": 1,
+                "1/25": 1,
+                "1/4": 1,
+                "1/5": 5,
+                "11/20": 1,
+                "16/25": 1,
+                "2/25": 1,
+                "2/5": 1,
+                "21/50": 1,
+                "3/5": 2,
+                "3/50": 1,
+                "33/100": 1,
+                "4/5": 1,
+                "41/50": 1,
+                "43/50": 1,
+                "67/100": 1,
+                "7/10": 1,
+                "7/50": 1
+              },
+              "regret_at_3": {
+                "exact": "0",
+                "value": 0.0
+              },
+              "requested_k": 3,
+              "tied_candidates": 7,
+              "uniform_boundary_subsets": 1
+            }
+          },
+          "own_valid_pool": {
+            "brier": {
+              "exact": "863/5750",
+              "value": 0.15008695652173912
+            },
+            "n": 23,
+            "selection": {
+              "boundary_is_partial_tie": false,
+              "boundary_slots": 1,
+              "boundary_tie_size": 1,
+              "distinct_probabilities": 18,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "1436654643404523/20000000000000000",
+                "value": 0.07183273217022615
+              },
+              "oracle_best_gain": {
+                "exact": "1436654643404523/20000000000000000",
+                "value": 0.07183273217022615
+              },
+              "pool_size": 23,
+              "probability_group_counts": {
+                "1/10": 1,
+                "1/25": 1,
+                "1/4": 1,
+                "1/5": 5,
+                "11/20": 1,
+                "16/25": 1,
+                "2/25": 1,
+                "2/5": 1,
+                "21/50": 1,
+                "3/5": 2,
+                "3/50": 1,
+                "33/100": 1,
+                "4/5": 1,
+                "41/50": 1,
+                "43/50": 1,
+                "67/100": 1,
+                "7/10": 1,
+                "7/50": 1
+              },
+              "regret_at_3": {
+                "exact": "0",
+                "value": 0.0
+              },
+              "requested_k": 3,
+              "tied_candidates": 7,
+              "uniform_boundary_subsets": 1
+            }
+          },
+          "valid_n": 23
+        },
+        "B": {
+          "common_all_models_pool": {
+            "brier": {
+              "exact": "15209/90000",
+              "value": 0.16898888888888888
+            },
+            "n": 18,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 1,
+              "boundary_tie_size": 2,
+              "distinct_probabilities": 6,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "13519005145479449/200000000000000000",
+                "value": 0.06759502572739724
+              },
+              "oracle_best_gain": {
+                "exact": "1436654643404523/20000000000000000",
+                "value": 0.07183273217022615
+              },
+              "pool_size": 18,
+              "probability_group_counts": {
+                "1/2": 2,
+                "19/50": 1,
+                "3/10": 10,
+                "3/5": 2,
+                "9/20": 2,
+                "9/50": 1
+              },
+              "regret_at_3": {
+                "exact": "847541288565781/200000000000000000",
+                "value": 0.004237706442828905
+              },
+              "requested_k": 3,
+              "tied_candidates": 16,
+              "uniform_boundary_subsets": 2
+            }
+          },
+          "failed_n": 0,
+          "matched_all_arms_pool": {
+            "brier": {
+              "exact": "46443/230000",
+              "value": 0.20192608695652173
+            },
+            "n": 23,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 3,
+              "boundary_tie_size": 4,
+              "distinct_probabilities": 6,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "3004207937202879/50000000000000000",
+                "value": 0.06008415874405758
+              },
+              "oracle_best_gain": {
+                "exact": "1436654643404523/20000000000000000",
+                "value": 0.07183273217022615
+              },
+              "pool_size": 23,
+              "probability_group_counts": {
+                "1/2": 2,
+                "19/50": 1,
+                "3/10": 12,
+                "3/5": 4,
+                "9/20": 3,
+                "9/50": 1
+              },
+              "regret_at_3": {
+                "exact": "1174857342616857/100000000000000000",
+                "value": 0.01174857342616857
+              },
+              "requested_k": 3,
+              "tied_candidates": 21,
+              "uniform_boundary_subsets": 4
+            }
+          },
+          "own_valid_pool": {
+            "brier": {
+              "exact": "48043/240000",
+              "value": 0.20017916666666666
+            },
+            "n": 24,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 3,
+              "boundary_tie_size": 5,
+              "distinct_probabilities": 6,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "282030212401017/4000000000000000",
+                "value": 0.07050755310025425
+              },
+              "oracle_best_gain": {
+                "exact": "7745648267105203/100000000000000000",
+                "value": 0.07745648267105203
+              },
+              "pool_size": 24,
+              "probability_group_counts": {
+                "1/2": 2,
+                "19/50": 1,
+                "3/10": 12,
+                "3/5": 5,
+                "9/20": 3,
+                "9/50": 1
+              },
+              "regret_at_3": {
+                "exact": "347446478539889/50000000000000000",
+                "value": 0.00694892957079778
+              },
+              "requested_k": 3,
+              "tied_candidates": 22,
+              "uniform_boundary_subsets": 10
+            }
+          },
+          "valid_n": 24
+        },
+        "C": {
+          "common_all_models_pool": {
+            "brier": {
+              "exact": "650373557/3969000000",
+              "value": 0.16386333005794912
+            },
+            "n": 18,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 1,
+              "boundary_tie_size": 2,
+              "distinct_probabilities": 6,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "13519005145479449/200000000000000000",
+                "value": 0.06759502572739724
+              },
+              "oracle_best_gain": {
+                "exact": "1436654643404523/20000000000000000",
+                "value": 0.07183273217022615
+              },
+              "pool_size": 18,
+              "probability_group_counts": {
+                "1231/2100": 2,
+                "241/600": 2,
+                "38/175": 10,
+                "8/25": 1,
+                "81/175": 2,
+                "92/875": 1
+              },
+              "regret_at_3": {
+                "exact": "847541288565781/200000000000000000",
+                "value": 0.004237706442828905
+              },
+              "requested_k": 3,
+              "tied_candidates": 16,
+              "uniform_boundary_subsets": 2
+            }
+          },
+          "failed_n": 0,
+          "matched_all_arms_pool": {
+            "brier": {
+              "exact": "2052765739/10143000000",
+              "value": 0.20238250409149167
+            },
+            "n": 23,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 3,
+              "boundary_tie_size": 4,
+              "distinct_probabilities": 6,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "3004207937202879/50000000000000000",
+                "value": 0.06008415874405758
+              },
+              "oracle_best_gain": {
+                "exact": "1436654643404523/20000000000000000",
+                "value": 0.07183273217022615
+              },
+              "pool_size": 23,
+              "probability_group_counts": {
+                "1231/2100": 4,
+                "241/600": 3,
+                "38/175": 12,
+                "8/25": 1,
+                "81/175": 2,
+                "92/875": 1
+              },
+              "regret_at_3": {
+                "exact": "1174857342616857/100000000000000000",
+                "value": 0.01174857342616857
+              },
+              "requested_k": 3,
+              "tied_candidates": 21,
+              "uniform_boundary_subsets": 4
+            }
+          },
+          "own_valid_pool": {
+            "brier": {
+              "exact": "2128281839/10584000000",
+              "value": 0.20108482983749054
+            },
+            "n": 24,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 3,
+              "boundary_tie_size": 5,
+              "distinct_probabilities": 6,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "282030212401017/4000000000000000",
+                "value": 0.07050755310025425
+              },
+              "oracle_best_gain": {
+                "exact": "7745648267105203/100000000000000000",
+                "value": 0.07745648267105203
+              },
+              "pool_size": 24,
+              "probability_group_counts": {
+                "1231/2100": 5,
+                "241/600": 3,
+                "38/175": 12,
+                "8/25": 1,
+                "81/175": 2,
+                "92/875": 1
+              },
+              "regret_at_3": {
+                "exact": "347446478539889/50000000000000000",
+                "value": 0.00694892957079778
+              },
+              "requested_k": 3,
+              "tied_candidates": 22,
+              "uniform_boundary_subsets": 10
+            }
+          },
+          "valid_n": 24
+        }
+      },
+      "improve_direction_subset": {
+        "arms": {
+          "A": {
+            "matched_n": 11,
+            "matched_pool": {
+              "brier": {
+                "exact": "22119/110000",
+                "value": 0.2010818181818182
+              },
+              "n": 11,
+              "selection": {
+                "boundary_is_partial_tie": false,
+                "boundary_slots": 1,
+                "boundary_tie_size": 1,
+                "distinct_probabilities": 10,
+                "effective_k": 3,
+                "expected_best_gain": {
+                  "exact": "1436654643404523/20000000000000000",
+                  "value": 0.07183273217022615
+                },
+                "oracle_best_gain": {
+                  "exact": "1436654643404523/20000000000000000",
+                  "value": 0.07183273217022615
+                },
+                "pool_size": 11,
+                "probability_group_counts": {
+                  "11/20": 1,
+                  "16/25": 1,
+                  "2/5": 1,
+                  "3/5": 2,
+                  "33/100": 1,
+                  "4/5": 1,
+                  "41/50": 1,
+                  "43/50": 1,
+                  "67/100": 1,
+                  "7/10": 1
+                },
+                "regret_at_3": {
+                  "exact": "0",
+                  "value": 0.0
+                },
+                "requested_k": 3,
+                "tied_candidates": 2,
+                "uniform_boundary_subsets": 1
+              }
+            },
+            "valid_n": 11
+          },
+          "B": {
+            "matched_n": 11,
+            "matched_pool": {
+              "brier": {
+                "exact": "2513/10000",
+                "value": 0.2513
+              },
+              "n": 11,
+              "selection": {
+                "boundary_is_partial_tie": true,
+                "boundary_slots": 3,
+                "boundary_tie_size": 4,
+                "distinct_probabilities": 5,
+                "effective_k": 3,
+                "expected_best_gain": {
+                  "exact": "3004207937202879/50000000000000000",
+                  "value": 0.06008415874405758
+                },
+                "oracle_best_gain": {
+                  "exact": "1436654643404523/20000000000000000",
+                  "value": 0.07183273217022615
+                },
+                "pool_size": 11,
+                "probability_group_counts": {
+                  "1/2": 2,
+                  "19/50": 1,
+                  "3/5": 4,
+                  "9/20": 3,
+                  "9/50": 1
+                },
+                "regret_at_3": {
+                  "exact": "1174857342616857/100000000000000000",
+                  "value": 0.01174857342616857
+                },
+                "requested_k": 3,
+                "tied_candidates": 9,
+                "uniform_boundary_subsets": 4
+              }
+            },
+            "valid_n": 12
+          },
+          "C": {
+            "matched_n": 11,
+            "matched_pool": {
+              "brier": {
+                "exact": "26618011/99000000",
+                "value": 0.26886879797979796
+              },
+              "n": 11,
+              "selection": {
+                "boundary_is_partial_tie": true,
+                "boundary_slots": 3,
+                "boundary_tie_size": 4,
+                "distinct_probabilities": 5,
+                "effective_k": 3,
+                "expected_best_gain": {
+                  "exact": "3004207937202879/50000000000000000",
+                  "value": 0.06008415874405758
+                },
+                "oracle_best_gain": {
+                  "exact": "1436654643404523/20000000000000000",
+                  "value": 0.07183273217022615
+                },
+                "pool_size": 11,
+                "probability_group_counts": {
+                  "1231/2100": 4,
+                  "241/600": 3,
+                  "8/25": 1,
+                  "81/175": 2,
+                  "92/875": 1
+                },
+                "regret_at_3": {
+                  "exact": "1174857342616857/100000000000000000",
+                  "value": 0.01174857342616857
+                },
+                "requested_k": 3,
+                "tied_candidates": 9,
+                "uniform_boundary_subsets": 4
+              }
+            },
+            "valid_n": 12
+          }
+        },
+        "descriptive_only": true,
+        "eligible_n": 12
+      },
+      "matched_all_arms_n": 23,
+      "rating_bucket_counts": {
+        "high|high": 0,
+        "high|low": 5,
+        "high|medium": 2,
+        "low|high": 1,
+        "low|low": 12,
+        "low|medium": 0,
+        "medium|high": 0,
+        "medium|low": 3,
+        "medium|medium": 1
+      },
+      "requested_n": 24
+    },
+    "google/gemini-4-neon": {
+      "arms": {
+        "A": {
+          "common_all_models_pool": {
+            "brier": {
+              "exact": "4043/60000",
+              "value": 0.06738333333333334
+            },
+            "n": 18,
+            "selection": {
+              "boundary_is_partial_tie": false,
+              "boundary_slots": 1,
+              "boundary_tie_size": 1,
+              "distinct_probabilities": 15,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "3167865964228417/50000000000000000",
+                "value": 0.06335731928456834
+              },
+              "oracle_best_gain": {
+                "exact": "1436654643404523/20000000000000000",
+                "value": 0.07183273217022615
+              },
+              "pool_size": 18,
+              "probability_group_counts": {
+                "1/10": 1,
+                "1/20": 1,
+                "17/25": 1,
+                "18/25": 1,
+                "2/25": 2,
+                "22/25": 1,
+                "3/100": 1,
+                "3/25": 1,
+                "3/50": 1,
+                "41/50": 3,
+                "7/100": 1,
+                "87/100": 1,
+                "89/100": 1,
+                "9/10": 1,
+                "9/50": 1
+              },
+              "regret_at_3": {
+                "exact": "847541288565781/100000000000000000",
+                "value": 0.00847541288565781
+              },
+              "requested_k": 3,
+              "tied_candidates": 5,
+              "uniform_boundary_subsets": 1
+            }
+          },
+          "failed_n": 5,
+          "matched_all_arms_pool": {
+            "brier": {
+              "exact": "12273/190000",
+              "value": 0.06459473684210526
+            },
+            "n": 19,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 1,
+              "boundary_tie_size": 2,
+              "distinct_probabilities": 15,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "14081380195562037/200000000000000000",
+                "value": 0.07040690097781019
+              },
+              "oracle_best_gain": {
+                "exact": "7745648267105203/100000000000000000",
+                "value": 0.07745648267105203
+              },
+              "pool_size": 19,
+              "probability_group_counts": {
+                "1/10": 1,
+                "1/20": 1,
+                "17/25": 1,
+                "18/25": 1,
+                "2/25": 2,
+                "22/25": 2,
+                "3/100": 1,
+                "3/25": 1,
+                "3/50": 1,
+                "41/50": 3,
+                "7/100": 1,
+                "87/100": 1,
+                "89/100": 1,
+                "9/10": 1,
+                "9/50": 1
+              },
+              "regret_at_3": {
+                "exact": "1409916338648369/200000000000000000",
+                "value": 0.007049581693241845
+              },
+              "requested_k": 3,
+              "tied_candidates": 7,
+              "uniform_boundary_subsets": 2
+            }
+          },
+          "own_valid_pool": {
+            "brier": {
+              "exact": "12273/190000",
+              "value": 0.06459473684210526
+            },
+            "n": 19,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 1,
+              "boundary_tie_size": 2,
+              "distinct_probabilities": 15,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "14081380195562037/200000000000000000",
+                "value": 0.07040690097781019
+              },
+              "oracle_best_gain": {
+                "exact": "7745648267105203/100000000000000000",
+                "value": 0.07745648267105203
+              },
+              "pool_size": 19,
+              "probability_group_counts": {
+                "1/10": 1,
+                "1/20": 1,
+                "17/25": 1,
+                "18/25": 1,
+                "2/25": 2,
+                "22/25": 2,
+                "3/100": 1,
+                "3/25": 1,
+                "3/50": 1,
+                "41/50": 3,
+                "7/100": 1,
+                "87/100": 1,
+                "89/100": 1,
+                "9/10": 1,
+                "9/50": 1
+              },
+              "regret_at_3": {
+                "exact": "1409916338648369/200000000000000000",
+                "value": 0.007049581693241845
+              },
+              "requested_k": 3,
+              "tied_candidates": 7,
+              "uniform_boundary_subsets": 2
+            }
+          },
+          "valid_n": 19
+        },
+        "B": {
+          "common_all_models_pool": {
+            "brier": {
+              "exact": "6749/45000",
+              "value": 0.14997777777777777
+            },
+            "n": 18,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 3,
+              "boundary_tie_size": 5,
+              "distinct_probabilities": 4,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "33566651399879361/500000000000000000",
+                "value": 0.06713330279975872
+              },
+              "oracle_best_gain": {
+                "exact": "1436654643404523/20000000000000000",
+                "value": 0.07183273217022615
+              },
+              "pool_size": 18,
+              "probability_group_counts": {
+                "1/4": 9,
+                "3/5": 5,
+                "9/20": 3,
+                "9/25": 1
+              },
+              "regret_at_3": {
+                "exact": "1174857342616857/250000000000000000",
+                "value": 0.004699429370467428
+              },
+              "requested_k": 3,
+              "tied_candidates": 17,
+              "uniform_boundary_subsets": 10
+            }
+          },
+          "failed_n": 0,
+          "matched_all_arms_pool": {
+            "brier": {
+              "exact": "7149/47500",
+              "value": 0.15050526315789473
+            },
+            "n": 19,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 3,
+              "boundary_tie_size": 6,
+              "distinct_probabilities": 4,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "1129607698990709/15625000000000000",
+                "value": 0.07229489273540537
+              },
+              "oracle_best_gain": {
+                "exact": "7745648267105203/100000000000000000",
+                "value": 0.07745648267105203
+              },
+              "pool_size": 19,
+              "probability_group_counts": {
+                "1/4": 9,
+                "3/5": 6,
+                "9/20": 3,
+                "9/25": 1
+              },
+              "regret_at_3": {
+                "exact": "2580794967823327/500000000000000000",
+                "value": 0.005161589935646654
+              },
+              "requested_k": 3,
+              "tied_candidates": 18,
+              "uniform_boundary_subsets": 20
+            }
+          },
+          "own_valid_pool": {
+            "brier": {
+              "exact": "1403/7500",
+              "value": 0.18706666666666666
+            },
+            "n": 24,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 3,
+              "boundary_tie_size": 7,
+              "distinct_probabilities": 4,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "4349333168380601/62500000000000000",
+                "value": 0.06958933069408961
+              },
+              "oracle_best_gain": {
+                "exact": "7745648267105203/100000000000000000",
+                "value": 0.07745648267105203
+              },
+              "pool_size": 24,
+              "probability_group_counts": {
+                "1/4": 10,
+                "3/5": 7,
+                "9/20": 6,
+                "9/25": 1
+              },
+              "regret_at_3": {
+                "exact": "3933575988481207/500000000000000000",
+                "value": 0.007867151976962415
+              },
+              "requested_k": 3,
+              "tied_candidates": 23,
+              "uniform_boundary_subsets": 35
+            }
+          },
+          "valid_n": 24
+        },
+        "C": {
+          "common_all_models_pool": {
+            "brier": {
+              "exact": "6625937/45360000",
+              "value": 0.1460744488536155
+            },
+            "n": 18,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 3,
+              "boundary_tie_size": 5,
+              "distinct_probabilities": 4,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "33566651399879361/500000000000000000",
+                "value": 0.06713330279975872
+              },
+              "oracle_best_gain": {
+                "exact": "1436654643404523/20000000000000000",
+                "value": 0.07183273217022615
+              },
+              "pool_size": 18,
+              "probability_group_counts": {
+                "1231/2100": 5,
+                "241/600": 3,
+                "38/175": 9,
+                "8/25": 1
+              },
+              "regret_at_3": {
+                "exact": "1174857342616857/250000000000000000",
+                "value": 0.004699429370467428
+              },
+              "requested_k": 3,
+              "tied_candidates": 17,
+              "uniform_boundary_subsets": 10
+            }
+          },
+          "failed_n": 0,
+          "matched_all_arms_pool": {
+            "brier": {
+              "exact": "16467401/111720000",
+              "value": 0.14739886322950232
+            },
+            "n": 19,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 3,
+              "boundary_tie_size": 6,
+              "distinct_probabilities": 4,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "1129607698990709/15625000000000000",
+                "value": 0.07229489273540537
+              },
+              "oracle_best_gain": {
+                "exact": "7745648267105203/100000000000000000",
+                "value": 0.07745648267105203
+              },
+              "pool_size": 19,
+              "probability_group_counts": {
+                "1231/2100": 6,
+                "241/600": 3,
+                "38/175": 9,
+                "8/25": 1
+              },
+              "regret_at_3": {
+                "exact": "2580794967823327/500000000000000000",
+                "value": 0.005161589935646654
+              },
+              "requested_k": 3,
+              "tied_candidates": 18,
+              "uniform_boundary_subsets": 20
+            }
+          },
+          "own_valid_pool": {
+            "brier": {
+              "exact": "39140849/211680000",
+              "value": 0.1849057492441421
+            },
+            "n": 24,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 3,
+              "boundary_tie_size": 7,
+              "distinct_probabilities": 4,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "4349333168380601/62500000000000000",
+                "value": 0.06958933069408961
+              },
+              "oracle_best_gain": {
+                "exact": "7745648267105203/100000000000000000",
+                "value": 0.07745648267105203
+              },
+              "pool_size": 24,
+              "probability_group_counts": {
+                "1231/2100": 7,
+                "241/600": 6,
+                "38/175": 10,
+                "8/25": 1
+              },
+              "regret_at_3": {
+                "exact": "3933575988481207/500000000000000000",
+                "value": 0.007867151976962415
+              },
+              "requested_k": 3,
+              "tied_candidates": 23,
+              "uniform_boundary_subsets": 35
+            }
+          },
+          "valid_n": 24
+        }
+      },
+      "improve_direction_subset": {
+        "arms": {
+          "A": {
+            "matched_n": 9,
+            "matched_pool": {
+              "brier": {
+                "exact": "3137/45000",
+                "value": 0.06971111111111111
+              },
+              "n": 9,
+              "selection": {
+                "boundary_is_partial_tie": true,
+                "boundary_slots": 1,
+                "boundary_tie_size": 2,
+                "distinct_probabilities": 7,
+                "effective_k": 3,
+                "expected_best_gain": {
+                  "exact": "14081380195562037/200000000000000000",
+                  "value": 0.07040690097781019
+                },
+                "oracle_best_gain": {
+                  "exact": "7745648267105203/100000000000000000",
+                  "value": 0.07745648267105203
+                },
+                "pool_size": 9,
+                "probability_group_counts": {
+                  "17/25": 1,
+                  "22/25": 2,
+                  "41/50": 2,
+                  "87/100": 1,
+                  "89/100": 1,
+                  "9/10": 1,
+                  "9/50": 1
+                },
+                "regret_at_3": {
+                  "exact": "1409916338648369/200000000000000000",
+                  "value": 0.007049581693241845
+                },
+                "requested_k": 3,
+                "tied_candidates": 4,
+                "uniform_boundary_subsets": 2
+              }
+            },
+            "valid_n": 9
+          },
+          "B": {
+            "matched_n": 9,
+            "matched_pool": {
+              "brier": {
+                "exact": "7973/45000",
+                "value": 0.17717777777777777
+              },
+              "n": 9,
+              "selection": {
+                "boundary_is_partial_tie": true,
+                "boundary_slots": 3,
+                "boundary_tie_size": 6,
+                "distinct_probabilities": 3,
+                "effective_k": 3,
+                "expected_best_gain": {
+                  "exact": "1129607698990709/15625000000000000",
+                  "value": 0.07229489273540537
+                },
+                "oracle_best_gain": {
+                  "exact": "7745648267105203/100000000000000000",
+                  "value": 0.07745648267105203
+                },
+                "pool_size": 9,
+                "probability_group_counts": {
+                  "3/5": 6,
+                  "9/20": 2,
+                  "9/25": 1
+                },
+                "regret_at_3": {
+                  "exact": "2580794967823327/500000000000000000",
+                  "value": 0.005161589935646654
+                },
+                "requested_k": 3,
+                "tied_candidates": 8,
+                "uniform_boundary_subsets": 20
+              }
+            },
+            "valid_n": 12
+          },
+          "C": {
+            "matched_n": 9,
+            "matched_pool": {
+              "brier": {
+                "exact": "14545669/79380000",
+                "value": 0.183240980095742
+              },
+              "n": 9,
+              "selection": {
+                "boundary_is_partial_tie": true,
+                "boundary_slots": 3,
+                "boundary_tie_size": 6,
+                "distinct_probabilities": 3,
+                "effective_k": 3,
+                "expected_best_gain": {
+                  "exact": "1129607698990709/15625000000000000",
+                  "value": 0.07229489273540537
+                },
+                "oracle_best_gain": {
+                  "exact": "7745648267105203/100000000000000000",
+                  "value": 0.07745648267105203
+                },
+                "pool_size": 9,
+                "probability_group_counts": {
+                  "1231/2100": 6,
+                  "241/600": 2,
+                  "8/25": 1
+                },
+                "regret_at_3": {
+                  "exact": "2580794967823327/500000000000000000",
+                  "value": 0.005161589935646654
+                },
+                "requested_k": 3,
+                "tied_candidates": 8,
+                "uniform_boundary_subsets": 20
+              }
+            },
+            "valid_n": 12
+          }
+        },
+        "descriptive_only": true,
+        "eligible_n": 12
+      },
+      "matched_all_arms_n": 19,
+      "rating_bucket_counts": {
+        "high|high": 0,
+        "high|low": 7,
+        "high|medium": 0,
+        "low|high": 0,
+        "low|low": 10,
+        "low|medium": 0,
+        "medium|high": 0,
+        "medium|low": 6,
+        "medium|medium": 1
+      },
+      "requested_n": 24
+    },
+    "openai/gpt-6.2-sol": {
+      "arms": {
+        "A": {
+          "common_all_models_pool": {
+            "brier": {
+              "exact": "2069/36000",
+              "value": 0.05747222222222222
+            },
+            "n": 18,
+            "selection": {
+              "boundary_is_partial_tie": false,
+              "boundary_slots": 2,
+              "boundary_tie_size": 2,
+              "distinct_probabilities": 16,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "1436654643404523/20000000000000000",
+                "value": 0.07183273217022615
+              },
+              "oracle_best_gain": {
+                "exact": "1436654643404523/20000000000000000",
+                "value": 0.07183273217022615
+              },
+              "pool_size": 18,
+              "probability_group_counts": {
+                "1/4": 1,
+                "1/5": 1,
+                "1/50": 1,
+                "11/50": 1,
+                "13/100": 1,
+                "17/25": 1,
+                "23/25": 1,
+                "27/100": 1,
+                "29/100": 1,
+                "37/50": 1,
+                "39/50": 1,
+                "4/25": 2,
+                "4/5": 1,
+                "49/50": 2,
+                "9/50": 1,
+                "99/100": 1
+              },
+              "regret_at_3": {
+                "exact": "0",
+                "value": 0.0
+              },
+              "requested_k": 3,
+              "tied_candidates": 4,
+              "uniform_boundary_subsets": 1
+            }
+          },
+          "failed_n": 0,
+          "matched_all_arms_pool": {
+            "brier": {
+              "exact": "26879/240000",
+              "value": 0.11199583333333334
+            },
+            "n": 24,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 2,
+              "boundary_tie_size": 3,
+              "distinct_probabilities": 19,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "22674569751233021/300000000000000000",
+                "value": 0.07558189917077673
+              },
+              "oracle_best_gain": {
+                "exact": "7745648267105203/100000000000000000",
+                "value": 0.07745648267105203
+              },
+              "pool_size": 24,
+              "probability_group_counts": {
+                "1/4": 1,
+                "1/5": 1,
+                "1/50": 1,
+                "11/50": 2,
+                "13/100": 1,
+                "17/25": 1,
+                "18/25": 1,
+                "23/100": 1,
+                "23/25": 1,
+                "27/100": 1,
+                "29/100": 1,
+                "37/50": 1,
+                "39/50": 2,
+                "4/25": 2,
+                "4/5": 1,
+                "49/50": 3,
+                "57/100": 1,
+                "9/50": 1,
+                "99/100": 1
+              },
+              "regret_at_3": {
+                "exact": "140593762520647/75000000000000000",
+                "value": 0.0018745835002752934
+              },
+              "requested_k": 3,
+              "tied_candidates": 9,
+              "uniform_boundary_subsets": 3
+            }
+          },
+          "own_valid_pool": {
+            "brier": {
+              "exact": "26879/240000",
+              "value": 0.11199583333333334
+            },
+            "n": 24,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 2,
+              "boundary_tie_size": 3,
+              "distinct_probabilities": 19,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "22674569751233021/300000000000000000",
+                "value": 0.07558189917077673
+              },
+              "oracle_best_gain": {
+                "exact": "7745648267105203/100000000000000000",
+                "value": 0.07745648267105203
+              },
+              "pool_size": 24,
+              "probability_group_counts": {
+                "1/4": 1,
+                "1/5": 1,
+                "1/50": 1,
+                "11/50": 2,
+                "13/100": 1,
+                "17/25": 1,
+                "18/25": 1,
+                "23/100": 1,
+                "23/25": 1,
+                "27/100": 1,
+                "29/100": 1,
+                "37/50": 1,
+                "39/50": 2,
+                "4/25": 2,
+                "4/5": 1,
+                "49/50": 3,
+                "57/100": 1,
+                "9/50": 1,
+                "99/100": 1
+              },
+              "regret_at_3": {
+                "exact": "140593762520647/75000000000000000",
+                "value": 0.0018745835002752934
+              },
+              "requested_k": 3,
+              "tied_candidates": 9,
+              "uniform_boundary_subsets": 3
+            }
+          },
+          "valid_n": 24
+        },
+        "B": {
+          "common_all_models_pool": {
+            "brier": {
+              "exact": "18451/90000",
+              "value": 0.20501111111111112
+            },
+            "n": 18,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 3,
+              "boundary_tie_size": 4,
+              "distinct_probabilities": 4,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "212610298906563/3200000000000000",
+                "value": 0.06644071840830093
+              },
+              "oracle_best_gain": {
+                "exact": "1436654643404523/20000000000000000",
+                "value": 0.07183273217022615
+              },
+              "pool_size": 18,
+              "probability_group_counts": {
+                "39/100": 2,
+                "49/100": 8,
+                "67/100": 4,
+                "8/25": 4
+              },
+              "regret_at_3": {
+                "exact": "431361100954017/80000000000000000",
+                "value": 0.005392013761925212
+              },
+              "requested_k": 3,
+              "tied_candidates": 18,
+              "uniform_boundary_subsets": 4
+            }
+          },
+          "failed_n": 0,
+          "matched_all_arms_pool": {
+            "brier": {
+              "exact": "12743/60000",
+              "value": 0.21238333333333334
+            },
+            "n": 24,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 3,
+              "boundary_tie_size": 7,
+              "distinct_probabilities": 4,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "223640360672218799/3500000000000000000",
+                "value": 0.06389724590634822
+              },
+              "oracle_best_gain": {
+                "exact": "7745648267105203/100000000000000000",
+                "value": 0.07745648267105203
+              },
+              "pool_size": 24,
+              "probability_group_counts": {
+                "39/100": 2,
+                "49/100": 11,
+                "67/100": 7,
+                "8/25": 4
+              },
+              "regret_at_3": {
+                "exact": "23728664338231653/1750000000000000000",
+                "value": 0.013559236764703803
+              },
+              "requested_k": 3,
+              "tied_candidates": 24,
+              "uniform_boundary_subsets": 35
+            }
+          },
+          "own_valid_pool": {
+            "brier": {
+              "exact": "12743/60000",
+              "value": 0.21238333333333334
+            },
+            "n": 24,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 3,
+              "boundary_tie_size": 7,
+              "distinct_probabilities": 4,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "223640360672218799/3500000000000000000",
+                "value": 0.06389724590634822
+              },
+              "oracle_best_gain": {
+                "exact": "7745648267105203/100000000000000000",
+                "value": 0.07745648267105203
+              },
+              "pool_size": 24,
+              "probability_group_counts": {
+                "39/100": 2,
+                "49/100": 11,
+                "67/100": 7,
+                "8/25": 4
+              },
+              "regret_at_3": {
+                "exact": "23728664338231653/1750000000000000000",
+                "value": 0.013559236764703803
+              },
+              "requested_k": 3,
+              "tied_candidates": 24,
+              "uniform_boundary_subsets": 35
+            }
+          },
+          "valid_n": 24
+        },
+        "C": {
+          "common_all_models_pool": {
+            "brier": {
+              "exact": "2566199/13230000",
+              "value": 0.1939681783824641
+            },
+            "n": 18,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 3,
+              "boundary_tie_size": 4,
+              "distinct_probabilities": 4,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "212610298906563/3200000000000000",
+                "value": 0.06644071840830093
+              },
+              "oracle_best_gain": {
+                "exact": "1436654643404523/20000000000000000",
+                "value": 0.07183273217022615
+              },
+              "pool_size": 18,
+              "probability_group_counts": {
+                "1231/2100": 4,
+                "241/600": 8,
+                "38/175": 4,
+                "8/25": 2
+              },
+              "regret_at_3": {
+                "exact": "431361100954017/80000000000000000",
+                "value": 0.005392013761925212
+              },
+              "requested_k": 3,
+              "tied_candidates": 18,
+              "uniform_boundary_subsets": 4
+            }
+          },
+          "failed_n": 0,
+          "matched_all_arms_pool": {
+            "brier": {
+              "exact": "5713241/28224000",
+              "value": 0.2024249220521542
+            },
+            "n": 24,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 3,
+              "boundary_tie_size": 7,
+              "distinct_probabilities": 4,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "223640360672218799/3500000000000000000",
+                "value": 0.06389724590634822
+              },
+              "oracle_best_gain": {
+                "exact": "7745648267105203/100000000000000000",
+                "value": 0.07745648267105203
+              },
+              "pool_size": 24,
+              "probability_group_counts": {
+                "1231/2100": 7,
+                "241/600": 11,
+                "38/175": 4,
+                "8/25": 2
+              },
+              "regret_at_3": {
+                "exact": "23728664338231653/1750000000000000000",
+                "value": 0.013559236764703803
+              },
+              "requested_k": 3,
+              "tied_candidates": 24,
+              "uniform_boundary_subsets": 35
+            }
+          },
+          "own_valid_pool": {
+            "brier": {
+              "exact": "5713241/28224000",
+              "value": 0.2024249220521542
+            },
+            "n": 24,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 3,
+              "boundary_tie_size": 7,
+              "distinct_probabilities": 4,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "223640360672218799/3500000000000000000",
+                "value": 0.06389724590634822
+              },
+              "oracle_best_gain": {
+                "exact": "7745648267105203/100000000000000000",
+                "value": 0.07745648267105203
+              },
+              "pool_size": 24,
+              "probability_group_counts": {
+                "1231/2100": 7,
+                "241/600": 11,
+                "38/175": 4,
+                "8/25": 2
+              },
+              "regret_at_3": {
+                "exact": "23728664338231653/1750000000000000000",
+                "value": 0.013559236764703803
+              },
+              "requested_k": 3,
+              "tied_candidates": 24,
+              "uniform_boundary_subsets": 35
+            }
+          },
+          "valid_n": 24
+        }
+      },
+      "improve_direction_subset": {
+        "arms": {
+          "A": {
+            "matched_n": 12,
+            "matched_pool": {
+              "brier": {
+                "exact": "16327/120000",
+                "value": 0.13605833333333334
+              },
+              "n": 12,
+              "selection": {
+                "boundary_is_partial_tie": true,
+                "boundary_slots": 2,
+                "boundary_tie_size": 3,
+                "distinct_probabilities": 9,
+                "effective_k": 3,
+                "expected_best_gain": {
+                  "exact": "22674569751233021/300000000000000000",
+                  "value": 0.07558189917077673
+                },
+                "oracle_best_gain": {
+                  "exact": "7745648267105203/100000000000000000",
+                  "value": 0.07745648267105203
+                },
+                "pool_size": 12,
+                "probability_group_counts": {
+                  "1/4": 1,
+                  "17/25": 1,
+                  "18/25": 1,
+                  "23/25": 1,
+                  "39/50": 2,
+                  "4/5": 1,
+                  "49/50": 3,
+                  "57/100": 1,
+                  "99/100": 1
+                },
+                "regret_at_3": {
+                  "exact": "140593762520647/75000000000000000",
+                  "value": 0.0018745835002752934
+                },
+                "requested_k": 3,
+                "tied_candidates": 5,
+                "uniform_boundary_subsets": 3
+              }
+            },
+            "valid_n": 12
+          },
+          "B": {
+            "matched_n": 12,
+            "matched_pool": {
+              "brier": {
+                "exact": "6817/30000",
+                "value": 0.22723333333333334
+              },
+              "n": 12,
+              "selection": {
+                "boundary_is_partial_tie": true,
+                "boundary_slots": 3,
+                "boundary_tie_size": 7,
+                "distinct_probabilities": 3,
+                "effective_k": 3,
+                "expected_best_gain": {
+                  "exact": "223640360672218799/3500000000000000000",
+                  "value": 0.06389724590634822
+                },
+                "oracle_best_gain": {
+                  "exact": "7745648267105203/100000000000000000",
+                  "value": 0.07745648267105203
+                },
+                "pool_size": 12,
+                "probability_group_counts": {
+                  "39/100": 2,
+                  "49/100": 3,
+                  "67/100": 7
+                },
+                "regret_at_3": {
+                  "exact": "23728664338231653/1750000000000000000",
+                  "value": 0.013559236764703803
+                },
+                "requested_k": 3,
+                "tied_candidates": 12,
+                "uniform_boundary_subsets": 35
+              }
+            },
+            "valid_n": 12
+          },
+          "C": {
+            "matched_n": 12,
+            "matched_pool": {
+              "brier": {
+                "exact": "7523641/30240000",
+                "value": 0.24879765211640212
+              },
+              "n": 12,
+              "selection": {
+                "boundary_is_partial_tie": true,
+                "boundary_slots": 3,
+                "boundary_tie_size": 7,
+                "distinct_probabilities": 3,
+                "effective_k": 3,
+                "expected_best_gain": {
+                  "exact": "223640360672218799/3500000000000000000",
+                  "value": 0.06389724590634822
+                },
+                "oracle_best_gain": {
+                  "exact": "7745648267105203/100000000000000000",
+                  "value": 0.07745648267105203
+                },
+                "pool_size": 12,
+                "probability_group_counts": {
+                  "1231/2100": 7,
+                  "241/600": 3,
+                  "8/25": 2
+                },
+                "regret_at_3": {
+                  "exact": "23728664338231653/1750000000000000000",
+                  "value": 0.013559236764703803
+                },
+                "requested_k": 3,
+                "tied_candidates": 12,
+                "uniform_boundary_subsets": 35
+              }
+            },
+            "valid_n": 12
+          }
+        },
+        "descriptive_only": true,
+        "eligible_n": 12
+      },
+      "matched_all_arms_n": 24,
+      "rating_bucket_counts": {
+        "high|high": 0,
+        "high|low": 7,
+        "high|medium": 0,
+        "low|high": 0,
+        "low|low": 4,
+        "low|medium": 0,
+        "medium|high": 0,
+        "medium|low": 11,
+        "medium|medium": 2
+      },
+      "requested_n": 24
+    },
+    "z-ai/glm-5.3": {
+      "arms": {
+        "A": {
+          "common_all_models_pool": {
+            "brier": {
+              "exact": "33271/180000",
+              "value": 0.18483888888888889
+            },
+            "n": 18,
+            "selection": {
+              "boundary_is_partial_tie": false,
+              "boundary_slots": 3,
+              "boundary_tie_size": 3,
+              "distinct_probabilities": 10,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "1436654643404523/20000000000000000",
+                "value": 0.07183273217022615
+              },
+              "oracle_best_gain": {
+                "exact": "1436654643404523/20000000000000000",
+                "value": 0.07183273217022615
+              },
+              "pool_size": 18,
+              "probability_group_counts": {
+                "1/10": 1,
+                "1/2": 3,
+                "1/4": 1,
+                "11/20": 1,
+                "11/50": 1,
+                "3/20": 2,
+                "3/25": 2,
+                "3/5": 3,
+                "9/20": 3,
+                "9/50": 1
+              },
+              "regret_at_3": {
+                "exact": "0",
+                "value": 0.0
+              },
+              "requested_k": 3,
+              "tied_candidates": 13,
+              "uniform_boundary_subsets": 1
+            }
+          },
+          "failed_n": 0,
+          "matched_all_arms_pool": {
+            "brier": {
+              "exact": "1043/4800",
+              "value": 0.21729166666666666
+            },
+            "n": 24,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 3,
+              "boundary_tie_size": 4,
+              "distinct_probabilities": 12,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "27885551579524679/400000000000000000",
+                "value": 0.0697138789488117
+              },
+              "oracle_best_gain": {
+                "exact": "7745648267105203/100000000000000000",
+                "value": 0.07745648267105203
+              },
+              "pool_size": 24,
+              "probability_group_counts": {
+                "1/10": 1,
+                "1/2": 3,
+                "1/4": 1,
+                "11/20": 3,
+                "11/50": 1,
+                "12/25": 1,
+                "3/10": 1,
+                "3/20": 2,
+                "3/25": 2,
+                "3/5": 4,
+                "9/20": 4,
+                "9/50": 1
+              },
+              "regret_at_3": {
+                "exact": "3097041488896133/400000000000000000",
+                "value": 0.0077426037222403325
+              },
+              "requested_k": 3,
+              "tied_candidates": 18,
+              "uniform_boundary_subsets": 4
+            }
+          },
+          "own_valid_pool": {
+            "brier": {
+              "exact": "1043/4800",
+              "value": 0.21729166666666666
+            },
+            "n": 24,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 3,
+              "boundary_tie_size": 4,
+              "distinct_probabilities": 12,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "27885551579524679/400000000000000000",
+                "value": 0.0697138789488117
+              },
+              "oracle_best_gain": {
+                "exact": "7745648267105203/100000000000000000",
+                "value": 0.07745648267105203
+              },
+              "pool_size": 24,
+              "probability_group_counts": {
+                "1/10": 1,
+                "1/2": 3,
+                "1/4": 1,
+                "11/20": 3,
+                "11/50": 1,
+                "12/25": 1,
+                "3/10": 1,
+                "3/20": 2,
+                "3/25": 2,
+                "3/5": 4,
+                "9/20": 4,
+                "9/50": 1
+              },
+              "regret_at_3": {
+                "exact": "3097041488896133/400000000000000000",
+                "value": 0.0077426037222403325
+              },
+              "requested_k": 3,
+              "tied_candidates": 18,
+              "uniform_boundary_subsets": 4
+            }
+          },
+          "valid_n": 24
+        },
+        "B": {
+          "common_all_models_pool": {
+            "brier": {
+              "exact": "7/32",
+              "value": 0.21875
+            },
+            "n": 18,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 2,
+              "boundary_tie_size": 8,
+              "distinct_probabilities": 4,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "137943708101270629/2800000000000000000",
+                "value": 0.049265610036168084
+              },
+              "oracle_best_gain": {
+                "exact": "1436654643404523/20000000000000000",
+                "value": 0.07183273217022615
+              },
+              "pool_size": 18,
+              "probability_group_counts": {
+                "1/2": 8,
+                "1/4": 6,
+                "3/8": 3,
+                "5/8": 1
+              },
+              "regret_at_3": {
+                "exact": "63187941975362591/2800000000000000000",
+                "value": 0.02256712213405807
+              },
+              "requested_k": 3,
+              "tied_candidates": 17,
+              "uniform_boundary_subsets": 28
+            }
+          },
+          "failed_n": 0,
+          "matched_all_arms_pool": {
+            "brier": {
+              "exact": "119/512",
+              "value": 0.232421875
+            },
+            "n": 24,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 2,
+              "boundary_tie_size": 13,
+              "distinct_probabilities": 4,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "378959597091465947/7800000000000000000",
+                "value": 0.04858456372967512
+              },
+              "oracle_best_gain": {
+                "exact": "7745648267105203/100000000000000000",
+                "value": 0.07745648267105203
+              },
+              "pool_size": 24,
+              "probability_group_counts": {
+                "1/2": 13,
+                "1/4": 6,
+                "3/8": 4,
+                "5/8": 1
+              },
+              "regret_at_3": {
+                "exact": "225200967742739887/7800000000000000000",
+                "value": 0.028871918941376907
+              },
+              "requested_k": 3,
+              "tied_candidates": 23,
+              "uniform_boundary_subsets": 78
+            }
+          },
+          "own_valid_pool": {
+            "brier": {
+              "exact": "119/512",
+              "value": 0.232421875
+            },
+            "n": 24,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 2,
+              "boundary_tie_size": 13,
+              "distinct_probabilities": 4,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "378959597091465947/7800000000000000000",
+                "value": 0.04858456372967512
+              },
+              "oracle_best_gain": {
+                "exact": "7745648267105203/100000000000000000",
+                "value": 0.07745648267105203
+              },
+              "pool_size": 24,
+              "probability_group_counts": {
+                "1/2": 13,
+                "1/4": 6,
+                "3/8": 4,
+                "5/8": 1
+              },
+              "regret_at_3": {
+                "exact": "225200967742739887/7800000000000000000",
+                "value": 0.028871918941376907
+              },
+              "requested_k": 3,
+              "tied_candidates": 23,
+              "uniform_boundary_subsets": 78
+            }
+          },
+          "valid_n": 24
+        },
+        "C": {
+          "common_all_models_pool": {
+            "brier": {
+              "exact": "254837/1134000",
+              "value": 0.22472398589065257
+            },
+            "n": 18,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 2,
+              "boundary_tie_size": 8,
+              "distinct_probabilities": 4,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "137943708101270629/2800000000000000000",
+                "value": 0.049265610036168084
+              },
+              "oracle_best_gain": {
+                "exact": "1436654643404523/20000000000000000",
+                "value": 0.07183273217022615
+              },
+              "pool_size": 18,
+              "probability_group_counts": {
+                "241/600": 8,
+                "38/175": 6,
+                "8/25": 3,
+                "81/175": 1
+              },
+              "regret_at_3": {
+                "exact": "63187941975362591/2800000000000000000",
+                "value": 0.02256712213405807
+              },
+              "requested_k": 3,
+              "tied_candidates": 17,
+              "uniform_boundary_subsets": 28
+            }
+          },
+          "failed_n": 0,
+          "matched_all_arms_pool": {
+            "brier": {
+              "exact": "14382763/60480000",
+              "value": 0.23781023478835978
+            },
+            "n": 24,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 2,
+              "boundary_tie_size": 13,
+              "distinct_probabilities": 4,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "378959597091465947/7800000000000000000",
+                "value": 0.04858456372967512
+              },
+              "oracle_best_gain": {
+                "exact": "7745648267105203/100000000000000000",
+                "value": 0.07745648267105203
+              },
+              "pool_size": 24,
+              "probability_group_counts": {
+                "241/600": 13,
+                "38/175": 6,
+                "8/25": 4,
+                "81/175": 1
+              },
+              "regret_at_3": {
+                "exact": "225200967742739887/7800000000000000000",
+                "value": 0.028871918941376907
+              },
+              "requested_k": 3,
+              "tied_candidates": 23,
+              "uniform_boundary_subsets": 78
+            }
+          },
+          "own_valid_pool": {
+            "brier": {
+              "exact": "14382763/60480000",
+              "value": 0.23781023478835978
+            },
+            "n": 24,
+            "selection": {
+              "boundary_is_partial_tie": true,
+              "boundary_slots": 2,
+              "boundary_tie_size": 13,
+              "distinct_probabilities": 4,
+              "effective_k": 3,
+              "expected_best_gain": {
+                "exact": "378959597091465947/7800000000000000000",
+                "value": 0.04858456372967512
+              },
+              "oracle_best_gain": {
+                "exact": "7745648267105203/100000000000000000",
+                "value": 0.07745648267105203
+              },
+              "pool_size": 24,
+              "probability_group_counts": {
+                "241/600": 13,
+                "38/175": 6,
+                "8/25": 4,
+                "81/175": 1
+              },
+              "regret_at_3": {
+                "exact": "225200967742739887/7800000000000000000",
+                "value": 0.028871918941376907
+              },
+              "requested_k": 3,
+              "tied_candidates": 23,
+              "uniform_boundary_subsets": 78
+            }
+          },
+          "valid_n": 24
+        }
+      },
+      "improve_direction_subset": {
+        "arms": {
+          "A": {
+            "matched_n": 12,
+            "matched_pool": {
+              "brier": {
+                "exact": "197/800",
+                "value": 0.24625
+              },
+              "n": 12,
+              "selection": {
+                "boundary_is_partial_tie": true,
+                "boundary_slots": 3,
+                "boundary_tie_size": 4,
+                "distinct_probabilities": 4,
+                "effective_k": 3,
+                "expected_best_gain": {
+                  "exact": "27885551579524679/400000000000000000",
+                  "value": 0.0697138789488117
+                },
+                "oracle_best_gain": {
+                  "exact": "7745648267105203/100000000000000000",
+                  "value": 0.07745648267105203
+                },
+                "pool_size": 12,
+                "probability_group_counts": {
+                  "1/2": 2,
+                  "11/20": 2,
+                  "3/5": 4,
+                  "9/20": 4
+                },
+                "regret_at_3": {
+                  "exact": "3097041488896133/400000000000000000",
+                  "value": 0.0077426037222403325
+                },
+                "requested_k": 3,
+                "tied_candidates": 12,
+                "uniform_boundary_subsets": 4
+              }
+            },
+            "valid_n": 12
+          },
+          "B": {
+            "matched_n": 12,
+            "matched_pool": {
+              "brier": {
+                "exact": "205/768",
+                "value": 0.2669270833333333
+              },
+              "n": 12,
+              "selection": {
+                "boundary_is_partial_tie": true,
+                "boundary_slots": 2,
+                "boundary_tie_size": 7,
+                "distinct_probabilities": 3,
+                "effective_k": 3,
+                "expected_best_gain": {
+                  "exact": "6508340308668091/105000000000000000",
+                  "value": 0.06198419341588658
+                },
+                "oracle_best_gain": {
+                  "exact": "7745648267105203/100000000000000000",
+                  "value": 0.07745648267105203
+                },
+                "pool_size": 12,
+                "probability_group_counts": {
+                  "1/2": 7,
+                  "3/8": 4,
+                  "5/8": 1
+                },
+                "regret_at_3": {
+                  "exact": "32491807435847443/2100000000000000000",
+                  "value": 0.01547228925516545
+                },
+                "requested_k": 3,
+                "tied_candidates": 11,
+                "uniform_boundary_subsets": 21
+              }
+            },
+            "valid_n": 12
+          },
+          "C": {
+            "matched_n": 12,
+            "matched_pool": {
+              "brier": {
+                "exact": "65164663/211680000",
+                "value": 0.30784515778533633
+              },
+              "n": 12,
+              "selection": {
+                "boundary_is_partial_tie": true,
+                "boundary_slots": 2,
+                "boundary_tie_size": 7,
+                "distinct_probabilities": 3,
+                "effective_k": 3,
+                "expected_best_gain": {
+                  "exact": "6508340308668091/105000000000000000",
+                  "value": 0.06198419341588658
+                },
+                "oracle_best_gain": {
+                  "exact": "7745648267105203/100000000000000000",
+                  "value": 0.07745648267105203
+                },
+                "pool_size": 12,
+                "probability_group_counts": {
+                  "241/600": 7,
+                  "8/25": 4,
+                  "81/175": 1
+                },
+                "regret_at_3": {
+                  "exact": "32491807435847443/2100000000000000000",
+                  "value": 0.01547228925516545
+                },
+                "requested_k": 3,
+                "tied_candidates": 11,
+                "uniform_boundary_subsets": 21
+              }
+            },
+            "valid_n": 12
+          }
+        },
+        "descriptive_only": true,
+        "eligible_n": 12
+      },
+      "matched_all_arms_n": 24,
+      "rating_bucket_counts": {
+        "high|high": 0,
+        "high|low": 0,
+        "high|medium": 1,
+        "low|high": 0,
+        "low|low": 6,
+        "low|medium": 0,
+        "medium|high": 0,
+        "medium|low": 13,
+        "medium|medium": 4
+      },
+      "requested_n": 24
+    }
+  },
+  "outcomes_provenance": "real_holdout_outcomes_evaluation_only",
+  "outcomes_sha256": "e0decddd8bea29f6f6e310511a6ccb97ab1c2300201ba538b48e30283973b67b",
+  "prediction_pool_size": 24,
+  "run_manifest_sha256": "e4246de36cd8e77ed17ec8c76ff2c5833a8d12dc55f85b7856ef9c99e838d72d",
+  "scientific_results": true,
+  "split": "holdout",
+  "tie_policy": "Uniform exact averaging over boundary-tie subsets; applied identically to A, B and C."
+}

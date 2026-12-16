@@ -1,49 +1,23 @@
 {
-  "schema_version": 1,
-  "status": "studies_1_and_2_complete_disabled_by_default",
-  "task": "spooky",
-  "gateway_requested": "openrouter",
-  "network_execution_enabled": false,
-  "paid_calls_authorized": false,
-  "request_limit": 0,
+  "network_enabled": false,
   "budget_cap_usd": 30,
-  "prompt_caching_enabled": false,
-  "secret_environment_variable_for_future_use": "OPENROUTER_API_KEY",
-  "calls_per_candidate_per_model_planned": 2,
-  "aggregation_input": "saved_plausibility_and_execution_risk_ratings_only",
-  "same_model_for_ratings_and_probability": true,
-  "automatic_model_fallback": false,
-  "routing_provider": null,
-  "provider_fallback_enabled": false,
-  "generation_settings": {
-    "temperature": null,
-    "max_tokens": 65536,
+  "api_key_env": "OPENROUTER_API_KEY",
+  "generation": {
     "reasoning_effort": "high",
+    "max_tokens": 65536,
+    "temperature": null,
     "timeout_seconds": 300
   },
-  "retry_policy": {
-    "max_transport_retries": 2,
-    "backoff_initial_seconds": 2.0,
-    "backoff_multiplier": 2.0,
-    "retryable_http_statuses": [429, 500, 502, 503, 504],
-    "max_authorship_attempts": 2,
-    "max_candidate_format_retries": 0
+  "retries": {
+    "transport": 2,
+    "backoff_seconds": 2.0,
+    "retryable_statuses": [429, 500, 502, 503, 504],
+    "authorship_attempts": 2
   },
   "models": [
-    {"slot": "gemini", "model_id": "google/gemini-4-neon", "enabled": false, "access_verified": true},
-    {"slot": "gpt", "model_id": "openai/gpt-6.2-sol", "enabled": false, "access_verified": true},
-    {"slot": "claude", "model_id": "anthropic/claude-opus-5.5", "enabled": false, "access_verified": true},
-    {"slot": "open_weight", "model_id": "z-ai/glm-5.3", "enabled": false, "access_verified": true, "selection_status": "confirmed_catalog_verified", "checkpoint_and_license_verified": false}
-  ],
-  "alternatives": [
-    {"slot": "gpt", "model_id": "openai/gpt-6.2-astra", "enabled": false, "selection_status": "previous_higher_cost_candidate_replaced_by_sol"},
-    {"slot": "open_weight", "model_id": "moonshotai/kimi-k3.1-pro", "enabled": false, "selection_status": "previous_candidate_for_discussion_only"}
-  ],
-  "before_real_calls": [
-    "Finish the walkthrough and implement a blind loader and a grouped tree split",
-    "Verify exact model availability, access, serving provider, checkpoint/license where relevant, and prices",
-    "Confirm the separate class-project account and budget cap",
-    "Freeze prompts, shared Bayesian rule, limits, routing, output validation, and retry policy",
-    "Keep secrets outside the repository and redact them from logs"
+    {"slot": "gemini", "model_id": "google/gemini-4-neon", "enabled": false},
+    {"slot": "gpt", "model_id": "openai/gpt-6.2-sol", "enabled": false},
+    {"slot": "claude", "model_id": "anthropic/claude-opus-5.5", "enabled": false},
+    {"slot": "open_weight", "model_id": "z-ai/glm-5.3", "enabled": false}
   ]
 }

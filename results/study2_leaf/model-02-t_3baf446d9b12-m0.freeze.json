@@ -1,0 +1,539 @@
+{
+  "receipt": {
+    "bindings": {
+      "attempt": 2,
+      "evaluator_sha256": "af409fbaf522709291017fd5b336216b4731d4b4eca58dc5476dc04886fdd928",
+      "fixture_only": false,
+      "model_id": "anthropic/claude-opus-5.5",
+      "model_version": "anthropic/claude-opus-5.5",
+      "protocol_sha256": "35e6b956fa2cde3f617ffe1c000ca0b2a250ca3012bb586c3cd1ec0a4026187d",
+      "provider": "Claude Platform on AWS",
+      "source_sha256": "9c6418535ee7f56683e99aef6d8cc25556d60f8fe9d7d18b78772ba0b8677eb5",
+      "stage": "m0",
+      "tree_id": "t_3baf446d9b12"
+    },
+    "diagnostics": {
+      "constant_forecast": false,
+      "distinct_probabilities": 36,
+      "maximum_exact": "61/100",
+      "minimum_exact": "19/200"
+    },
+    "edges": [
+      "change_type->h0",
+      "h0->improve",
+      "parent_strength->improve",
+      "risk_level->improve"
+    ],
+    "evidence_grid": [
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "tune_reg_calib",
+          "parent_strength": "baseline_like",
+          "risk_level": "low"
+        },
+        "evidence_mass_exact": "21/500",
+        "improve_joint_mass_exact": "1281/50000",
+        "probability": 0.61,
+        "probability_exact": "61/100",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "tune_reg_calib",
+          "parent_strength": "baseline_like",
+          "risk_level": "medium"
+        },
+        "evidence_mass_exact": "147/4000",
+        "improve_joint_mass_exact": "36309/2000000",
+        "probability": 0.494,
+        "probability_exact": "247/500",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "tune_reg_calib",
+          "parent_strength": "baseline_like",
+          "risk_level": "high"
+        },
+        "evidence_mass_exact": "21/800",
+        "improve_joint_mass_exact": "6909/800000",
+        "probability": 0.329,
+        "probability_exact": "329/1000",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "tune_reg_calib",
+          "parent_strength": "improved",
+          "risk_level": "low"
+        },
+        "evidence_mass_exact": "6/125",
+        "improve_joint_mass_exact": "711/31250",
+        "probability": 0.474,
+        "probability_exact": "237/500",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "tune_reg_calib",
+          "parent_strength": "improved",
+          "risk_level": "medium"
+        },
+        "evidence_mass_exact": "21/500",
+        "improve_joint_mass_exact": "63/4000",
+        "probability": 0.375,
+        "probability_exact": "3/8",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "tune_reg_calib",
+          "parent_strength": "improved",
+          "risk_level": "high"
+        },
+        "evidence_mass_exact": "3/100",
+        "improve_joint_mass_exact": "3/400",
+        "probability": 0.25,
+        "probability_exact": "1/4",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "tune_reg_calib",
+          "parent_strength": "highly_optimized",
+          "risk_level": "low"
+        },
+        "evidence_mass_exact": "3/100",
+        "improve_joint_mass_exact": "1953/200000",
+        "probability": 0.3255,
+        "probability_exact": "651/2000",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "tune_reg_calib",
+          "parent_strength": "highly_optimized",
+          "risk_level": "medium"
+        },
+        "evidence_mass_exact": "21/800",
+        "improve_joint_mass_exact": "5103/800000",
+        "probability": 0.243,
+        "probability_exact": "243/1000",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "tune_reg_calib",
+          "parent_strength": "highly_optimized",
+          "risk_level": "high"
+        },
+        "evidence_mass_exact": "3/160",
+        "improve_joint_mass_exact": "453/160000",
+        "probability": 0.151,
+        "probability_exact": "151/1000",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "features",
+          "parent_strength": "baseline_like",
+          "risk_level": "low"
+        },
+        "evidence_mass_exact": "7/200",
+        "improve_joint_mass_exact": "399/20000",
+        "probability": 0.57,
+        "probability_exact": "57/100",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "features",
+          "parent_strength": "baseline_like",
+          "risk_level": "medium"
+        },
+        "evidence_mass_exact": "49/1600",
+        "improve_joint_mass_exact": "11221/800000",
+        "probability": 0.458,
+        "probability_exact": "229/500",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "features",
+          "parent_strength": "baseline_like",
+          "risk_level": "high"
+        },
+        "evidence_mass_exact": "7/320",
+        "improve_joint_mass_exact": "2121/320000",
+        "probability": 0.303,
+        "probability_exact": "303/1000",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "features",
+          "parent_strength": "improved",
+          "risk_level": "low"
+        },
+        "evidence_mass_exact": "1/25",
+        "improve_joint_mass_exact": "219/12500",
+        "probability": 0.438,
+        "probability_exact": "219/500",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "features",
+          "parent_strength": "improved",
+          "risk_level": "medium"
+        },
+        "evidence_mass_exact": "7/200",
+        "improve_joint_mass_exact": "483/40000",
+        "probability": 0.345,
+        "probability_exact": "69/200",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "features",
+          "parent_strength": "improved",
+          "risk_level": "high"
+        },
+        "evidence_mass_exact": "1/40",
+        "improve_joint_mass_exact": "23/4000",
+        "probability": 0.23,
+        "probability_exact": "23/100",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "features",
+          "parent_strength": "highly_optimized",
+          "risk_level": "low"
+        },
+        "evidence_mass_exact": "1/40",
+        "improve_joint_mass_exact": "597/80000",
+        "probability": 0.2985,
+        "probability_exact": "597/2000",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "features",
+          "parent_strength": "highly_optimized",
+          "risk_level": "medium"
+        },
+        "evidence_mass_exact": "7/320",
+        "improve_joint_mass_exact": "1547/320000",
+        "probability": 0.221,
+        "probability_exact": "221/1000",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "features",
+          "parent_strength": "highly_optimized",
+          "risk_level": "high"
+        },
+        "evidence_mass_exact": "1/64",
+        "improve_joint_mass_exact": "137/64000",
+        "probability": 0.137,
+        "probability_exact": "137/1000",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "model_change",
+          "parent_strength": "baseline_like",
+          "risk_level": "low"
+        },
+        "evidence_mass_exact": "21/500",
+        "improve_joint_mass_exact": "1239/50000",
+        "probability": 0.59,
+        "probability_exact": "59/100",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "model_change",
+          "parent_strength": "baseline_like",
+          "risk_level": "medium"
+        },
+        "evidence_mass_exact": "147/4000",
+        "improve_joint_mass_exact": "17493/1000000",
+        "probability": 0.476,
+        "probability_exact": "119/250",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "model_change",
+          "parent_strength": "baseline_like",
+          "risk_level": "high"
+        },
+        "evidence_mass_exact": "21/800",
+        "improve_joint_mass_exact": "1659/200000",
+        "probability": 0.316,
+        "probability_exact": "79/250",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "model_change",
+          "parent_strength": "improved",
+          "risk_level": "low"
+        },
+        "evidence_mass_exact": "6/125",
+        "improve_joint_mass_exact": "342/15625",
+        "probability": 0.456,
+        "probability_exact": "57/125",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "model_change",
+          "parent_strength": "improved",
+          "risk_level": "medium"
+        },
+        "evidence_mass_exact": "21/500",
+        "improve_joint_mass_exact": "189/12500",
+        "probability": 0.36,
+        "probability_exact": "9/25",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "model_change",
+          "parent_strength": "improved",
+          "risk_level": "high"
+        },
+        "evidence_mass_exact": "3/100",
+        "improve_joint_mass_exact": "9/1250",
+        "probability": 0.24,
+        "probability_exact": "6/25",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "model_change",
+          "parent_strength": "highly_optimized",
+          "risk_level": "low"
+        },
+        "evidence_mass_exact": "3/100",
+        "improve_joint_mass_exact": "117/12500",
+        "probability": 0.312,
+        "probability_exact": "39/125",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "model_change",
+          "parent_strength": "highly_optimized",
+          "risk_level": "medium"
+        },
+        "evidence_mass_exact": "21/800",
+        "improve_joint_mass_exact": "609/100000",
+        "probability": 0.232,
+        "probability_exact": "29/125",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "model_change",
+          "parent_strength": "highly_optimized",
+          "risk_level": "high"
+        },
+        "evidence_mass_exact": "3/160",
+        "improve_joint_mass_exact": "27/10000",
+        "probability": 0.144,
+        "probability_exact": "18/125",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "minor",
+          "parent_strength": "baseline_like",
+          "risk_level": "low"
+        },
+        "evidence_mass_exact": "21/1000",
+        "improve_joint_mass_exact": "189/20000",
+        "probability": 0.45,
+        "probability_exact": "9/20",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "minor",
+          "parent_strength": "baseline_like",
+          "risk_level": "medium"
+        },
+        "evidence_mass_exact": "147/8000",
+        "improve_joint_mass_exact": "1029/160000",
+        "probability": 0.35,
+        "probability_exact": "7/20",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "minor",
+          "parent_strength": "baseline_like",
+          "risk_level": "high"
+        },
+        "evidence_mass_exact": "21/1600",
+        "improve_joint_mass_exact": "189/64000",
+        "probability": 0.225,
+        "probability_exact": "9/40",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "minor",
+          "parent_strength": "improved",
+          "risk_level": "low"
+        },
+        "evidence_mass_exact": "3/125",
+        "improve_joint_mass_exact": "99/12500",
+        "probability": 0.33,
+        "probability_exact": "33/100",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "minor",
+          "parent_strength": "improved",
+          "risk_level": "medium"
+        },
+        "evidence_mass_exact": "21/1000",
+        "improve_joint_mass_exact": "1071/200000",
+        "probability": 0.255,
+        "probability_exact": "51/200",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "minor",
+          "parent_strength": "improved",
+          "risk_level": "high"
+        },
+        "evidence_mass_exact": "3/200",
+        "improve_joint_mass_exact": "51/20000",
+        "probability": 0.17,
+        "probability_exact": "17/100",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "minor",
+          "parent_strength": "highly_optimized",
+          "risk_level": "low"
+        },
+        "evidence_mass_exact": "3/200",
+        "improve_joint_mass_exact": "261/80000",
+        "probability": 0.2175,
+        "probability_exact": "87/400",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "minor",
+          "parent_strength": "highly_optimized",
+          "risk_level": "medium"
+        },
+        "evidence_mass_exact": "21/1600",
+        "improve_joint_mass_exact": "651/320000",
+        "probability": 0.155,
+        "probability_exact": "31/200",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      },
+      {
+        "assignment_count": 4,
+        "evidence": {
+          "change_type": "minor",
+          "parent_strength": "highly_optimized",
+          "risk_level": "high"
+        },
+        "evidence_mass_exact": "3/320",
+        "improve_joint_mass_exact": "57/64000",
+        "probability": 0.095,
+        "probability_exact": "19/200",
+        "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522"
+      }
+    ],
+    "evidence_grid_size": 36,
+    "format_version": 2,
+    "hidden_descriptions": {
+      "h0": "Whether the proposal targets a real bottleneck of the parent, such as under- or over-regularisation or calibration slack."
+    },
+    "hidden_nodes": 1,
+    "implied_prior_p_improve_exact": "144619/400000",
+    "joint_mass_exact": "1",
+    "observed_variables": [
+      {
+        "name": "change_type",
+        "states": [
+          "tune_reg_calib",
+          "features",
+          "model_change",
+          "minor"
+        ]
+      },
+      {
+        "name": "parent_strength",
+        "states": [
+          "baseline_like",
+          "improved",
+          "highly_optimized"
+        ]
+      },
+      {
+        "name": "risk_level",
+        "states": [
+          "low",
+          "medium",
+          "high"
+        ]
+      }
+    ],
+    "raw_sha256": "9c6418535ee7f56683e99aef6d8cc25556d60f8fe9d7d18b78772ba0b8677eb5",
+    "revision_note": "Initial M_0: the change type acts through a latent 'targets a real bottleneck' variable. Parent saturation and calibration or bug risk directly lower the chance of a strict log-loss improvement. Repair: shortened change_type state names to satisfy the state-name validator.",
+    "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522",
+    "task": "leaf",
+    "validator_version": "finite-bn-msa/1"
+  },
+  "text": "{\"schema_version\":2,\"task\":\"leaf\",\"observed_schema\":[{\"name\":\"change_type\",\"question\":\"What is the primary kind of change the proposal makes relative to its parent?\",\"states\":[\"tune_reg_calib\",\"features\",\"model_change\",\"minor\"],\"state_definitions\":{\"tune_reg_calib\":\"Tunes the regularisation strength or hyperparameters via cross-validation, or adds probability calibration or temperature scaling.\",\"features\":\"Adds image-derived features, feature selection, PCA or other feature transforms.\",\"model_change\":\"Swaps the classifier family (e.g. SVM, kNN, LDA, MLP, gradient boosting) or ensembles or stacks several models.\",\"minor\":\"Cosmetic, refactoring, seed changes, or other changes with little expected effect on the predictions.\"}},{\"name\":\"parent_strength\",\"question\":\"How optimized is the immediate parent already in terms of log loss?\",\"states\":[\"baseline_like\",\"improved\",\"highly_optimized\"],\"state_definitions\":{\"baseline_like\":\"The parent is essentially the root baseline: an untuned logistic regression with C=1.\",\"improved\":\"The parent has one or two meaningful upgrades, such as tuned C or an added model.\",\"highly_optimized\":\"The parent already uses tuned and calibrated models or ensembles, and its log loss is likely near the floor.\"}},{\"name\":\"risk_level\",\"question\":\"How likely is the change to harm probability quality (overconfidence, leakage-free degradation, bugs, poorly calibrated models)?\",\"states\":[\"low\",\"medium\",\"high\"],\"state_definitions\":{\"low\":\"A conservative change with well-calibrated outputs and simple, safe code.\",\"medium\":\"Some risk of miscalibration, overfitting on about 990 samples, or implementation errors.\",\"high\":\"Likely miscalibrated (e.g. uncalibrated trees, hard clipping), a complex pipeline, or a probable bug or class misalignment.\"}}],\"nodes\":[{\"name\":\"change_type\",\"kind\":\"observed\",\"parents\":[],\"cpt\":{\"\":{\"tune_reg_calib\":0.3,\"features\":0.25,\"model_change\":0.3,\"minor\":0.15}}},{\"name\":\"parent_strength\",\"kind\":\"observed\",\"parents\":[],\"cpt\":{\"\":{\"baseline_like\":0.35,\"improved\":0.4,\"highly_optimized\":0.25}}},{\"name\":\"risk_level\",\"kind\":\"observed\",\"parents\":[],\"cpt\":{\"\":{\"low\":0.4,\"medium\":0.35,\"high\":0.25}}},{\"name\":\"h0\",\"kind\":\"hidden\",\"description\":\"Whether the proposal targets a real bottleneck of the parent, such as under- or over-regularisation or calibration slack.\",\"parents\":[\"change_type\"],\"cpt\":{\"tune_reg_calib\":{\"false\":0.35,\"true\":0.65},\"features\":{\"false\":0.45,\"true\":0.55},\"model_change\":{\"false\":0.4,\"true\":0.6},\"minor\":{\"false\":0.75,\"true\":0.25}}},{\"name\":\"improve\",\"kind\":\"target\",\"parents\":[\"h0\",\"parent_strength\",\"risk_level\"],\"cpt\":{\"false|baseline_like|low\":{\"false\":0.65,\"true\":0.35},\"false|baseline_like|medium\":{\"false\":0.74,\"true\":0.26},\"false|baseline_like|high\":{\"false\":0.84,\"true\":0.16},\"false|improved|low\":{\"false\":0.76,\"true\":0.24},\"false|improved|medium\":{\"false\":0.82,\"true\":0.18},\"false|improved|high\":{\"false\":0.88,\"true\":0.12},\"false|highly_optimized|low\":{\"false\":0.85,\"true\":0.15},\"false|highly_optimized|medium\":{\"false\":0.9,\"true\":0.1},\"false|highly_optimized|high\":{\"false\":0.94,\"true\":0.06},\"true|baseline_like|low\":{\"false\":0.25,\"true\":0.75},\"true|baseline_like|medium\":{\"false\":0.38,\"true\":0.62},\"true|baseline_like|high\":{\"false\":0.58,\"true\":0.42},\"true|improved|low\":{\"false\":0.4,\"true\":0.6},\"true|improved|medium\":{\"false\":0.52,\"true\":0.48},\"true|improved|high\":{\"false\":0.68,\"true\":0.32},\"true|highly_optimized|low\":{\"false\":0.58,\"true\":0.42},\"true|highly_optimized|medium\":{\"false\":0.68,\"true\":0.32},\"true|highly_optimized|high\":{\"false\":0.8,\"true\":0.2}}}],\"revision_note\":\"Initial M_0: the change type acts through a latent 'targets a real bottleneck' variable. Parent saturation and calibration or bug risk directly lower the chance of a strict log-loss improvement. Repair: shortened change_type state names to satisfy the state-name validator.\"}"
+}

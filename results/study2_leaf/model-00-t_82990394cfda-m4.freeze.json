@@ -1,0 +1,1598 @@
+{
+  "receipt": {
+    "bindings": {
+      "attempt": 1,
+      "evaluator_sha256": "af409fbaf522709291017fd5b336216b4731d4b4eca58dc5476dc04886fdd928",
+      "fixture_only": false,
+      "model_id": "google/gemini-4-neon",
+      "model_version": "google/gemini-4-neon",
+      "protocol_sha256": "35e6b956fa2cde3f617ffe1c000ca0b2a250ca3012bb586c3cd1ec0a4026187d",
+      "provider": "Google",
+      "source_sha256": "8a17f085f53ce2fc2d0e54b7c4182f2718755d14779abde11132b507ce8f47a7",
+      "stage": "m4",
+      "tree_id": "t_82990394cfda"
+    },
+    "diagnostics": {
+      "constant_forecast": false,
+      "distinct_probabilities": 108,
+      "maximum_exact": "223743/250000",
+      "minimum_exact": "157/5000"
+    },
+    "edges": [
+      "parent_headroom->change_lever",
+      "change_lever->h0",
+      "inductive_bias_fit->h0",
+      "change_lever->h1",
+      "validation_rigor->h1",
+      "h0->improve",
+      "h1->improve",
+      "parent_headroom->improve",
+      "change_lever->inductive_bias_fit",
+      "change_lever->validation_rigor"
+    ],
+    "evidence_grid": [
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "high",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "110187/2000000",
+        "improve_joint_mass_exact": "24653569941/500000000000",
+        "probability": 0.894972,
+        "probability_exact": "223743/250000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "high",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "6237/200000",
+        "improve_joint_mass_exact": "46384569/2000000000",
+        "probability": 0.7437,
+        "probability_exact": "7437/10000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "high",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "35343/2000000",
+        "improve_joint_mass_exact": "2040103989/250000000000",
+        "probability": 0.461784,
+        "probability_exact": "57723/125000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "medium",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "29733/1000000",
+        "improve_joint_mass_exact": "10600617291/500000000000",
+        "probability": 0.713054,
+        "probability_exact": "356527/500000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "medium",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "1683/100000",
+        "improve_joint_mass_exact": "19571607/2000000000",
+        "probability": 0.58145,
+        "probability_exact": "11629/20000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "medium",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "9537/1000000",
+        "improve_joint_mass_exact": "801556239/250000000000",
+        "probability": 0.336188,
+        "probability_exact": "84047/250000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "low",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "36729/2000000",
+        "improve_joint_mass_exact": "422860977/50000000000",
+        "probability": 0.46052,
+        "probability_exact": "11513/25000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "low",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "2079/200000",
+        "improve_joint_mass_exact": "767151/200000000",
+        "probability": 0.369,
+        "probability_exact": "369/1000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "low",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "11781/2000000",
+        "improve_joint_mass_exact": "58445541/50000000000",
+        "probability": 0.19844,
+        "probability_exact": "4961/25000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "high",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "43407/2000000",
+        "improve_joint_mass_exact": "1565386641/100000000000",
+        "probability": 0.72126,
+        "probability_exact": "36063/50000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "high",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "2457/200000",
+        "improve_joint_mass_exact": "2941029/400000000",
+        "probability": 0.5985,
+        "probability_exact": "1197/2000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "high",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "13923/2000000",
+        "improve_joint_mass_exact": "128690289/50000000000",
+        "probability": 0.36972,
+        "probability_exact": "9243/25000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "medium",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "11713/1000000",
+        "improve_joint_mass_exact": "656947031/100000000000",
+        "probability": 0.56087,
+        "probability_exact": "56087/100000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "medium",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "663/100000",
+        "improve_joint_mass_exact": "1212627/400000000",
+        "probability": 0.45725,
+        "probability_exact": "1829/4000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "medium",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "3757/1000000",
+        "improve_joint_mass_exact": "49618699/50000000000",
+        "probability": 0.26414,
+        "probability_exact": "13207/50000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "low",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "14469/2000000",
+        "improve_joint_mass_exact": "25711413/10000000000",
+        "probability": 0.3554,
+        "probability_exact": "1777/5000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "low",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "819/200000",
+        "improve_joint_mass_exact": "46683/40000000",
+        "probability": 0.285,
+        "probability_exact": "57/200",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "low",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "4641/2000000",
+        "improve_joint_mass_exact": "3568929/10000000000",
+        "probability": 0.1538,
+        "probability_exact": "769/5000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "high",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "3339/500000",
+        "improve_joint_mass_exact": "312059601/125000000000",
+        "probability": 0.373836,
+        "probability_exact": "93459/250000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "high",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "189/50000",
+        "improve_joint_mass_exact": "582309/500000000",
+        "probability": 0.3081,
+        "probability_exact": "3081/10000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "high",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "1071/500000",
+        "improve_joint_mass_exact": "24846129/62500000000",
+        "probability": 0.185592,
+        "probability_exact": "23199/125000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "medium",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "901/250000",
+        "improve_joint_mass_exact": "115554151/125000000000",
+        "probability": 0.256502,
+        "probability_exact": "128251/500000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "medium",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "51/25000",
+        "improve_joint_mass_exact": "213027/500000000",
+        "probability": 0.20885,
+        "probability_exact": "4177/20000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "medium",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "289/250000",
+        "improve_joint_mass_exact": "8673179/62500000000",
+        "probability": 0.120044,
+        "probability_exact": "30011/250000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "low",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "1113/500000",
+        "improve_joint_mass_exact": "4039077/12500000000",
+        "probability": 0.14516,
+        "probability_exact": "3629/25000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "low",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "63/50000",
+        "improve_joint_mass_exact": "7371/50000000",
+        "probability": 0.117,
+        "probability_exact": "117/1000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "reg_calib_tune",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "low",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "357/500000",
+        "improve_joint_mass_exact": "575841/12500000000",
+        "probability": 0.06452,
+        "probability_exact": "1613/25000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "high",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "151317/10000000",
+        "improve_joint_mass_exact": "60975757539/5000000000000",
+        "probability": 0.805934,
+        "probability_exact": "402967/500000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "high",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "382743/20000000",
+        "improve_joint_mass_exact": "134005596417/10000000000000",
+        "probability": 0.700238,
+        "probability_exact": "350119/500000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "high",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "204723/20000000",
+        "improve_joint_mass_exact": "10312102233/2500000000000",
+        "probability": 0.402968,
+        "probability_exact": "50371/125000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "medium",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "12427/1000000",
+        "improve_joint_mass_exact": "7898762751/1000000000000",
+        "probability": 0.635613,
+        "probability_exact": "635613/1000000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "medium",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "31433/2000000",
+        "improve_joint_mass_exact": "17103984053/2000000000000",
+        "probability": 0.544141,
+        "probability_exact": "544141/1000000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "medium",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "16813/2000000",
+        "improve_joint_mass_exact": "1205811547/500000000000",
+        "probability": 0.286876,
+        "probability_exact": "71719/250000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "low",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "15351/2000000",
+        "improve_joint_mass_exact": "312346797/100000000000",
+        "probability": 0.40694,
+        "probability_exact": "20347/50000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "low",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "38829/4000000",
+        "improve_joint_mass_exact": "667043391/200000000000",
+        "probability": 0.34358,
+        "probability_exact": "17179/50000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "low",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "20769/4000000",
+        "improve_joint_mass_exact": "171738861/200000000000",
+        "probability": 0.16538,
+        "probability_exact": "8269/50000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "high",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "66861/5000000",
+        "improve_joint_mass_exact": "22847272893/2500000000000",
+        "probability": 0.683426,
+        "probability_exact": "341713/500000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "high",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "169119/10000000",
+        "improve_joint_mass_exact": "50167629279/5000000000000",
+        "probability": 0.593282,
+        "probability_exact": "296641/500000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "high",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "90459/10000000",
+        "improve_joint_mass_exact": "3841703271/1250000000000",
+        "probability": 0.339752,
+        "probability_exact": "42469/125000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "medium",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "5491/500000",
+        "improve_joint_mass_exact": "2905326537/500000000000",
+        "probability": 0.529107,
+        "probability_exact": "529107/1000000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "medium",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "13889/1000000",
+        "improve_joint_mass_exact": "6290314211/1000000000000",
+        "probability": 0.452899,
+        "probability_exact": "452899/1000000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "medium",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "7429/1000000",
+        "improve_joint_mass_exact": "443072989/250000000000",
+        "probability": 0.238564,
+        "probability_exact": "59641/250000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "low",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "6783/1000000",
+        "improve_joint_mass_exact": "113228619/50000000000",
+        "probability": 0.33386,
+        "probability_exact": "16693/50000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "low",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "17157/2000000",
+        "improve_joint_mass_exact": "241930857/100000000000",
+        "probability": 0.28202,
+        "probability_exact": "14101/50000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "low",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "9177/2000000",
+        "improve_joint_mass_exact": "62504547/100000000000",
+        "probability": 0.13622,
+        "probability_exact": "6811/50000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "high",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "66861/10000000",
+        "improve_joint_mass_exact": "70270911/31250000000",
+        "probability": 0.33632,
+        "probability_exact": "1051/3125",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "high",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "169119/20000000",
+        "improve_joint_mass_exact": "153390933/62500000000",
+        "probability": 0.29024,
+        "probability_exact": "907/3125",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "high",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "90459/20000000",
+        "improve_joint_mass_exact": "22705209/31250000000",
+        "probability": 0.16064,
+        "probability_exact": "502/3125",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "medium",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "5491/1000000",
+        "improve_joint_mass_exact": "62416197/50000000000",
+        "probability": 0.22734,
+        "probability_exact": "11367/50000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "medium",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "13889/2000000",
+        "improve_joint_mass_exact": "134987191/100000000000",
+        "probability": 0.19438,
+        "probability_exact": "9719/50000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "medium",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "7429/2000000",
+        "improve_joint_mass_exact": "9442259/25000000000",
+        "probability": 0.10168,
+        "probability_exact": "1271/12500",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "low",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "6783/2000000",
+        "improve_joint_mass_exact": "2150211/5000000000",
+        "probability": 0.1268,
+        "probability_exact": "317/2500",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "low",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "17157/4000000",
+        "improve_joint_mass_exact": "4615233/10000000000",
+        "probability": 0.1076,
+        "probability_exact": "269/2500",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "feature_or_image",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "low",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "9177/4000000",
+        "improve_joint_mass_exact": "614859/5000000000",
+        "probability": 0.0536,
+        "probability_exact": "67/1250",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "high",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "297/20000",
+        "improve_joint_mass_exact": "127776231/10000000000",
+        "probability": 0.860446,
+        "probability_exact": "430223/500000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "high",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "2079/200000",
+        "improve_joint_mass_exact": "30671487/4000000000",
+        "probability": 0.73765,
+        "probability_exact": "14753/20000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "high",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "891/200000",
+        "improve_joint_mass_exact": "52523559/25000000000",
+        "probability": 0.471592,
+        "probability_exact": "58949/125000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "medium",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "561/20000",
+        "improve_joint_mass_exact": "383161317/20000000000",
+        "probability": 0.682997,
+        "probability_exact": "682997/1000000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "medium",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "3927/200000",
+        "improve_joint_mass_exact": "90521277/8000000000",
+        "probability": 0.576275,
+        "probability_exact": "23051/40000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "medium",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "1683/200000",
+        "improve_joint_mass_exact": "145177263/50000000000",
+        "probability": 0.345044,
+        "probability_exact": "86261/250000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "low",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "1617/80000",
+        "improve_joint_mass_exact": "35546511/4000000000",
+        "probability": 0.43966,
+        "probability_exact": "21983/50000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "low",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "11319/800000",
+        "improve_joint_mass_exact": "8274189/1600000000",
+        "probability": 0.3655,
+        "probability_exact": "731/2000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "low",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "4851/800000",
+        "improve_joint_mass_exact": "49679091/40000000000",
+        "probability": 0.20482,
+        "probability_exact": "10241/50000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "high",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "189/20000",
+        "improve_joint_mass_exact": "16844247/2500000000",
+        "probability": 0.712984,
+        "probability_exact": "89123/125000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "high",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "1323/200000",
+        "improve_joint_mass_exact": "4039119/1000000000",
+        "probability": 0.6106,
+        "probability_exact": "3053/5000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "high",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "567/200000",
+        "improve_joint_mass_exact": "6888483/6250000000",
+        "probability": 0.388768,
+        "probability_exact": "12149/31250",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "medium",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "357/20000",
+        "improve_joint_mass_exact": "12367551/1250000000",
+        "probability": 0.554288,
+        "probability_exact": "34643/62500",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "medium",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "2499/200000",
+        "improve_joint_mass_exact": "2921331/500000000",
+        "probability": 0.4676,
+        "probability_exact": "1169/2500",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "medium",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "1071/200000",
+        "improve_joint_mass_exact": "9363753/6250000000",
+        "probability": 0.279776,
+        "probability_exact": "8743/31250",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "low",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "1029/80000",
+        "improve_joint_mass_exact": "1128813/250000000",
+        "probability": 0.35104,
+        "probability_exact": "1097/3125",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "low",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "7203/800000",
+        "improve_joint_mass_exact": "525819/200000000",
+        "probability": 0.292,
+        "probability_exact": "73/250",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "low",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "3087/800000",
+        "improve_joint_mass_exact": "6331437/10000000000",
+        "probability": 0.16408,
+        "probability_exact": "2051/12500",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "high",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "27/10000",
+        "improve_joint_mass_exact": "681777/625000000",
+        "probability": 0.404016,
+        "probability_exact": "25251/62500",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "high",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "189/100000",
+        "improve_joint_mass_exact": "162729/250000000",
+        "probability": 0.3444,
+        "probability_exact": "861/2500",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "high",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "81/100000",
+        "improve_joint_mass_exact": "272403/1562500000",
+        "probability": 0.215232,
+        "probability_exact": "3363/15625",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "medium",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "51/10000",
+        "improve_joint_mass_exact": "3628803/2500000000",
+        "probability": 0.284612,
+        "probability_exact": "71153/250000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "medium",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "357/100000",
+        "improve_joint_mass_exact": "856443/1000000000",
+        "probability": 0.2399,
+        "probability_exact": "2399/10000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "medium",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "153/100000",
+        "improve_joint_mass_exact": "1367667/6250000000",
+        "probability": 0.143024,
+        "probability_exact": "8939/62500",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "low",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "147/40000",
+        "improve_joint_mass_exact": "303849/500000000",
+        "probability": 0.16536,
+        "probability_exact": "2067/12500",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "low",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "1029/400000",
+        "improve_joint_mass_exact": "71001/200000000",
+        "probability": 0.138,
+        "probability_exact": "69/500",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "ensemble_blend",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "low",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "441/400000",
+        "improve_joint_mass_exact": "54243/625000000",
+        "probability": 0.07872,
+        "probability_exact": "246/3125",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "high",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "7803/500000",
+        "improve_joint_mass_exact": "318417021/31250000000",
+        "probability": 0.652912,
+        "probability_exact": "40807/62500",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "high",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "19737/1000000",
+        "improve_joint_mass_exact": "2183366151/250000000000",
+        "probability": 0.442492,
+        "probability_exact": "110623/250000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "high",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "10557/1000000",
+        "improve_joint_mass_exact": "151060113/50000000000",
+        "probability": 0.28618,
+        "probability_exact": "14309/50000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "medium",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "4913/625000",
+        "improve_joint_mass_exact": "309386349/78125000000",
+        "probability": 0.503784,
+        "probability_exact": "62973/125000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "medium",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "12427/1250000",
+        "improve_joint_mass_exact": "2013758069/625000000000",
+        "probability": 0.324094,
+        "probability_exact": "162047/500000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "medium",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "6647/1250000",
+        "improve_joint_mass_exact": "126698467/125000000000",
+        "probability": 0.19061,
+        "probability_exact": "19061/100000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "low",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "18207/5000000",
+        "improve_joint_mass_exact": "144071991/125000000000",
+        "probability": 0.31652,
+        "probability_exact": "7913/25000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "low",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "46053/10000000",
+        "improve_joint_mass_exact": "222574149/250000000000",
+        "probability": 0.19332,
+        "probability_exact": "4833/25000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "strong",
+          "parent_headroom": "low",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "24633/10000000",
+        "improve_joint_mass_exact": "12538197/50000000000",
+        "probability": 0.1018,
+        "probability_exact": "509/5000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "high",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "7803/500000",
+        "improve_joint_mass_exact": "30127383/3906250000",
+        "probability": 0.494208,
+        "probability_exact": "7722/15625",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "high",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "19737/1000000",
+        "improve_joint_mass_exact": "51335937/7812500000",
+        "probability": 0.332928,
+        "probability_exact": "5202/15625",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "high",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "10557/1000000",
+        "improve_joint_mass_exact": "3515481/1562500000",
+        "probability": 0.21312,
+        "probability_exact": "666/3125",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "medium",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "4913/625000",
+        "improve_joint_mass_exact": "112954783/39062500000",
+        "probability": 0.367856,
+        "probability_exact": "22991/62500",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "medium",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "12427/1250000",
+        "improve_joint_mass_exact": "734423273/312500000000",
+        "probability": 0.236396,
+        "probability_exact": "59099/250000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "medium",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "6647/1250000",
+        "improve_joint_mass_exact": "46110239/62500000000",
+        "probability": 0.13874,
+        "probability_exact": "6937/50000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "low",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "18207/5000000",
+        "improve_joint_mass_exact": "25544421/31250000000",
+        "probability": 0.22448,
+        "probability_exact": "1403/6250",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "low",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "46053/10000000",
+        "improve_joint_mass_exact": "79257213/125000000000",
+        "probability": 0.13768,
+        "probability_exact": "1721/12500",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "moderate",
+          "parent_headroom": "low",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "24633/10000000",
+        "improve_joint_mass_exact": "4507839/25000000000",
+        "probability": 0.0732,
+        "probability_exact": "183/2500",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "high",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "459/31250",
+        "improve_joint_mass_exact": "7523469/1953125000",
+        "probability": 0.262256,
+        "probability_exact": "16391/62500",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "high",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "1161/62500",
+        "improve_joint_mass_exact": "50154039/15625000000",
+        "probability": 0.172796,
+        "probability_exact": "43199/250000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "high",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "621/62500",
+        "improve_joint_mass_exact": "3301857/3125000000",
+        "probability": 0.10634,
+        "probability_exact": "5317/50000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "medium",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "578/78125",
+        "improve_joint_mass_exact": "6112061/4882812500",
+        "probability": 0.169192,
+        "probability_exact": "21149/125000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "medium",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "731/78125",
+        "improve_joint_mass_exact": "39555141/39062500000",
+        "probability": 0.108222,
+        "probability_exact": "54111/500000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "medium",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "391/78125",
+        "improve_joint_mass_exact": "2460563/7812500000",
+        "probability": 0.06293,
+        "probability_exact": "6293/100000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "low",
+          "validation_rigor": "high"
+        },
+        "evidence_mass_exact": "1071/312500",
+        "improve_joint_mass_exact": "2408679/7812500000",
+        "probability": 0.08996,
+        "probability_exact": "2249/25000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "low",
+          "validation_rigor": "moderate"
+        },
+        "evidence_mass_exact": "2709/625000",
+        "improve_joint_mass_exact": "3816981/15625000000",
+        "probability": 0.05636,
+        "probability_exact": "1409/25000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      },
+      {
+        "assignment_count": 8,
+        "evidence": {
+          "change_lever": "model_switch",
+          "inductive_bias_fit": "weak",
+          "parent_headroom": "low",
+          "validation_rigor": "low"
+        },
+        "evidence_mass_exact": "1449/625000",
+        "improve_joint_mass_exact": "227493/3125000000",
+        "probability": 0.0314,
+        "probability_exact": "157/5000",
+        "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7"
+      }
+    ],
+    "evidence_grid_size": 108,
+    "format_version": 2,
+    "hidden_descriptions": {
+      "h0": "Latent indicator that the proposed model, representation, or tuning provides genuine discriminative class-separation signal for 99-class small-sample leaf classification.",
+      "h1": "Latent indicator that the candidate's multi-class probability estimates are well-calibrated and leak-free for log loss, avoiding overconfident generative or unregularized logits."
+    },
+    "hidden_nodes": 2,
+    "implied_prior_p_improve_exact": "578631048513/1250000000000",
+    "joint_mass_exact": "1",
+    "observed_variables": [
+      {
+        "name": "change_lever",
+        "states": [
+          "reg_calib_tune",
+          "feature_or_image",
+          "ensemble_blend",
+          "model_switch"
+        ]
+      },
+      {
+        "name": "inductive_bias_fit",
+        "states": [
+          "strong",
+          "moderate",
+          "weak"
+        ]
+      },
+      {
+        "name": "parent_headroom",
+        "states": [
+          "high",
+          "medium",
+          "low"
+        ]
+      },
+      {
+        "name": "validation_rigor",
+        "states": [
+          "high",
+          "moderate",
+          "low"
+        ]
+      }
+    ],
+    "raw_sha256": "8a17f085f53ce2fc2d0e54b7c4182f2718755d14779abde11132b507ce8f47a7",
+    "revision_note": "Retained M3's factored two-latent DAG (h0: discriminative signal, h1: probability calibration and leak-free generalization) since Step 4's strong log-loss gain (+0.064566 from CV-tuned logistic regularization, predicted 0.8649) closely confirmed M3. Applied incremental Bayesian CPT updates for this second consecutive win under (reg_calib_tune, strong, high, high): increased P(h0=true | reg_calib_tune, strong) from 0.92 to 0.94, P(h1=true | reg_calib_tune, high) from 0.96 to 0.97, and P(improve=true | true, true, high) from 0.95 to 0.96 (raising implied P(improve) for Step 2/4's profile from 0.865 to ~0.895 without overconfidence), along with minor consistent calibration adjustments for feature_or_image/model_switch and light Dirichlet updates to observed-node priors.",
+    "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7",
+    "task": "leaf",
+    "validator_version": "finite-bn-msa/1"
+  },
+  "text": "{\n  \"schema_version\": 2,\n  \"task\": \"leaf\",\n  \"observed_schema\": [\n    {\n      \"name\": \"parent_headroom\",\n      \"question\": \"How much optimization headroom remains above the immediate parent method?\",\n      \"state_definitions\": {\n        \"high\": \"Immediate parent is the unoptimized root baseline or a weak/untuned single model (e.g., fixed untuned regularization, single holdout split, no ensembling or image features).\",\n        \"low\": \"Immediate parent is already a strongly tuned, cross-validated multi-model ensemble or rich multimodal/calibrated pipeline, making strict log-loss gains difficult.\",\n        \"medium\": \"Immediate parent is a reasonably tuned single model or simple improved pipeline, leaving moderate headroom from stronger features, calibration, or model diversity.\"\n      },\n      \"states\": [\n        \"high\",\n        \"medium\",\n        \"low\"\n      ]\n    },\n    {\n      \"name\": \"change_lever\",\n      \"question\": \"What is the primary mechanism of change introduced by the candidate relative to its immediate parent?\",\n      \"state_definitions\": {\n        \"ensemble_blend\": \"Combines multiple models, folds, seeds, or complementary model families into a blend or stacking ensemble with the parent.\",\n        \"feature_or_image\": \"Adds, selects, or transforms input representations, such as leaf silhouette image descriptors, morphological features, dimensionality reduction, or feature interactions.\",\n        \"model_switch\": \"Replaces the parent's primary model family with a different model family (e.g., LDA, SVM, MLP, GBDT/RF, KNN, or neural network).\",\n        \"reg_calib_tune\": \"Adjusts regularization, hyperparameters, preprocessing/scaling, or probability calibration/post-processing while keeping the parent's model family.\"\n      },\n      \"states\": [\n        \"reg_calib_tune\",\n        \"feature_or_image\",\n        \"ensemble_blend\",\n        \"model_switch\"\n      ]\n    },\n    {\n      \"name\": \"inductive_bias_fit\",\n      \"question\": \"How well does the candidate's model and feature inductive bias suit 99-class small-sample (~10 examples/class) continuous-descriptor log loss?\",\n      \"state_definitions\": {\n        \"moderate\": \"Mixed or moderately high-variance bias (e.g., expanded nonlinear/interaction features, kernel/KNN/neural models with moderate overfitting risk, or blending a smooth probabilistic model with tree/nonlinear learners).\",\n        \"strong\": \"Emphasizes smooth, low-variance, well-calibrated discriminative or generative boundaries suited to ~10 samples per class (e.g., regularized logistic/linear, shrinkage LDA/QDA, calibrated RBF/linear SVM, regularized MLP, or blends thereof with informative tabular/morphological descriptors).\",\n        \"weak\": \"High-variance or poorly calibrated bias for 99-class small-sample log loss (e.g., standalone tree ensembles like RF/XGBoost/LightGBM/CatBoost without smooth probabilistic support, deep CNN trained from scratch on ~990 images, or aggressive uncalibrated probability hacks).\"\n      },\n      \"states\": [\n        \"strong\",\n        \"moderate\",\n        \"weak\"\n      ]\n    },\n    {\n      \"name\": \"validation_rigor\",\n      \"question\": \"How rigorously does the candidate tune, regularize, and validate choices for multi-class log loss without leakage?\",\n      \"state_definitions\": {\n        \"high\": \"Uses stratified k-fold CV or out-of-fold log-loss optimization inside a leak-free pipeline (fitting scalers/transforms per fold) to select hyperparameters, features, or ensemble weights.\",\n        \"low\": \"Relies on ad-hoc hardcoded settings, unvalidated complexity, potential preprocessing/target leakage, or aggressive unvalidated post-processing.\",\n        \"moderate\": \"Uses basic holdout or partial CV validation with sensible standard regularization/shrinkage, without full leak-free CV optimization of all design choices.\"\n      },\n      \"states\": [\n        \"high\",\n        \"moderate\",\n        \"low\"\n      ]\n    }\n  ],\n  \"nodes\": [\n    {\n      \"name\": \"parent_headroom\",\n      \"kind\": \"observed\",\n      \"parents\": [],\n      \"cpt\": {\n        \"\": {\n          \"high\": 0.45,\n          \"medium\": 0.34,\n          \"low\": 0.21\n        }\n      }\n    },\n    {\n      \"name\": \"change_lever\",\n      \"kind\": \"observed\",\n      \"parents\": [\n        \"parent_headroom\"\n      ],\n      \"cpt\": {\n        \"high\": {\n          \"ensemble_blend\": 0.12,\n          \"feature_or_image\": 0.23,\n          \"model_switch\": 0.3,\n          \"reg_calib_tune\": 0.35\n        },\n        \"medium\": {\n          \"ensemble_blend\": 0.3,\n          \"feature_or_image\": 0.25,\n          \"model_switch\": 0.2,\n          \"reg_calib_tune\": 0.25\n        },\n        \"low\": {\n          \"ensemble_blend\": 0.35,\n          \"feature_or_image\": 0.25,\n          \"model_switch\": 0.15,\n          \"reg_calib_tune\": 0.25\n        }\n      }\n    },\n    {\n      \"name\": \"inductive_bias_fit\",\n      \"kind\": \"observed\",\n      \"parents\": [\n        \"change_lever\"\n      ],\n      \"cpt\": {\n        \"ensemble_blend\": {\n          \"strong\": 0.55,\n          \"moderate\": 0.35,\n          \"weak\": 0.1\n        },\n        \"feature_or_image\": {\n          \"strong\": 0.43,\n          \"moderate\": 0.38,\n          \"weak\": 0.19\n        },\n        \"model_switch\": {\n          \"strong\": 0.34,\n          \"moderate\": 0.34,\n          \"weak\": 0.32\n        },\n        \"reg_calib_tune\": {\n          \"strong\": 0.66,\n          \"moderate\": 0.26,\n          \"weak\": 0.08\n        }\n      }\n    },\n    {\n      \"name\": \"validation_rigor\",\n      \"kind\": \"observed\",\n      \"parents\": [\n        \"change_lever\"\n      ],\n      \"cpt\": {\n        \"ensemble_blend\": {\n          \"high\": 0.5,\n          \"moderate\": 0.35,\n          \"low\": 0.15\n        },\n        \"feature_or_image\": {\n          \"high\": 0.34,\n          \"moderate\": 0.43,\n          \"low\": 0.23\n        },\n        \"model_switch\": {\n          \"high\": 0.34,\n          \"moderate\": 0.43,\n          \"low\": 0.23\n        },\n        \"reg_calib_tune\": {\n          \"high\": 0.53,\n          \"moderate\": 0.3,\n          \"low\": 0.17\n        }\n      }\n    },\n    {\n      \"name\": \"h0\",\n      \"kind\": \"hidden\",\n      \"description\": \"Latent indicator that the proposed model, representation, or tuning provides genuine discriminative class-separation signal for 99-class small-sample leaf classification.\",\n      \"parents\": [\n        \"change_lever\",\n        \"inductive_bias_fit\"\n      ],\n      \"cpt\": {\n        \"ensemble_blend|strong\": {\n          \"true\": 0.93,\n          \"false\": 0.07\n        },\n        \"ensemble_blend|moderate\": {\n          \"true\": 0.72,\n          \"false\": 0.28\n        },\n        \"ensemble_blend|weak\": {\n          \"true\": 0.28,\n          \"false\": 0.72\n        },\n        \"feature_or_image|strong\": {\n          \"true\": 0.89,\n          \"false\": 0.11\n        },\n        \"feature_or_image|moderate\": {\n          \"true\": 0.71,\n          \"false\": 0.29\n        },\n        \"feature_or_image|weak\": {\n          \"true\": 0.2,\n          \"false\": 0.8\n        },\n        \"model_switch|strong\": {\n          \"true\": 0.78,\n          \"false\": 0.22\n        },\n        \"model_switch|moderate\": {\n          \"true\": 0.52,\n          \"false\": 0.48\n        },\n        \"model_switch|weak\": {\n          \"true\": 0.14,\n          \"false\": 0.86\n        },\n        \"reg_calib_tune|strong\": {\n          \"true\": 0.94,\n          \"false\": 0.06\n        },\n        \"reg_calib_tune|moderate\": {\n          \"true\": 0.7,\n          \"false\": 0.3\n        },\n        \"reg_calib_tune|weak\": {\n          \"true\": 0.22,\n          \"false\": 0.78\n        }\n      }\n    },\n    {\n      \"name\": \"h1\",\n      \"kind\": \"hidden\",\n      \"description\": \"Latent indicator that the candidate's multi-class probability estimates are well-calibrated and leak-free for log loss, avoiding overconfident generative or unregularized logits.\",\n      \"parents\": [\n        \"change_lever\",\n        \"validation_rigor\"\n      ],\n      \"cpt\": {\n        \"ensemble_blend|high\": {\n          \"true\": 0.93,\n          \"false\": 0.07\n        },\n        \"ensemble_blend|moderate\": {\n          \"true\": 0.75,\n          \"false\": 0.25\n        },\n        \"ensemble_blend|low\": {\n          \"true\": 0.36,\n          \"false\": 0.64\n        },\n        \"feature_or_image|high\": {\n          \"true\": 0.89,\n          \"false\": 0.11\n        },\n        \"feature_or_image|moderate\": {\n          \"true\": 0.73,\n          \"false\": 0.27\n        },\n        \"feature_or_image|low\": {\n          \"true\": 0.28,\n          \"false\": 0.72\n        },\n        \"model_switch|high\": {\n          \"true\": 0.76,\n          \"false\": 0.24\n        },\n        \"model_switch|moderate\": {\n          \"true\": 0.41,\n          \"false\": 0.59\n        },\n        \"model_switch|low\": {\n          \"true\": 0.15,\n          \"false\": 0.85\n        },\n        \"reg_calib_tune|high\": {\n          \"true\": 0.97,\n          \"false\": 0.03\n        },\n        \"reg_calib_tune|moderate\": {\n          \"true\": 0.75,\n          \"false\": 0.25\n        },\n        \"reg_calib_tune|low\": {\n          \"true\": 0.34,\n          \"false\": 0.66\n        }\n      }\n    },\n    {\n      \"name\": \"improve\",\n      \"kind\": \"target\",\n      \"parents\": [\n        \"h0\",\n        \"h1\",\n        \"parent_headroom\"\n      ],\n      \"cpt\": {\n        \"false|false|high\": {\n          \"true\": 0.04,\n          \"false\": 0.96\n        },\n        \"false|false|medium\": {\n          \"true\": 0.02,\n          \"false\": 0.98\n        },\n        \"false|false|low\": {\n          \"true\": 0.01,\n          \"false\": 0.99\n        },\n        \"false|true|high\": {\n          \"true\": 0.22,\n          \"false\": 0.78\n        },\n        \"false|true|medium\": {\n          \"true\": 0.12,\n          \"false\": 0.88\n        },\n        \"false|true|low\": {\n          \"true\": 0.05,\n          \"false\": 0.95\n        },\n        \"true|false|high\": {\n          \"true\": 0.24,\n          \"false\": 0.76\n        },\n        \"true|false|medium\": {\n          \"true\": 0.14,\n          \"false\": 0.86\n        },\n        \"true|false|low\": {\n          \"true\": 0.06,\n          \"false\": 0.94\n        },\n        \"true|true|high\": {\n          \"true\": 0.96,\n          \"false\": 0.04\n        },\n        \"true|true|medium\": {\n          \"true\": 0.77,\n          \"false\": 0.23\n        },\n        \"true|true|low\": {\n          \"true\": 0.5,\n          \"false\": 0.5\n        }\n      }\n    }\n  ],\n  \"revision_note\": \"Retained M3's factored two-latent DAG (h0: discriminative signal, h1: probability calibration and leak-free generalization) since Step 4's strong log-loss gain (+0.064566 from CV-tuned logistic regularization, predicted 0.8649) closely confirmed M3. Applied incremental Bayesian CPT updates for this second consecutive win under (reg_calib_tune, strong, high, high): increased P(h0=true | reg_calib_tune, strong) from 0.92 to 0.94, P(h1=true | reg_calib_tune, high) from 0.96 to 0.97, and P(improve=true | true, true, high) from 0.95 to 0.96 (raising implied P(improve) for Step 2/4's profile from 0.865 to ~0.895 without overconfidence), along with minor consistent calibration adjustments for feature_or_image/model_switch and light Dirichlet updates to observed-node priors.\"\n}"
+}

@@ -1,0 +1,170 @@
+{
+  "api_calls": 204,
+  "artifacts_sha256": {
+    "authored-00.freeze.json": "daf4a7290188725b07e31dc4cae10f4ae6876a7e1acfaf0e489334f6ad016545",
+    "authored-01.freeze.json": "d8850412fb0310412318d31496edfa90c7211ed9956a9d93b48f2c7bb6adbe50",
+    "authored-02.freeze.json": "68e67e49ab6990e348b6604f2fcae95da3789c6ca0b9e5471dab2bb02409fe63",
+    "authored-03.freeze.json": "2db01fbc78338a082753bb64712889d7a314392663d4403095555bd70b1448e1",
+    "fixed.freeze.json": "d9951219707e3a553c1ef6f0361a1b11f2319e6b336ab5c0474cc59ecfd6dad1",
+    "predictions.jsonl": "bd35bd34f34d2b232c9021f1a0af747d58c87e5a63f508f2b2c5ad1e4626c706",
+    "ratings.jsonl": "bfcb3369b082d4033b6137e1c4cb37030a991f0d2615cc84abb7a86821737711",
+    "requests.jsonl": "3740737212ca41b871cdc44d034957a02a24b396d84ba952a6832bff180c7b63"
+  },
+  "authorship": {
+    "anthropic/claude-opus-5.5": {
+      "attempts": 1,
+      "diagnostics": {
+        "constant_forecast": false,
+        "distinct_probabilities": 8,
+        "maximum_exact": "3/5",
+        "minimum_exact": "9/50"
+      },
+      "model_version": "anthropic/claude-opus-5.5",
+      "provider": "Claude Platform on AWS",
+      "spec_sha256": "9a74f900cbfdaefd354aea016df1e84510bcdd7aee5592dcf869172beaa2f3cd",
+      "status": "ok"
+    },
+    "google/gemini-4-neon": {
+      "attempts": 1,
+      "diagnostics": {
+        "constant_forecast": false,
+        "distinct_probabilities": 9,
+        "maximum_exact": "3/5",
+        "minimum_exact": "3/25"
+      },
+      "model_version": "google/gemini-4-neon",
+      "provider": "Google",
+      "spec_sha256": "61513577c0607656bc70566db7110ba010dc48d364c05b3aab6d3e65e50023cd",
+      "status": "ok"
+    },
+    "openai/gpt-6.2-sol": {
+      "attempts": 1,
+      "diagnostics": {
+        "constant_forecast": false,
+        "distinct_probabilities": 9,
+        "maximum_exact": "67/100",
+        "minimum_exact": "13/100"
+      },
+      "model_version": "openai/gpt-6.2-sol",
+      "provider": "OpenAI",
+      "spec_sha256": "0d6992ed2df1d2f140d6f40624549a6048c294112076eaafc5d57dd3e2d36815",
+      "status": "ok"
+    },
+    "z-ai/glm-5.3": {
+      "attempts": 2,
+      "diagnostics": {
+        "constant_forecast": false,
+        "distinct_probabilities": 7,
+        "maximum_exact": "3/4",
+        "minimum_exact": "1/8"
+      },
+      "model_version": "z-ai/glm-5.3",
+      "provider": "Wafer",
+      "spec_sha256": "2878b02bc92fcddfb7da7c1869c2693f21bebd6b7d3fd0c16e3a9c979653a4c9",
+      "status": "ok"
+    }
+  },
+  "candidate_ids": [
+    "c_191bdeddf61ff299d72c",
+    "c_27f51e6f2d86b488f26d",
+    "c_3f61798bbc59223aab30",
+    "c_557dd0b1d5659cb7d706",
+    "c_6a2d351f080db6804808",
+    "c_71b642cafc283e744087",
+    "c_72582422934d1c8223d8",
+    "c_737e604dbbfd8fc30197",
+    "c_7512a68315fc91fd86d8",
+    "c_83e8d960f19030c05178",
+    "c_8d4a2b4ebdceb9b1c03c",
+    "c_a73d5c072c4bcdd6f61d",
+    "c_ab91e12e28160e9e3f21",
+    "c_b2dbc077bf595bd9f83c",
+    "c_bc32137b1c16dd0017a0",
+    "c_bd0156668340c8440a1c",
+    "c_c4cd4a7184f3923db9ef",
+    "c_d0e9483026cb9b328035",
+    "c_d20d161e003890a5b53e",
+    "c_e39aa2f09d21be6b0859",
+    "c_ed7c3623eb2719a76048",
+    "c_f8881fc7d3c64ac343dc",
+    "c_f929cfa7329ec43fdd21",
+    "c_fec294b506fe438bae0a"
+  ],
+  "client_version": "openrouter-http/1",
+  "holdout_complete_pool": true,
+  "holdout_inputs_sha256": "542d67c83f0d882a51cd44126b25260be5424598084a08f00b9cc5dadf35ca0f",
+  "mode": "live",
+  "model_ids": [
+    "google/gemini-4-neon",
+    "openai/gpt-6.2-sol",
+    "anthropic/claude-opus-5.5",
+    "z-ai/glm-5.3"
+  ],
+  "outcomes_read": false,
+  "prepared_manifest_sha256": "4aad08a62a5dff92126c2371a38880f4b6da38ba75dc64703b4f2815427f4d96",
+  "prior_information": {
+    "empirical_rate": null,
+    "policy": "none_supplied",
+    "reference_probability": null
+  },
+  "provider": "openrouter",
+  "provider_calls": 197,
+  "scientific_results": true,
+  "source_sha256": {
+    "config/arm_c_baseline_v1.json": "b4eddc29cb53fff84a4cf4c5cdb1e7026e389adb348f2ce027ed40a3ae61523b",
+    "config/models.json": "959bf3b89865ce973b56e3faa738b91f0dcd062079f4c4da62ab35167e2272b1",
+    "config/offline_protocol.json": "c0edc040d4bb09da71964ba1ad8b9239c0138092c97422f0dea891ae72247bca",
+    "config/prompts_v1.json": "b66289fa446927f2a5ebfe9dbee6dd6f263a7bc4b3d37fa5247132dd674daebd",
+    "config/rating_rubric_v1.json": "79769f327b902cc624fb0378eef4216f4748b84583129ea1bb3530d566f0f874",
+    "config/three_arm_protocol.json": "86b82eba20a53427e00434bf1b74a05dcf599bea47d02772e14f662438bf2f5c",
+    "spooky.py": "4e14cd07333233a2c8d46de040d383178e9e5cc515082de5d2a5cda988af0e18",
+    "src/finite_bn.py": "4d8b6e3ff96dba2b1f13da07ab37373b469f53c0b678147aca108f79f8b2f0a4",
+    "src/openrouter_client.py": "40e11ea1d0215c16eaf29d86ca960570b5926567f17d6f4f0ac6e014772f7cdf",
+    "src/spooky_data.py": "35c90edfd65bd11dc41f17bdd1018c100bb0b8cc5e4ac99b8820bdadea6d3dd1",
+    "src/spooky_eval.py": "823db3dc72292f86a493cf10fb05badaf6ffbeb334d4d0fc6c6e0bb878734ae0",
+    "src/spooky_report.py": "2ba3416c5574e7a23eb8349c294e1e314f02c4c9d83470651fccb0b2dade26ae",
+    "src/spooky_runner.py": "9e4f6ceb47e949a386e42293ceb6887b3453526c2a9e19e178cc33ffedb2b9cd"
+  },
+  "split": "holdout",
+  "usage_summary": {
+    "budget_cap_usd": "30",
+    "by_model": {
+      "anthropic/claude-opus-5.5": {
+        "calls": 49,
+        "completion_tokens": 17396,
+        "cost_usd": "0.934860",
+        "prompt_tokens": 146735,
+        "reasoning_tokens": 15973,
+        "total_tokens": 164131
+      },
+      "google/gemini-4-neon": {
+        "calls": 56,
+        "completion_tokens": 795827,
+        "cost_usd": "12.280353",
+        "prompt_tokens": 114316,
+        "reasoning_tokens": 794614,
+        "total_tokens": 910143
+      },
+      "openai/gpt-6.2-sol": {
+        "calls": 49,
+        "completion_tokens": 13418,
+        "cost_usd": "0.3592340",
+        "prompt_tokens": 90051,
+        "reasoning_tokens": 12234,
+        "total_tokens": 103469
+      },
+      "z-ai/glm-5.3": {
+        "calls": 50,
+        "completion_tokens": 28553,
+        "cost_usd": "0.0462737124",
+        "prompt_tokens": 90708,
+        "reasoning_tokens": 27510,
+        "total_tokens": 119261
+      }
+    },
+    "request_limit": 220,
+    "requests_made": 204,
+    "total_cost_usd": "13.6207207124"
+  },
+  "version": "spooky-live-run/1"
+}

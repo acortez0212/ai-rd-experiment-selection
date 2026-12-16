@@ -9,11 +9,25 @@ credentials/
 # Independent checkout; provenance is in docs/upstream.json.
 /vendor/
 
-# Local run artifacts; retain the folder's instructions.
-/runs/*
-!/runs/README.md
+# Local scratch / intermediate run directories.
+/runs/
 
 __pycache__/
 *.py[cod]
 .venv/
 .DS_Store
+
+# Draft LaTeX manuscript and compiled PDFs.
+/paper/
+*.tex
+*.bib
+*.sty
+*.bst
+*.bbl
+*.blg
+*.aux
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.pdf

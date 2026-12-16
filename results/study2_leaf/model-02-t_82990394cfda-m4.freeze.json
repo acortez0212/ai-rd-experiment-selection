@@ -1,0 +1,380 @@
+{
+  "receipt": {
+    "bindings": {
+      "attempt": 1,
+      "evaluator_sha256": "af409fbaf522709291017fd5b336216b4731d4b4eca58dc5476dc04886fdd928",
+      "fixture_only": false,
+      "model_id": "anthropic/claude-opus-5.5",
+      "model_version": "anthropic/claude-opus-5.5",
+      "protocol_sha256": "35e6b956fa2cde3f617ffe1c000ca0b2a250ca3012bb586c3cd1ec0a4026187d",
+      "provider": "Claude Platform on AWS",
+      "source_sha256": "e2dac47cbe9a4d4d5ca4f9c9ce8083cf463867ab7439f759a6d62befb6b25bf5",
+      "stage": "m4",
+      "tree_id": "t_82990394cfda"
+    },
+    "diagnostics": {
+      "constant_forecast": false,
+      "distinct_probabilities": 20,
+      "maximum_exact": "4/5",
+      "minimum_exact": "3/25"
+    },
+    "edges": [
+      "change_type->improve",
+      "overfit_risk->improve",
+      "parent_strength->improve",
+      "change_type->overfit_risk"
+    ],
+    "evidence_grid": [
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "reg_or_calibration",
+          "overfit_risk": "low",
+          "parent_strength": "weak"
+        },
+        "evidence_mass_exact": "1813/15625",
+        "improve_joint_mass_exact": "7252/78125",
+        "probability": 0.8,
+        "probability_exact": "4/5",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "reg_or_calibration",
+          "overfit_risk": "low",
+          "parent_strength": "moderate"
+        },
+        "evidence_mass_exact": "1147/15625",
+        "improve_joint_mass_exact": "60791/1562500",
+        "probability": 0.53,
+        "probability_exact": "53/100",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "reg_or_calibration",
+          "overfit_risk": "low",
+          "parent_strength": "strong"
+        },
+        "evidence_mass_exact": "148/3125",
+        "improve_joint_mass_exact": "1332/78125",
+        "probability": 0.36,
+        "probability_exact": "9/25",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "reg_or_calibration",
+          "overfit_risk": "high",
+          "parent_strength": "weak"
+        },
+        "evidence_mass_exact": "637/15625",
+        "improve_joint_mass_exact": "19747/781250",
+        "probability": 0.62,
+        "probability_exact": "31/50",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "reg_or_calibration",
+          "overfit_risk": "high",
+          "parent_strength": "moderate"
+        },
+        "evidence_mass_exact": "403/15625",
+        "improve_joint_mass_exact": "15717/1562500",
+        "probability": 0.39,
+        "probability_exact": "39/100",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "reg_or_calibration",
+          "overfit_risk": "high",
+          "parent_strength": "strong"
+        },
+        "evidence_mass_exact": "52/3125",
+        "improve_joint_mass_exact": "13/3125",
+        "probability": 0.25,
+        "probability_exact": "1/4",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "model_or_ensemble",
+          "overfit_risk": "low",
+          "parent_strength": "weak"
+        },
+        "evidence_mass_exact": "25137/500000",
+        "improve_joint_mass_exact": "728973/25000000",
+        "probability": 0.58,
+        "probability_exact": "29/50",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "model_or_ensemble",
+          "overfit_risk": "low",
+          "parent_strength": "moderate"
+        },
+        "evidence_mass_exact": "15903/500000",
+        "improve_joint_mass_exact": "15903/1250000",
+        "probability": 0.4,
+        "probability_exact": "2/5",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "model_or_ensemble",
+          "overfit_risk": "low",
+          "parent_strength": "strong"
+        },
+        "evidence_mass_exact": "513/25000",
+        "improve_joint_mass_exact": "14877/2500000",
+        "probability": 0.29,
+        "probability_exact": "29/100",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "model_or_ensemble",
+          "overfit_risk": "high",
+          "parent_strength": "weak"
+        },
+        "evidence_mass_exact": "41013/500000",
+        "improve_joint_mass_exact": "779247/25000000",
+        "probability": 0.38,
+        "probability_exact": "19/50",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "model_or_ensemble",
+          "overfit_risk": "high",
+          "parent_strength": "moderate"
+        },
+        "evidence_mass_exact": "25947/500000",
+        "improve_joint_mass_exact": "181629/12500000",
+        "probability": 0.28,
+        "probability_exact": "7/25",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "model_or_ensemble",
+          "overfit_risk": "high",
+          "parent_strength": "strong"
+        },
+        "evidence_mass_exact": "837/25000",
+        "improve_joint_mass_exact": "7533/1250000",
+        "probability": 0.18,
+        "probability_exact": "9/50",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "feature_engineering",
+          "overfit_risk": "low",
+          "parent_strength": "weak"
+        },
+        "evidence_mass_exact": "62181/1000000",
+        "improve_joint_mass_exact": "3668679/100000000",
+        "probability": 0.59,
+        "probability_exact": "59/100",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "feature_engineering",
+          "overfit_risk": "low",
+          "parent_strength": "moderate"
+        },
+        "evidence_mass_exact": "39339/1000000",
+        "improve_joint_mass_exact": "826119/50000000",
+        "probability": 0.42,
+        "probability_exact": "21/50",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "feature_engineering",
+          "overfit_risk": "low",
+          "parent_strength": "strong"
+        },
+        "evidence_mass_exact": "1269/50000",
+        "improve_joint_mass_exact": "36801/5000000",
+        "probability": 0.29,
+        "probability_exact": "29/100",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "feature_engineering",
+          "overfit_risk": "high",
+          "parent_strength": "weak"
+        },
+        "evidence_mass_exact": "70119/1000000",
+        "improve_joint_mass_exact": "3435831/100000000",
+        "probability": 0.49,
+        "probability_exact": "49/100",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "feature_engineering",
+          "overfit_risk": "high",
+          "parent_strength": "moderate"
+        },
+        "evidence_mass_exact": "44361/1000000",
+        "improve_joint_mass_exact": "1375191/100000000",
+        "probability": 0.31,
+        "probability_exact": "31/100",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "feature_engineering",
+          "overfit_risk": "high",
+          "parent_strength": "strong"
+        },
+        "evidence_mass_exact": "1431/50000",
+        "improve_joint_mass_exact": "1431/250000",
+        "probability": 0.2,
+        "probability_exact": "1/5",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "minor_or_refactor",
+          "overfit_risk": "low",
+          "parent_strength": "weak"
+        },
+        "evidence_mass_exact": "5831/100000",
+        "improve_joint_mass_exact": "17493/1000000",
+        "probability": 0.3,
+        "probability_exact": "3/10",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "minor_or_refactor",
+          "overfit_risk": "low",
+          "parent_strength": "moderate"
+        },
+        "evidence_mass_exact": "3689/100000",
+        "improve_joint_mass_exact": "3689/400000",
+        "probability": 0.25,
+        "probability_exact": "1/4",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "minor_or_refactor",
+          "overfit_risk": "low",
+          "parent_strength": "strong"
+        },
+        "evidence_mass_exact": "119/5000",
+        "improve_joint_mass_exact": "119/25000",
+        "probability": 0.2,
+        "probability_exact": "1/5",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "minor_or_refactor",
+          "overfit_risk": "high",
+          "parent_strength": "weak"
+        },
+        "evidence_mass_exact": "1029/100000",
+        "improve_joint_mass_exact": "1029/500000",
+        "probability": 0.2,
+        "probability_exact": "1/5",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "minor_or_refactor",
+          "overfit_risk": "high",
+          "parent_strength": "moderate"
+        },
+        "evidence_mass_exact": "651/100000",
+        "improve_joint_mass_exact": "1953/2000000",
+        "probability": 0.15,
+        "probability_exact": "3/20",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_type": "minor_or_refactor",
+          "overfit_risk": "high",
+          "parent_strength": "strong"
+        },
+        "evidence_mass_exact": "21/5000",
+        "improve_joint_mass_exact": "63/125000",
+        "probability": 0.12,
+        "probability_exact": "3/25",
+        "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0"
+      }
+    ],
+    "evidence_grid_size": 24,
+    "format_version": 2,
+    "hidden_descriptions": {},
+    "hidden_nodes": 0,
+    "implied_prior_p_improve_exact": "43725279/100000000",
+    "joint_mass_exact": "1",
+    "observed_variables": [
+      {
+        "name": "change_type",
+        "states": [
+          "reg_or_calibration",
+          "model_or_ensemble",
+          "feature_engineering",
+          "minor_or_refactor"
+        ]
+      },
+      {
+        "name": "overfit_risk",
+        "states": [
+          "low",
+          "high"
+        ]
+      },
+      {
+        "name": "parent_strength",
+        "states": [
+          "weak",
+          "moderate",
+          "strong"
+        ]
+      }
+    ],
+    "raw_sha256": "e2dac47cbe9a4d4d5ca4f9c9ce8083cf463867ab7439f759a6d62befb6b25bf5",
+    "revision_note": "Fourth observation: CV-selected C for the weak C=1 logistic parent (reg_or_calibration, low risk, weak parent) improved log loss (gain +0.065), as M_3 expected at 0.78. It is the second confirmed success in this cell, after temperature scaling. With about 8 pseudo-counts, I raised reg_or_calibration|low|weak to 0.80. I nudged reg_or_calibration|low|moderate up slightly to 0.53. I kept the strong-parent cells low to reflect expected diminishing returns once the parent is tuned. Priors moved slightly: reg_or_calibration rose to 0.32, the weak parent to 0.49, and P(low risk | reg_or_calibration) to 0.74. The model_or_ensemble and feature_engineering cells are unchanged. The DAG and observed_schema are unchanged. No hidden variables were added, because all four outcomes are consistent with the existing overfit_risk and change_type structure.",
+    "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0",
+    "task": "leaf",
+    "validator_version": "finite-bn-msa/1"
+  },
+  "text": "{\"schema_version\":2,\"task\":\"leaf\",\"nodes\":[{\"name\":\"change_type\",\"kind\":\"observed\",\"parents\":[],\"cpt\":{\"\":{\"feature_engineering\":0.27,\"minor_or_refactor\":0.14,\"model_or_ensemble\":0.27,\"reg_or_calibration\":0.32}}},{\"name\":\"parent_strength\",\"kind\":\"observed\",\"parents\":[],\"cpt\":{\"\":{\"moderate\":0.31,\"strong\":0.2,\"weak\":0.49}}},{\"name\":\"overfit_risk\",\"kind\":\"observed\",\"parents\":[\"change_type\"],\"cpt\":{\"feature_engineering\":{\"high\":0.53,\"low\":0.47},\"minor_or_refactor\":{\"high\":0.15,\"low\":0.85},\"model_or_ensemble\":{\"high\":0.62,\"low\":0.38},\"reg_or_calibration\":{\"high\":0.26,\"low\":0.74}}},{\"name\":\"improve\",\"kind\":\"target\",\"parents\":[\"change_type\",\"overfit_risk\",\"parent_strength\"],\"cpt\":{\"feature_engineering|high|moderate\":{\"false\":0.69,\"true\":0.31},\"feature_engineering|high|strong\":{\"false\":0.8,\"true\":0.2},\"feature_engineering|high|weak\":{\"false\":0.51,\"true\":0.49},\"feature_engineering|low|moderate\":{\"false\":0.58,\"true\":0.42},\"feature_engineering|low|strong\":{\"false\":0.71,\"true\":0.29},\"feature_engineering|low|weak\":{\"false\":0.41,\"true\":0.59},\"minor_or_refactor|high|moderate\":{\"false\":0.85,\"true\":0.15},\"minor_or_refactor|high|strong\":{\"false\":0.88,\"true\":0.12},\"minor_or_refactor|high|weak\":{\"false\":0.8,\"true\":0.2},\"minor_or_refactor|low|moderate\":{\"false\":0.75,\"true\":0.25},\"minor_or_refactor|low|strong\":{\"false\":0.8,\"true\":0.2},\"minor_or_refactor|low|weak\":{\"false\":0.7,\"true\":0.3},\"model_or_ensemble|high|moderate\":{\"false\":0.72,\"true\":0.28},\"model_or_ensemble|high|strong\":{\"false\":0.82,\"true\":0.18},\"model_or_ensemble|high|weak\":{\"false\":0.62,\"true\":0.38},\"model_or_ensemble|low|moderate\":{\"false\":0.6,\"true\":0.4},\"model_or_ensemble|low|strong\":{\"false\":0.71,\"true\":0.29},\"model_or_ensemble|low|weak\":{\"false\":0.42,\"true\":0.58},\"reg_or_calibration|high|moderate\":{\"false\":0.61,\"true\":0.39},\"reg_or_calibration|high|strong\":{\"false\":0.75,\"true\":0.25},\"reg_or_calibration|high|weak\":{\"false\":0.38,\"true\":0.62},\"reg_or_calibration|low|moderate\":{\"false\":0.47,\"true\":0.53},\"reg_or_calibration|low|strong\":{\"false\":0.64,\"true\":0.36},\"reg_or_calibration|low|weak\":{\"false\":0.2,\"true\":0.8}}}],\"observed_schema\":[{\"name\":\"change_type\",\"question\":\"What is the primary kind of change the proposal makes relative to its immediate parent?\",\"state_definitions\":{\"feature_engineering\":\"Adds, removes or transforms features, such as feature selection, PCA, power transforms or image-derived features.\",\"minor_or_refactor\":\"Changes seeds, the split, I/O, logging or code structure, with little expected effect on predictions.\",\"model_or_ensemble\":\"Swaps the classifier family (SVM, kNN, MLP, boosting, LDA) or adds ensembling or stacking.\",\"reg_or_calibration\":\"Tunes regularisation strength or solver settings, or applies probability calibration or temperature scaling to the existing model.\"},\"states\":[\"reg_or_calibration\",\"model_or_ensemble\",\"feature_engineering\",\"minor_or_refactor\"]},{\"name\":\"overfit_risk\",\"question\":\"Does the change carry high risk of overconfident or overfit probabilities given about 10 training samples per class?\",\"state_definitions\":{\"high\":\"Adds many parameters, uses aggressive or untuned settings, relies on hard-voting or poorly calibrated models, or has no validation-based selection.\",\"low\":\"Conservative change with validated tuning (CV-based) or one that keeps the probability outputs smooth.\"},\"states\":[\"low\",\"high\"]},{\"name\":\"parent_strength\",\"question\":\"How strong is the immediate parent's multi-class log loss?\",\"state_definitions\":{\"moderate\":\"Parent is already partially tuned, with log loss roughly between 0.03 and 0.08.\",\"strong\":\"Parent is near the ceiling, with log loss below about 0.03.\",\"weak\":\"Parent is root-like: an untuned baseline with log loss of about 0.08 or worse.\"},\"states\":[\"weak\",\"moderate\",\"strong\"]}],\"revision_note\":\"Fourth observation: CV-selected C for the weak C=1 logistic parent (reg_or_calibration, low risk, weak parent) improved log loss (gain +0.065), as M_3 expected at 0.78. It is the second confirmed success in this cell, after temperature scaling. With about 8 pseudo-counts, I raised reg_or_calibration|low|weak to 0.80. I nudged reg_or_calibration|low|moderate up slightly to 0.53. I kept the strong-parent cells low to reflect expected diminishing returns once the parent is tuned. Priors moved slightly: reg_or_calibration rose to 0.32, the weak parent to 0.49, and P(low risk | reg_or_calibration) to 0.74. The model_or_ensemble and feature_engineering cells are unchanged. The DAG and observed_schema are unchanged. No hidden variables were added, because all four outcomes are consistent with the existing overfit_risk and change_type structure.\"}"
+}

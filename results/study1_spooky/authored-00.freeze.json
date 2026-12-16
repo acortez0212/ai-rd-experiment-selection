@@ -1,0 +1,139 @@
+{
+  "receipt": {
+    "bindings": {
+      "authorship_attempt": 1,
+      "evaluator_sha256": "4d8b6e3ff96dba2b1f13da07ab37373b469f53c0b678147aca108f79f8b2f0a4",
+      "fixture_only": false,
+      "model_id": "google/gemini-4-neon",
+      "model_version": "google/gemini-4-neon",
+      "protocol_sha256": "c0edc040d4bb09da71964ba1ad8b9239c0138092c97422f0dea891ae72247bca",
+      "provider": "Google",
+      "rubric_sha256": "79769f327b902cc624fb0378eef4216f4748b84583129ea1bb3530d566f0f874",
+      "source_sha256": "114c0dee42ed9a090a80d5de54b6126fbbcac71a281186ddffa33557cfcd3c97"
+    },
+    "diagnostics": {
+      "constant_forecast": false,
+      "distinct_probabilities": 9,
+      "maximum_exact": "3/5",
+      "minimum_exact": "3/25"
+    },
+    "evidence_grid": [
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "execution_risk": "low",
+          "plausibility": "low"
+        },
+        "evidence_mass_exact": "7/80",
+        "improve_joint_mass_exact": "7/320",
+        "probability": 0.25,
+        "probability_exact": "1/4",
+        "spec_sha256": "61513577c0607656bc70566db7110ba010dc48d364c05b3aab6d3e65e50023cd"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "execution_risk": "medium",
+          "plausibility": "low"
+        },
+        "evidence_mass_exact": "1/10",
+        "improve_joint_mass_exact": "19/1000",
+        "probability": 0.19,
+        "probability_exact": "19/100",
+        "spec_sha256": "61513577c0607656bc70566db7110ba010dc48d364c05b3aab6d3e65e50023cd"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "execution_risk": "high",
+          "plausibility": "low"
+        },
+        "evidence_mass_exact": "1/16",
+        "improve_joint_mass_exact": "3/400",
+        "probability": 0.12,
+        "probability_exact": "3/25",
+        "spec_sha256": "61513577c0607656bc70566db7110ba010dc48d364c05b3aab6d3e65e50023cd"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "execution_risk": "low",
+          "plausibility": "medium"
+        },
+        "evidence_mass_exact": "9/50",
+        "improve_joint_mass_exact": "81/1000",
+        "probability": 0.45,
+        "probability_exact": "9/20",
+        "spec_sha256": "61513577c0607656bc70566db7110ba010dc48d364c05b3aab6d3e65e50023cd"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "execution_risk": "medium",
+          "plausibility": "medium"
+        },
+        "evidence_mass_exact": "81/400",
+        "improve_joint_mass_exact": "729/10000",
+        "probability": 0.36,
+        "probability_exact": "9/25",
+        "spec_sha256": "61513577c0607656bc70566db7110ba010dc48d364c05b3aab6d3e65e50023cd"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "execution_risk": "high",
+          "plausibility": "medium"
+        },
+        "evidence_mass_exact": "27/400",
+        "improve_joint_mass_exact": "81/5000",
+        "probability": 0.24,
+        "probability_exact": "6/25",
+        "spec_sha256": "61513577c0607656bc70566db7110ba010dc48d364c05b3aab6d3e65e50023cd"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "execution_risk": "low",
+          "plausibility": "high"
+        },
+        "evidence_mass_exact": "27/200",
+        "improve_joint_mass_exact": "81/1000",
+        "probability": 0.6,
+        "probability_exact": "3/5",
+        "spec_sha256": "61513577c0607656bc70566db7110ba010dc48d364c05b3aab6d3e65e50023cd"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "execution_risk": "medium",
+          "plausibility": "high"
+        },
+        "evidence_mass_exact": "3/25",
+        "improve_joint_mass_exact": "3/50",
+        "probability": 0.5,
+        "probability_exact": "1/2",
+        "spec_sha256": "61513577c0607656bc70566db7110ba010dc48d364c05b3aab6d3e65e50023cd"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "execution_risk": "high",
+          "plausibility": "high"
+        },
+        "evidence_mass_exact": "9/200",
+        "improve_joint_mass_exact": "63/4000",
+        "probability": 0.35,
+        "probability_exact": "7/20",
+        "spec_sha256": "61513577c0607656bc70566db7110ba010dc48d364c05b3aab6d3e65e50023cd"
+      }
+    ],
+    "format_version": 1,
+    "hidden_nodes": 0,
+    "joint_mass_exact": "1",
+    "raw_sha256": "114c0dee42ed9a090a80d5de54b6126fbbcac71a281186ddffa33557cfcd3c97",
+    "spec_sha256": "61513577c0607656bc70566db7110ba010dc48d364c05b3aab6d3e65e50023cd",
+    "task": "spooky",
+    "validator_version": "finite-bn-json/1"
+  },
+  "text": "{\n  \"schema_version\": 1,\n  \"task\": \"spooky\",\n  \"nodes\": [\n    {\n      \"name\": \"plausibility\",\n      \"kind\": \"observed\",\n      \"parents\": [],\n      \"cpt\": {\n        \"\": {\n          \"low\": 0.25,\n          \"medium\": 0.45,\n          \"high\": 0.3\n        }\n      }\n    },\n    {\n      \"name\": \"execution_risk\",\n      \"kind\": \"observed\",\n      \"parents\": [\n        \"plausibility\"\n      ],\n      \"cpt\": {\n        \"low\": {\n          \"low\": 0.35,\n          \"medium\": 0.4,\n          \"high\": 0.25\n        },\n        \"medium\": {\n          \"low\": 0.4,\n          \"medium\": 0.45,\n          \"high\": 0.15\n        },\n        \"high\": {\n          \"low\": 0.45,\n          \"medium\": 0.4,\n          \"high\": 0.15\n        }\n      }\n    },\n    {\n      \"name\": \"improve\",\n      \"kind\": \"target\",\n      \"parents\": [\n        \"execution_risk\",\n        \"plausibility\"\n      ],\n      \"cpt\": {\n        \"low|low\": {\n          \"false\": 0.75,\n          \"true\": 0.25\n        },\n        \"low|medium\": {\n          \"false\": 0.55,\n          \"true\": 0.45\n        },\n        \"low|high\": {\n          \"false\": 0.4,\n          \"true\": 0.6\n        },\n        \"medium|low\": {\n          \"false\": 0.81,\n          \"true\": 0.19\n        },\n        \"medium|medium\": {\n          \"false\": 0.64,\n          \"true\": 0.36\n        },\n        \"medium|high\": {\n          \"false\": 0.5,\n          \"true\": 0.5\n        },\n        \"high|low\": {\n          \"false\": 0.88,\n          \"true\": 0.12\n        },\n        \"high|medium\": {\n          \"false\": 0.76,\n          \"true\": 0.24\n        },\n        \"high|high\": {\n          \"false\": 0.65,\n          \"true\": 0.35\n        }\n      }\n    }\n  ]\n}"
+}

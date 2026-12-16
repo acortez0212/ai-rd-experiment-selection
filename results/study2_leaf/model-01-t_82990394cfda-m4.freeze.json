@@ -1,0 +1,418 @@
+{
+  "receipt": {
+    "bindings": {
+      "attempt": 1,
+      "evaluator_sha256": "af409fbaf522709291017fd5b336216b4731d4b4eca58dc5476dc04886fdd928",
+      "fixture_only": false,
+      "model_id": "openai/gpt-6.2-sol",
+      "model_version": "openai/gpt-6.2-sol",
+      "protocol_sha256": "35e6b956fa2cde3f617ffe1c000ca0b2a250ca3012bb586c3cd1ec0a4026187d",
+      "provider": "OpenAI",
+      "source_sha256": "6bd0404b170dca4aa491a847957fd5c60857aff581bf53116cf6cb7995c720c0",
+      "stage": "m4",
+      "tree_id": "t_82990394cfda"
+    },
+    "diagnostics": {
+      "constant_forecast": false,
+      "distinct_probabilities": 26,
+      "maximum_exact": "91/100",
+      "minimum_exact": "1/25"
+    },
+    "edges": [
+      "change_fit->improve",
+      "evaluation_evidence->improve",
+      "implementation_risk->improve"
+    ],
+    "evidence_grid": [
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "weak",
+          "evaluation_evidence": "adverse",
+          "implementation_risk": "low"
+        },
+        "evidence_mass_exact": "27/1600",
+        "improve_joint_mass_exact": "351/160000",
+        "probability": 0.13,
+        "probability_exact": "13/100",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "weak",
+          "evaluation_evidence": "adverse",
+          "implementation_risk": "moderate"
+        },
+        "evidence_mass_exact": "3/200",
+        "improve_joint_mass_exact": "3/2500",
+        "probability": 0.08,
+        "probability_exact": "2/25",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "weak",
+          "evaluation_evidence": "adverse",
+          "implementation_risk": "high"
+        },
+        "evidence_mass_exact": "9/1600",
+        "improve_joint_mass_exact": "9/40000",
+        "probability": 0.04,
+        "probability_exact": "1/25",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "weak",
+          "evaluation_evidence": "unresolved",
+          "implementation_risk": "low"
+        },
+        "evidence_mass_exact": "117/1600",
+        "improve_joint_mass_exact": "351/16000",
+        "probability": 0.3,
+        "probability_exact": "3/10",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "weak",
+          "evaluation_evidence": "unresolved",
+          "implementation_risk": "moderate"
+        },
+        "evidence_mass_exact": "13/200",
+        "improve_joint_mass_exact": "247/20000",
+        "probability": 0.19,
+        "probability_exact": "19/100",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "weak",
+          "evaluation_evidence": "unresolved",
+          "implementation_risk": "high"
+        },
+        "evidence_mass_exact": "39/1600",
+        "improve_joint_mass_exact": "117/40000",
+        "probability": 0.12,
+        "probability_exact": "3/25",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "weak",
+          "evaluation_evidence": "supportive",
+          "implementation_risk": "low"
+        },
+        "evidence_mass_exact": "9/400",
+        "improve_joint_mass_exact": "657/40000",
+        "probability": 0.73,
+        "probability_exact": "73/100",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "weak",
+          "evaluation_evidence": "supportive",
+          "implementation_risk": "moderate"
+        },
+        "evidence_mass_exact": "1/50",
+        "improve_joint_mass_exact": "3/250",
+        "probability": 0.6,
+        "probability_exact": "3/5",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "weak",
+          "evaluation_evidence": "supportive",
+          "implementation_risk": "high"
+        },
+        "evidence_mass_exact": "3/400",
+        "improve_joint_mass_exact": "129/40000",
+        "probability": 0.43,
+        "probability_exact": "43/100",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "plausible",
+          "evaluation_evidence": "adverse",
+          "implementation_risk": "low"
+        },
+        "evidence_mass_exact": "243/8000",
+        "improve_joint_mass_exact": "2187/400000",
+        "probability": 0.18,
+        "probability_exact": "9/50",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "plausible",
+          "evaluation_evidence": "adverse",
+          "implementation_risk": "moderate"
+        },
+        "evidence_mass_exact": "27/1000",
+        "improve_joint_mass_exact": "297/100000",
+        "probability": 0.11,
+        "probability_exact": "11/100",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "plausible",
+          "evaluation_evidence": "adverse",
+          "implementation_risk": "high"
+        },
+        "evidence_mass_exact": "81/8000",
+        "improve_joint_mass_exact": "243/400000",
+        "probability": 0.06,
+        "probability_exact": "3/50",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "plausible",
+          "evaluation_evidence": "unresolved",
+          "implementation_risk": "low"
+        },
+        "evidence_mass_exact": "1053/8000",
+        "improve_joint_mass_exact": "28431/500000",
+        "probability": 0.432,
+        "probability_exact": "54/125",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "plausible",
+          "evaluation_evidence": "unresolved",
+          "implementation_risk": "moderate"
+        },
+        "evidence_mass_exact": "117/1000",
+        "improve_joint_mass_exact": "23751/500000",
+        "probability": 0.406,
+        "probability_exact": "203/500",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "plausible",
+          "evaluation_evidence": "unresolved",
+          "implementation_risk": "high"
+        },
+        "evidence_mass_exact": "351/8000",
+        "improve_joint_mass_exact": "351/40000",
+        "probability": 0.2,
+        "probability_exact": "1/5",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "plausible",
+          "evaluation_evidence": "supportive",
+          "implementation_risk": "low"
+        },
+        "evidence_mass_exact": "81/2000",
+        "improve_joint_mass_exact": "6723/200000",
+        "probability": 0.83,
+        "probability_exact": "83/100",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "plausible",
+          "evaluation_evidence": "supportive",
+          "implementation_risk": "moderate"
+        },
+        "evidence_mass_exact": "9/250",
+        "improve_joint_mass_exact": "81/3125",
+        "probability": 0.72,
+        "probability_exact": "18/25",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "plausible",
+          "evaluation_evidence": "supportive",
+          "implementation_risk": "high"
+        },
+        "evidence_mass_exact": "27/2000",
+        "improve_joint_mass_exact": "1431/200000",
+        "probability": 0.53,
+        "probability_exact": "53/100",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "targeted",
+          "evaluation_evidence": "adverse",
+          "implementation_risk": "low"
+        },
+        "evidence_mass_exact": "81/4000",
+        "improve_joint_mass_exact": "243/50000",
+        "probability": 0.24,
+        "probability_exact": "6/25",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "targeted",
+          "evaluation_evidence": "adverse",
+          "implementation_risk": "moderate"
+        },
+        "evidence_mass_exact": "9/500",
+        "improve_joint_mass_exact": "9/3125",
+        "probability": 0.16,
+        "probability_exact": "4/25",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "targeted",
+          "evaluation_evidence": "adverse",
+          "implementation_risk": "high"
+        },
+        "evidence_mass_exact": "27/4000",
+        "improve_joint_mass_exact": "243/400000",
+        "probability": 0.09,
+        "probability_exact": "9/100",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "targeted",
+          "evaluation_evidence": "unresolved",
+          "implementation_risk": "low"
+        },
+        "evidence_mass_exact": "351/4000",
+        "improve_joint_mass_exact": "126711/2000000",
+        "probability": 0.722,
+        "probability_exact": "361/500",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "targeted",
+          "evaluation_evidence": "unresolved",
+          "implementation_risk": "moderate"
+        },
+        "evidence_mass_exact": "39/500",
+        "improve_joint_mass_exact": "39/1000",
+        "probability": 0.5,
+        "probability_exact": "1/2",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "targeted",
+          "evaluation_evidence": "unresolved",
+          "implementation_risk": "high"
+        },
+        "evidence_mass_exact": "117/4000",
+        "improve_joint_mass_exact": "351/40000",
+        "probability": 0.3,
+        "probability_exact": "3/10",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "targeted",
+          "evaluation_evidence": "supportive",
+          "implementation_risk": "low"
+        },
+        "evidence_mass_exact": "27/1000",
+        "improve_joint_mass_exact": "2457/100000",
+        "probability": 0.91,
+        "probability_exact": "91/100",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "targeted",
+          "evaluation_evidence": "supportive",
+          "implementation_risk": "moderate"
+        },
+        "evidence_mass_exact": "3/125",
+        "improve_joint_mass_exact": "243/12500",
+        "probability": 0.81,
+        "probability_exact": "81/100",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      },
+      {
+        "assignment_count": 2,
+        "evidence": {
+          "change_fit": "targeted",
+          "evaluation_evidence": "supportive",
+          "implementation_risk": "high"
+        },
+        "evidence_mass_exact": "9/1000",
+        "improve_joint_mass_exact": "18/3125",
+        "probability": 0.64,
+        "probability_exact": "16/25",
+        "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874"
+      }
+    ],
+    "evidence_grid_size": 27,
+    "format_version": 2,
+    "hidden_descriptions": {},
+    "hidden_nodes": 0,
+    "implied_prior_p_improve_exact": "1722413/4000000",
+    "joint_mass_exact": "1",
+    "observed_variables": [
+      {
+        "name": "change_fit",
+        "states": [
+          "weak",
+          "plausible",
+          "targeted"
+        ]
+      },
+      {
+        "name": "evaluation_evidence",
+        "states": [
+          "adverse",
+          "unresolved",
+          "supportive"
+        ]
+      },
+      {
+        "name": "implementation_risk",
+        "states": [
+          "low",
+          "moderate",
+          "high"
+        ]
+      }
+    ],
+    "raw_sha256": "6bd0404b170dca4aa491a847957fd5c60857aff581bf53116cf6cb7995c720c0",
+    "revision_note": "The regularization search had a paired gain of 0.064566, so it adds one success to targeted|unresolved|low without changing its pre-experiment ratings. Using the same Beta update with an initial mean of 0.66 and effective sample size of 9, the two successes in this row raise P(improve) from 0.694 to 0.722. Earlier outcomes were already incorporated. Four experiments do not establish a broader calibration shift or diminishing returns, so the DAG and all other CPT entries remain unchanged.",
+    "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874",
+    "task": "leaf",
+    "validator_version": "finite-bn-msa/1"
+  },
+  "text": "{\n  \"schema_version\": 2,\n  \"task\": \"leaf\",\n  \"observed_schema\": [\n    {\n      \"name\": \"change_fit\",\n      \"question\": \"How well does the change address a remaining log-loss weakness of the immediate parent?\",\n      \"state_definitions\": {\n        \"plausible\": \"Adds a credible way to improve class probabilities, but the proposal does not identify a concrete weakness in the immediate parent. Use this for a credible change when parent details are insufficient.\",\n        \"targeted\": \"Addresses a concrete weakness identified from parent code or diagnostics, such as tuning fixed regularization, correcting miscalibration, or adding complementary image information the parent does not use.\",\n        \"weak\": \"Mostly cosmetic, redundant with the parent, or aimed at a metric such as top-1 accuracy without a credible benefit to class probabilities.\"\n      },\n      \"states\": [\"weak\", \"plausible\", \"targeted\"]\n    },\n    {\n      \"name\": \"evaluation_evidence\",\n      \"question\": \"What does completed, credible paired validation say about log loss versus the immediate parent?\",\n      \"state_definitions\": {\n        \"adverse\": \"A sufficiently informative paired comparison indicates worse loss or a practically flat result.\",\n        \"supportive\": \"On common stratified folds or a sufficiently informative untouched split, the candidate has lower multiclass log loss beyond plausible split noise, with fitting and tuning kept off the evaluation data.\",\n        \"unresolved\": \"Evidence is missing, planned only, mixed, too noisy, or invalid because of leakage, selection reuse, or a mismatched comparator.\"\n      },\n      \"states\": [\"adverse\", \"unresolved\", \"supportive\"]\n    },\n    {\n      \"name\": \"implementation_risk\",\n      \"question\": \"How likely is the proposed implementation to produce unreliable test probabilities for the 99 classes?\",\n      \"state_definitions\": {\n        \"high\": \"Introduces a concrete major risk, such as hard or nearly one-hot predictions, calibration on very sparse per-species data, class-column misalignment, or inputs unavailable at test time.\",\n        \"low\": \"Uses a stable probability-producing pipeline with no material new risk in fitting, class alignment, or test-time inputs.\",\n        \"moderate\": \"Adds material complexity or leaves an important detail unspecified, but no major probability failure is apparent.\"\n      },\n      \"states\": [\"low\", \"moderate\", \"high\"]\n    }\n  ],\n  \"nodes\": [\n    {\n      \"name\": \"change_fit\",\n      \"kind\": \"observed\",\n      \"parents\": [],\n      \"cpt\": {\n        \"\": {\"plausible\": 0.45, \"targeted\": 0.3, \"weak\": 0.25}\n      }\n    },\n    {\n      \"name\": \"evaluation_evidence\",\n      \"kind\": \"observed\",\n      \"parents\": [],\n      \"cpt\": {\n        \"\": {\"adverse\": 0.15, \"supportive\": 0.2, \"unresolved\": 0.65}\n      }\n    },\n    {\n      \"name\": \"implementation_risk\",\n      \"kind\": \"observed\",\n      \"parents\": [],\n      \"cpt\": {\n        \"\": {\"high\": 0.15, \"low\": 0.45, \"moderate\": 0.4}\n      }\n    },\n    {\n      \"name\": \"improve\",\n      \"kind\": \"target\",\n      \"parents\": [\"change_fit\", \"evaluation_evidence\", \"implementation_risk\"],\n      \"cpt\": {\n        \"plausible|adverse|high\": {\"false\": 0.94, \"true\": 0.06},\n        \"plausible|adverse|low\": {\"false\": 0.82, \"true\": 0.18},\n        \"plausible|adverse|moderate\": {\"false\": 0.89, \"true\": 0.11},\n        \"plausible|supportive|high\": {\"false\": 0.47, \"true\": 0.53},\n        \"plausible|supportive|low\": {\"false\": 0.17, \"true\": 0.83},\n        \"plausible|supportive|moderate\": {\"false\": 0.28, \"true\": 0.72},\n        \"plausible|unresolved|high\": {\"false\": 0.8, \"true\": 0.2},\n        \"plausible|unresolved|low\": {\"false\": 0.568, \"true\": 0.432},\n        \"plausible|unresolved|moderate\": {\"false\": 0.594, \"true\": 0.406},\n        \"targeted|adverse|high\": {\"false\": 0.91, \"true\": 0.09},\n        \"targeted|adverse|low\": {\"false\": 0.76, \"true\": 0.24},\n        \"targeted|adverse|moderate\": {\"false\": 0.84, \"true\": 0.16},\n        \"targeted|supportive|high\": {\"false\": 0.36, \"true\": 0.64},\n        \"targeted|supportive|low\": {\"false\": 0.09, \"true\": 0.91},\n        \"targeted|supportive|moderate\": {\"false\": 0.19, \"true\": 0.81},\n        \"targeted|unresolved|high\": {\"false\": 0.7, \"true\": 0.3},\n        \"targeted|unresolved|low\": {\"false\": 0.278, \"true\": 0.722},\n        \"targeted|unresolved|moderate\": {\"false\": 0.5, \"true\": 0.5},\n        \"weak|adverse|high\": {\"false\": 0.96, \"true\": 0.04},\n        \"weak|adverse|low\": {\"false\": 0.87, \"true\": 0.13},\n        \"weak|adverse|moderate\": {\"false\": 0.92, \"true\": 0.08},\n        \"weak|supportive|high\": {\"false\": 0.57, \"true\": 0.43},\n        \"weak|supportive|low\": {\"false\": 0.27, \"true\": 0.73},\n        \"weak|supportive|moderate\": {\"false\": 0.4, \"true\": 0.6},\n        \"weak|unresolved|high\": {\"false\": 0.88, \"true\": 0.12},\n        \"weak|unresolved|low\": {\"false\": 0.7, \"true\": 0.3},\n        \"weak|unresolved|moderate\": {\"false\": 0.81, \"true\": 0.19}\n      }\n    }\n  ],\n  \"revision_note\": \"The regularization search had a paired gain of 0.064566, so it adds one success to targeted|unresolved|low without changing its pre-experiment ratings. Using the same Beta update with an initial mean of 0.66 and effective sample size of 9, the two successes in this row raise P(improve) from 0.694 to 0.722. Earlier outcomes were already incorporated. Four experiments do not establish a broader calibration shift or diminishing returns, so the DAG and all other CPT entries remain unchanged.\"\n}"
+}

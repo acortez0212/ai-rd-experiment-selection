@@ -19,7 +19,7 @@ We evaluate four models (`google/gemini-4-neon`, `openai/gpt-6.2-sol`, `anthropi
 
 Empirical holdout improvement rate: **10 / 24 (41.7%)** overall; **8 / 12 (66.7%)** on `prompted_direction == improve`. Total holdout spend: **$13.62** (204 API calls).
 
-![Study 1 Holdout Forecasting Skill (Brier Skill Score, Higher Is Better)](docs/figures/study1_brier_comparison.svg)
+![Study 1 Holdout Forecasting Skill (Brier Skill Score, Higher Is Better)](figures/study1_brier_comparison.svg)
 
 | Model | Matched `n` | Arm A Brier | Arm B Brier | Arm C Brier | Common `n=18` Arm A | Arm A Regret@3 | Arm B & C Regret@3 | Spend |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -33,8 +33,8 @@ Empirical holdout improvement rate: **10 / 24 (41.7%)** overall; **8 / 12 (66.7%
 - **LLMs authored well-calibrated BNs without seeing any base rate:** All four models independently authored implied priors in `0.372–0.391` (close to the true `0.417` rate), tied our fixed Arm C baseline overall (`n = 24`: `0.187–0.232` vs. `0.185–0.238`), and **beat Arm C on all 4 models** on the realistic `prompted_direction == improve` subset.
 - **Fair common-pool accounting exposed a selection-bias trap:** All 5 of Gemini's failed Arm A calls (`4× finish_reason=length` at 32k tokens + `1×` reset) occurred on the 5 hardest `spooky-gpt` rows. On the fair 18-row common pool, **`openai/gpt-6.2-sol` (`0.0575`, $0.36)** beat `google/gemini-4-neon` (`0.0674`, $12.28).
 
-![Study 1 Authored CPTs vs Fixed Arm C](docs/figures/study1_authored_cpts_heatmap.svg)
-![Study 1 Arm B vs Arm C Across Subcohorts](docs/figures/study1_b_vs_c_by_base_rate.svg)
+![Study 1 Authored CPTs vs Fixed Arm C](figures/study1_authored_cpts_heatmap.svg)
+![Study 1 Arm B vs Arm C Across Subcohorts](figures/study1_b_vs_c_by_base_rate.svg)
 
 ---
 
@@ -42,7 +42,7 @@ Empirical holdout improvement rate: **10 / 24 (41.7%)** overall; **8 / 12 (66.7%
 
 Empirical improvement rates: **5 / 8 (62.5%)** on Level 1; **5 / 16 (31.2%)** on unseen Level 2. Raising `max_tokens` to `65536` yielded **100% coverage (`16/16` Level 2, `24/24` total)** across all three closed frontier models.
 
-![Study 2 Unseen Level-2 Forecasting Skill (Brier Skill Score, Higher Is Better)](docs/figures/study2_level2_brier.svg)
+![Study 2 Unseen Level-2 Forecasting Skill (Brier Skill Score, Higher Is Better)](figures/study2_level2_brier.svg)
 
 | Model | Coverage (L2) | **A1** Direct (0-shot) | **A2** Direct (+L1 hist) | **B1** Static $M_0$ | **B2** Revised $M_4$ | **A2 Regret@3** | **B1 / B2 Regret@3** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -51,7 +51,7 @@ Empirical improvement rates: **5 / 8 (62.5%)** on Level 1; **5 / 16 (31.2%)** on
 | `anthropic/claude-opus-5.5` | 16/16 | 0.1319 | **0.1227** | 0.2826 | 0.2959 | **0.0000** | 0.0055 / 0.0750 |
 | `z-ai/glm-5.3` | 16/16 *(A only)* | 0.2549 | **0.1812** | *failed $M_0$* | *failed $M_0$* | 0.0028 | — |
 
-![Study 2 Sequential Revision Trajectory](docs/figures/study2_revision_trajectory.svg)
+![Study 2 Sequential Revision Trajectory](figures/study2_revision_trajectory.svg)
 
 ### Key Study 2 Findings
 - **Variable synthesis eliminated collapse on Gemini — and variable quality predicted MSA accuracy:** Gemini invented 4 balanced domain variables (`inductive_fit`, `validation_rigor`, `execution_and_prob_risk`, `change_axis/lever`) with **95–108 distinct exact probabilities (`0.05–0.89`)**, achieving the strongest MSA Brier (`0.171 / 0.174`) and `Regret@3 = 0.0055`. By contrast, GPT-6.2 Sol authored two variables that still collapsed (`evaluation_evidence: unresolved=12/12`, `validation_basis: weak=12/12`), yielding weaker MSA Brier (`0.221 / 0.214`).
@@ -69,42 +69,34 @@ Empirical improvement rates: **5 / 8 (62.5%)** on Level 1; **5 / 16 (31.2%)** on
 
 ---
 
-## Repository Structure & Reproducing Offline
+## Repository Structure & Reproducing Scores
 
-All live network execution is **disabled by default** in [`config/models.json`](config/models.json). Only the Python 3.9+ standard library is required (tested on Python 3.12).
+All live API execution is **disabled by default** in [`config/models.json`](config/models.json). Only the Python 3.10+ standard library is required (zero external dependencies).
 
 ```text
-spooky.py                      Study 1 CLI (prepare, run, check-models, run-live, export-*, score, report)
-msa.py                         Study 2 CLI (prepare, run, run-live [--resume], export-*, score, report)
-config/
-  models.json                  4 confirmed OpenRouter models, high reasoning, 64k cap, disabled by default
-  arm_c_baseline_v1.json       Approved a priori Study 1 Arm C baseline (implied prior 8/25 = 0.320)
-  prompts_v1.json              Frozen Study 1 prompt templates
-  msa_leaf_protocol.json       Study 2 2x2 sequential MSA protocol
-  msa_prompts_v1.json          Frozen Study 2 synthesis, revision, extraction, and A1/A2 prompts
-  rating_rubric_v1.json        Frozen Study 1 two-rating rubric
-  offline_protocol.json        Study 1 protocol and 5B reveal policy
+run_study1.py                  Study 1 CLI: prepare, check-models, run, reveal, score
+run_study2.py                  Study 2 CLI: prepare, run [--resume], reveal, score
 src/
-  finite_bn.py                 Study 1 exact rational BN validator & enumerator (finite-bn-json/1)
-  msa_bn.py                    Study 2 generalized LLM-authored-variable BN engine (finite-bn-msa/1)
-  spooky_data.py / msa_data.py Blind lexical JSON projection, score masking, causal L1 observer, holdout gates
-  spooky_runner.py / msa_runner.py  Offline mock + authorized live orchestrators and exact scorers
-  openrouter_client.py         Stdlib OpenRouter HTTPS client (spend cap, no fallback, secret redaction)
-  spooky_eval.py               Exact rational Brier + combinatorial tie-averaged Regret@3
-  spooky_report.py / msa_report.py  Markdown report generators
-docs/figures/                  Published SVG charts for Study 1 and Study 2
-tests/                         70 offline unit tests (strictly synthetic temp data, zero network/real outcomes)
-vendor/EV-estimation/          Independent unmodified read-only checkout (pinned in docs/upstream.json)
+  bn.py                        Exact rational Bayesian network validator & solver (Study 1 & 2)
+  data.py                      Blind EV-estimation loader, score masking, and holdout reveal gate
+  llm.py                       Minimal stdlib OpenRouter client (.env, retries, USD budget cap)
+  eval.py                      Exact rational Brier, BSS, and tie-averaged Regret@3 evaluator
+config/
+  models.json                  4 OpenRouter models + settings (disabled by default)
+  study1.json                  Study 1 prompts, two-rating rubric, and fixed Arm C baseline (8/25)
+  study2.json                  Study 2 sequential MSA synthesis, revision, and evaluation prompts
+results/
+  study1_spooky/               Final Study 1 holdout predictions, authored BNs, outcomes & scores
+  study2_leaf/                 Final Study 2 holdout predictions, M_0..M_4 BNs, outcomes & scores
+figures/                       Published SVG charts for Study 1 and Study 2
 ```
 
-### Run the full offline test suite (70 tests, $0, zero network)
+### Verify published holdout scores immediately ($0, zero network)
 ```sh
-python3 -B -I -m unittest discover -s tests -p 'test_*.py' -v
+python3 run_study1.py score --run results/study1_spooky
+python3 run_study2.py score --run results/study2_leaf
 ```
 
-### Historical design & pipeline walkthrough docs
-- [`README_PIPELINE.md`](README_PIPELINE.md) — Detailed Study 1 offline/live pipeline architecture
-- [`README_THREE_ARMS.md`](README_THREE_ARMS.md) & [`docs/three_arm_design.md`](docs/three_arm_design.md) — Bounded BN language & three-arm specification
-- [`docs/source_schema.md`](docs/source_schema.md) — Upstream `EV-estimation` schema inspection & parent-score caveat
+*Upstream data provenance: unmodified `autolab-ai/EV-estimation` at commit `cc3ccbfcec920a45f7ccabb2d2e7e1c3b0a3c840` (cloned locally into gitignored `vendor/EV-estimation/`).*
 
 *Disclosure: Pipeline code and verification harnesses were built with AI coding assistance (Codex, Claude, and Gemini); study design choices, experimental interpretation, and final write-up are Alan's.*

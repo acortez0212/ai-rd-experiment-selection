@@ -1,0 +1,1267 @@
+{
+  "api_calls": 257,
+  "artifacts_sha256": {
+    "model-00-t_3baf446d9b12-m0.freeze.json": "4764649d94db0e137cd3485568b164ae72e35665468c7cc116e11b2fa66cc53d",
+    "model-00-t_3baf446d9b12-m1.freeze.json": "eb4cc0e5e2e2ee1bfd2f53f07e938c591c503f14eaf192b25253281a1f29971e",
+    "model-00-t_3baf446d9b12-m2.freeze.json": "981abf38cba1ca2da11290f9ea88335489a52ddc0ab42249b602ded32c8a1dcc",
+    "model-00-t_3baf446d9b12-m3.freeze.json": "4c5bde108206a3f723bbc1a1a58a19f2d74030d7b8135389e26808d7cab9c4f3",
+    "model-00-t_3baf446d9b12-m4.freeze.json": "0da8e8048e8ec6d41527cbeb7b0f1e905fb7b78d3f621520acd9819323298bd4",
+    "model-00-t_82990394cfda-m0.freeze.json": "d108fc03470b81cc21cf9b798fea63c57c46a59263db9524912953678d786bab",
+    "model-00-t_82990394cfda-m1.freeze.json": "8fabe979be2965041a2edc53d70b111a1ca41945b5e85c9abb4a7ded69d8b343",
+    "model-00-t_82990394cfda-m2.freeze.json": "5d2aec1361eafa75ae7e6763da968ac09d94ca5af56532083b05ee511a487650",
+    "model-00-t_82990394cfda-m3.freeze.json": "93c649c56f4b48b2526977ea54da0bf4dc62b3e96dc1c458116b921c27ca91ad",
+    "model-00-t_82990394cfda-m4.freeze.json": "aa7650b0d6b4387e03c4db184cbd16795a174ba6fe9167e92c08abc58dfaa9a8",
+    "model-01-t_3baf446d9b12-m0.freeze.json": "81919de3729cb9add806102b379831c1b0dea9b3564c9ca9999c142a36b02ff4",
+    "model-01-t_3baf446d9b12-m1.freeze.json": "82120fe3437a7f69ad4002ebe32cb31778fad24e95cf1e73e038a0f617fa8fb9",
+    "model-01-t_3baf446d9b12-m2.freeze.json": "7cd8cc74ca09f0273363015f5f8a87cc3b1584dd66e9879dc8dd1f84c76b9579",
+    "model-01-t_3baf446d9b12-m3.freeze.json": "9cc35722c5959a15c321af18233c4a210fe22dba1d3205271c6134984d853486",
+    "model-01-t_3baf446d9b12-m4.freeze.json": "77bda801f61df1aadb741c490784cb55494cc5add22350ef594b4ca1f968b943",
+    "model-01-t_82990394cfda-m0.freeze.json": "38b102de638a540026a5e482d2142019a9e1d3c43d9c1d2f79ed66178b3f9087",
+    "model-01-t_82990394cfda-m1.freeze.json": "470cc9b7c97d76090a9baa1bcebb7ac36df10802c059e96eee71a87993035b9e",
+    "model-01-t_82990394cfda-m2.freeze.json": "478145165e183d91f9eb2d86018a738e11872745992dfe4b2279bdad9b565867",
+    "model-01-t_82990394cfda-m3.freeze.json": "de349b1e3e935b8b1ebfb4d1d16aa3cf4f5261f9b39de59f33a26b6397aff1af",
+    "model-01-t_82990394cfda-m4.freeze.json": "1fd412292c698596b97365efd6ea156a66e3d302a17c709bb14e09b3ab55a715",
+    "model-02-t_3baf446d9b12-m0.freeze.json": "264abdc19e00238970b28abdbe44a796eef45f7331e74b11e2d194965ff5e04c",
+    "model-02-t_3baf446d9b12-m1.freeze.json": "b22fb5dc5612a382cf9edf3b522120302f490986bbdc67d153405a3f001df97f",
+    "model-02-t_3baf446d9b12-m2.freeze.json": "4f509ef100bf884c8fa55165e30d2910caa5ae1fdd527dc615d1cbb255f7adf9",
+    "model-02-t_3baf446d9b12-m3.freeze.json": "cdbc1c69508fa03b125a4b65bc0388eec8b06f24985302a3e6bf9551b50052b4",
+    "model-02-t_3baf446d9b12-m4.freeze.json": "20c571704f5cf43803890057bb897efe9fbd13fe276ad7c26771da8c26ec71de",
+    "model-02-t_82990394cfda-m0.freeze.json": "ab29ec4a17872b4b60a9d87d6cc0718f1d034b64d4ff6c241707eebaefb380d9",
+    "model-02-t_82990394cfda-m1.freeze.json": "2b73a2e1afd36d287f2047aa8ea481c5ed303346ab2e113564cca8169ab01de7",
+    "model-02-t_82990394cfda-m2.freeze.json": "4602eff24938a181e86f3cfc0fe8c363cae8f648bfc7c11220d70246e561688d",
+    "model-02-t_82990394cfda-m3.freeze.json": "3f88547d7c611a1e109a2cbe4e6a5bace972530e40a49724ebe9b152b1b01297",
+    "model-02-t_82990394cfda-m4.freeze.json": "da6de8114dd4ba63dc0b61b3d13471d380a25cd8ada99bd59c22714b229af57b",
+    "predictions.jsonl": "f1d03ee355997cfebc5c037cd7c4b65ca140a2b5d1c41579d2c411bfece42622",
+    "ratings.jsonl": "11c9e0d04459f59c76601bb8ac68e68fbd7cce29e8fd8f5011f4ab63b5907587",
+    "requests.jsonl": "bd41ff415bf81c3c008f29dc3de4a21622e941516a2bba9bc9cbdb6f1515e2d1"
+  },
+  "candidate_ids": [
+    "c_205aab8e6701c4ade1fd",
+    "c_3decc6fa10bdb009a655",
+    "c_54050b642783b428ad47",
+    "c_ca07ee147f75a2f9a0c6",
+    "c_3508f520874c7e9db0f3",
+    "c_4d3d4a0ebd356054895f",
+    "c_7aaf8b31a558ef40aa87",
+    "c_80499b71f646be5f6c46",
+    "c_8c7c2e5f295cfd29b069",
+    "c_aabdb75de74e8710fe32",
+    "c_dbc3fea9de9318b99ad3",
+    "c_e0d945d726693dc18ab6",
+    "c_0f49fd621efa4eece785",
+    "c_62a07950973ac5c72ded",
+    "c_8a1c2494970fa3b64834",
+    "c_b77bbd5026fe9cf6ddfe",
+    "c_3f939ee00f3fec0070ee",
+    "c_42eb9df61dbc8637cdb3",
+    "c_443045ea2e19b7deeae2",
+    "c_c141a72ce4e0d08895c4",
+    "c_c6ae92f932c3f00c389a",
+    "c_cb1b8bd7e007c89feede",
+    "c_d499f0109a5465b6fad5",
+    "c_eefa60d864c1b718c580"
+  ],
+  "client_version": "openrouter-http/1",
+  "holdout_complete_pool": true,
+  "holdout_inputs_sha256": "8811b6eb2dd7e7de1ab9cc431af5e1019e5160600f29beae17e69245a96449ad",
+  "holdout_roots_sha256": "cb7765c319ee9fbae3fed213003284e26a32fd06f9d0fd5ecad724f18bc893d1",
+  "level2_outcomes_read": false,
+  "mode": "live",
+  "model_ids": [
+    "google/gemini-4-neon",
+    "openai/gpt-6.2-sol",
+    "anthropic/claude-opus-5.5",
+    "z-ai/glm-5.3"
+  ],
+  "observed_level1_outcomes": {
+    "anthropic/claude-opus-5.5": {
+      "t_3baf446d9b12": [
+        {
+          "candidate_id": "c_205aab8e6701c4ade1fd",
+          "gain": 0.065254,
+          "gain_exact": "815673327311277/12500000000000000",
+          "improved": true,
+          "new_log_loss": "0.05919008300800876",
+          "parent_log_loss": "0.12444394919291092",
+          "step": 1,
+          "summary": "improved"
+        },
+        {
+          "candidate_id": "c_3decc6fa10bdb009a655",
+          "gain": 0.0,
+          "gain_exact": "0",
+          "improved": false,
+          "new_log_loss": "0.12444394919289073",
+          "parent_log_loss": "0.12444394919289073",
+          "step": 2,
+          "summary": "worsened_or_tied"
+        },
+        {
+          "candidate_id": "c_54050b642783b428ad47",
+          "gain": 0.043142,
+          "gain_exact": "4314181775504569/100000000000000000",
+          "improved": true,
+          "new_log_loss": "0.08130213143786523",
+          "parent_log_loss": "0.12444394919291092",
+          "step": 3,
+          "summary": "improved"
+        },
+        {
+          "candidate_id": "c_ca07ee147f75a2f9a0c6",
+          "gain": -0.166007,
+          "gain_exact": "-8300373092999819/50000000000000000",
+          "improved": false,
+          "new_log_loss": "0.2904514110529073",
+          "parent_log_loss": "0.12444394919291092",
+          "step": 4,
+          "summary": "worsened_or_tied"
+        }
+      ],
+      "t_82990394cfda": [
+        {
+          "candidate_id": "c_0f49fd621efa4eece785",
+          "gain": 0.030137,
+          "gain_exact": "1506868840632053/50000000000000000",
+          "improved": true,
+          "new_log_loss": "0.09430657238017685",
+          "parent_log_loss": "0.12444394919281791",
+          "step": 1,
+          "summary": "improved"
+        },
+        {
+          "candidate_id": "c_62a07950973ac5c72ded",
+          "gain": 0.07921,
+          "gain_exact": "3960485242237093/50000000000000000",
+          "improved": true,
+          "new_log_loss": "0.04523424434807605",
+          "parent_log_loss": "0.12444394919281791",
+          "step": 2,
+          "summary": "improved"
+        },
+        {
+          "candidate_id": "c_8a1c2494970fa3b64834",
+          "gain": -0.239633,
+          "gain_exact": "-5990835851392733/25000000000000000",
+          "improved": false,
+          "new_log_loss": "0.36407738324852723",
+          "parent_log_loss": "0.12444394919281791",
+          "step": 3,
+          "summary": "worsened_or_tied"
+        },
+        {
+          "candidate_id": "c_b77bbd5026fe9cf6ddfe",
+          "gain": 0.064566,
+          "gain_exact": "2582622083286381/40000000000000000",
+          "improved": true,
+          "new_log_loss": "0.059878397110658385",
+          "parent_log_loss": "0.12444394919281791",
+          "step": 4,
+          "summary": "improved"
+        }
+      ]
+    },
+    "google/gemini-4-neon": {
+      "t_3baf446d9b12": [
+        {
+          "candidate_id": "c_205aab8e6701c4ade1fd",
+          "gain": 0.065254,
+          "gain_exact": "815673327311277/12500000000000000",
+          "improved": true,
+          "new_log_loss": "0.05919008300800876",
+          "parent_log_loss": "0.12444394919291092",
+          "step": 1,
+          "summary": "improved"
+        },
+        {
+          "candidate_id": "c_3decc6fa10bdb009a655",
+          "gain": 0.0,
+          "gain_exact": "0",
+          "improved": false,
+          "new_log_loss": "0.12444394919289073",
+          "parent_log_loss": "0.12444394919289073",
+          "step": 2,
+          "summary": "worsened_or_tied"
+        },
+        {
+          "candidate_id": "c_54050b642783b428ad47",
+          "gain": 0.043142,
+          "gain_exact": "4314181775504569/100000000000000000",
+          "improved": true,
+          "new_log_loss": "0.08130213143786523",
+          "parent_log_loss": "0.12444394919291092",
+          "step": 3,
+          "summary": "improved"
+        },
+        {
+          "candidate_id": "c_ca07ee147f75a2f9a0c6",
+          "gain": -0.166007,
+          "gain_exact": "-8300373092999819/50000000000000000",
+          "improved": false,
+          "new_log_loss": "0.2904514110529073",
+          "parent_log_loss": "0.12444394919291092",
+          "step": 4,
+          "summary": "worsened_or_tied"
+        }
+      ],
+      "t_82990394cfda": [
+        {
+          "candidate_id": "c_0f49fd621efa4eece785",
+          "gain": 0.030137,
+          "gain_exact": "1506868840632053/50000000000000000",
+          "improved": true,
+          "new_log_loss": "0.09430657238017685",
+          "parent_log_loss": "0.12444394919281791",
+          "step": 1,
+          "summary": "improved"
+        },
+        {
+          "candidate_id": "c_62a07950973ac5c72ded",
+          "gain": 0.07921,
+          "gain_exact": "3960485242237093/50000000000000000",
+          "improved": true,
+          "new_log_loss": "0.04523424434807605",
+          "parent_log_loss": "0.12444394919281791",
+          "step": 2,
+          "summary": "improved"
+        },
+        {
+          "candidate_id": "c_8a1c2494970fa3b64834",
+          "gain": -0.239633,
+          "gain_exact": "-5990835851392733/25000000000000000",
+          "improved": false,
+          "new_log_loss": "0.36407738324852723",
+          "parent_log_loss": "0.12444394919281791",
+          "step": 3,
+          "summary": "worsened_or_tied"
+        },
+        {
+          "candidate_id": "c_b77bbd5026fe9cf6ddfe",
+          "gain": 0.064566,
+          "gain_exact": "2582622083286381/40000000000000000",
+          "improved": true,
+          "new_log_loss": "0.059878397110658385",
+          "parent_log_loss": "0.12444394919281791",
+          "step": 4,
+          "summary": "improved"
+        }
+      ]
+    },
+    "openai/gpt-6.2-sol": {
+      "t_3baf446d9b12": [
+        {
+          "candidate_id": "c_205aab8e6701c4ade1fd",
+          "gain": 0.065254,
+          "gain_exact": "815673327311277/12500000000000000",
+          "improved": true,
+          "new_log_loss": "0.05919008300800876",
+          "parent_log_loss": "0.12444394919291092",
+          "step": 1,
+          "summary": "improved"
+        },
+        {
+          "candidate_id": "c_3decc6fa10bdb009a655",
+          "gain": 0.0,
+          "gain_exact": "0",
+          "improved": false,
+          "new_log_loss": "0.12444394919289073",
+          "parent_log_loss": "0.12444394919289073",
+          "step": 2,
+          "summary": "worsened_or_tied"
+        },
+        {
+          "candidate_id": "c_54050b642783b428ad47",
+          "gain": 0.043142,
+          "gain_exact": "4314181775504569/100000000000000000",
+          "improved": true,
+          "new_log_loss": "0.08130213143786523",
+          "parent_log_loss": "0.12444394919291092",
+          "step": 3,
+          "summary": "improved"
+        },
+        {
+          "candidate_id": "c_ca07ee147f75a2f9a0c6",
+          "gain": -0.166007,
+          "gain_exact": "-8300373092999819/50000000000000000",
+          "improved": false,
+          "new_log_loss": "0.2904514110529073",
+          "parent_log_loss": "0.12444394919291092",
+          "step": 4,
+          "summary": "worsened_or_tied"
+        }
+      ],
+      "t_82990394cfda": [
+        {
+          "candidate_id": "c_0f49fd621efa4eece785",
+          "gain": 0.030137,
+          "gain_exact": "1506868840632053/50000000000000000",
+          "improved": true,
+          "new_log_loss": "0.09430657238017685",
+          "parent_log_loss": "0.12444394919281791",
+          "step": 1,
+          "summary": "improved"
+        },
+        {
+          "candidate_id": "c_62a07950973ac5c72ded",
+          "gain": 0.07921,
+          "gain_exact": "3960485242237093/50000000000000000",
+          "improved": true,
+          "new_log_loss": "0.04523424434807605",
+          "parent_log_loss": "0.12444394919281791",
+          "step": 2,
+          "summary": "improved"
+        },
+        {
+          "candidate_id": "c_8a1c2494970fa3b64834",
+          "gain": -0.239633,
+          "gain_exact": "-5990835851392733/25000000000000000",
+          "improved": false,
+          "new_log_loss": "0.36407738324852723",
+          "parent_log_loss": "0.12444394919281791",
+          "step": 3,
+          "summary": "worsened_or_tied"
+        },
+        {
+          "candidate_id": "c_b77bbd5026fe9cf6ddfe",
+          "gain": 0.064566,
+          "gain_exact": "2582622083286381/40000000000000000",
+          "improved": true,
+          "new_log_loss": "0.059878397110658385",
+          "parent_log_loss": "0.12444394919281791",
+          "step": 4,
+          "summary": "improved"
+        }
+      ]
+    },
+    "z-ai/glm-5.3": {
+      "t_3baf446d9b12": [
+        {
+          "candidate_id": "c_205aab8e6701c4ade1fd",
+          "gain": 0.065254,
+          "gain_exact": "815673327311277/12500000000000000",
+          "improved": true,
+          "new_log_loss": "0.05919008300800876",
+          "parent_log_loss": "0.12444394919291092",
+          "step": 1,
+          "summary": "improved"
+        },
+        {
+          "candidate_id": "c_3decc6fa10bdb009a655",
+          "gain": 0.0,
+          "gain_exact": "0",
+          "improved": false,
+          "new_log_loss": "0.12444394919289073",
+          "parent_log_loss": "0.12444394919289073",
+          "step": 2,
+          "summary": "worsened_or_tied"
+        },
+        {
+          "candidate_id": "c_54050b642783b428ad47",
+          "gain": 0.043142,
+          "gain_exact": "4314181775504569/100000000000000000",
+          "improved": true,
+          "new_log_loss": "0.08130213143786523",
+          "parent_log_loss": "0.12444394919291092",
+          "step": 3,
+          "summary": "improved"
+        },
+        {
+          "candidate_id": "c_ca07ee147f75a2f9a0c6",
+          "gain": -0.166007,
+          "gain_exact": "-8300373092999819/50000000000000000",
+          "improved": false,
+          "new_log_loss": "0.2904514110529073",
+          "parent_log_loss": "0.12444394919291092",
+          "step": 4,
+          "summary": "worsened_or_tied"
+        }
+      ],
+      "t_82990394cfda": [
+        {
+          "candidate_id": "c_0f49fd621efa4eece785",
+          "gain": 0.030137,
+          "gain_exact": "1506868840632053/50000000000000000",
+          "improved": true,
+          "new_log_loss": "0.09430657238017685",
+          "parent_log_loss": "0.12444394919281791",
+          "step": 1,
+          "summary": "improved"
+        },
+        {
+          "candidate_id": "c_62a07950973ac5c72ded",
+          "gain": 0.07921,
+          "gain_exact": "3960485242237093/50000000000000000",
+          "improved": true,
+          "new_log_loss": "0.04523424434807605",
+          "parent_log_loss": "0.12444394919281791",
+          "step": 2,
+          "summary": "improved"
+        },
+        {
+          "candidate_id": "c_8a1c2494970fa3b64834",
+          "gain": -0.239633,
+          "gain_exact": "-5990835851392733/25000000000000000",
+          "improved": false,
+          "new_log_loss": "0.36407738324852723",
+          "parent_log_loss": "0.12444394919281791",
+          "step": 3,
+          "summary": "worsened_or_tied"
+        },
+        {
+          "candidate_id": "c_b77bbd5026fe9cf6ddfe",
+          "gain": 0.064566,
+          "gain_exact": "2582622083286381/40000000000000000",
+          "improved": true,
+          "new_log_loss": "0.059878397110658385",
+          "parent_log_loss": "0.12444394919281791",
+          "step": 4,
+          "summary": "improved"
+        }
+      ]
+    }
+  },
+  "prepared_manifest_sha256": "d1b45b024ebb5929935d949b370c448d1aae8c98c01033eddc0b441ef50f8389",
+  "provider": "openrouter",
+  "provider_calls": 256,
+  "resumed_from_checkpoint": true,
+  "scientific_results": true,
+  "source_sha256": {
+    "config/models.json": "3ab868b4fcafd4ea84c289788666b1333a33c99109de090c11a348dba6727263",
+    "config/msa_leaf_protocol.json": "35e6b956fa2cde3f617ffe1c000ca0b2a250ca3012bb586c3cd1ec0a4026187d",
+    "config/msa_prompts_v1.json": "35996aa7a236e9502a2be8b4fe6cbb01c9362e772ea0388509c065527fd542b7",
+    "msa.py": "299a13ad8289e742960a43a9f95d0b743bfb043a8c8ae51526d9fd36bb70d642",
+    "src/msa_bn.py": "af409fbaf522709291017fd5b336216b4731d4b4eca58dc5476dc04886fdd928",
+    "src/msa_data.py": "b1792976af391e73a0fef84c07f33271d240a181ffae930e6292e6a08ca71533",
+    "src/msa_report.py": "7d2ab47ebfc68ef8b24ad9c9ce8933a0ec9250be4221310eb8d8441b75a3bd35",
+    "src/msa_runner.py": "020b2bdc0d1bc3a2233e9cc2972c1797ebd35db195ae94d567d5ab42d72c85fc",
+    "src/openrouter_client.py": "bb39f5e8bb4def0eb0d0fa7106e3180875347909e7ceefb56f10abe3863f915a",
+    "src/spooky_data.py": "35c90edfd65bd11dc41f17bdd1018c100bb0b8cc5e4ac99b8820bdadea6d3dd1",
+    "src/spooky_eval.py": "823db3dc72292f86a493cf10fb05badaf6ffbeb334d4d0fc6c6e0bb878734ae0",
+    "src/spooky_runner.py": "9e4f6ceb47e949a386e42293ceb6887b3453526c2a9e19e178cc33ffedb2b9cd"
+  },
+  "split": "holdout",
+  "study": "study2_msa_leaf",
+  "synthesis": {
+    "anthropic/claude-opus-5.5": {
+      "t_3baf446d9b12": {
+        "m0": {
+          "attempts": 2,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 36,
+            "maximum_exact": "61/100",
+            "minimum_exact": "19/200"
+          },
+          "edges": [
+            "change_type->h0",
+            "h0->improve",
+            "parent_strength->improve",
+            "risk_level->improve"
+          ],
+          "file": "model-02-t_3baf446d9b12-m0.freeze.json",
+          "hidden_nodes": 1,
+          "implied_prior": "144619/400000",
+          "model_version": "anthropic/claude-opus-5.5",
+          "provider": "Claude Platform on AWS",
+          "revision_note": "Initial M_0: the change type acts through a latent 'targets a real bottleneck' variable. Parent saturation and calibration or bug risk directly lower the chance of a strict log-loss improvement. Repair: shortened change_type state names to satisfy the state-name validator.",
+          "spec_sha256": "d969c3452a1ea3dfacbc8d119571748ad6b0b0a7afde16aff26ebe9b13f33522",
+          "status": "ok"
+        },
+        "m1": {
+          "attempts": 1,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 36,
+            "maximum_exact": "3391/5000",
+            "minimum_exact": "19/200"
+          },
+          "edges": [
+            "change_type->h0",
+            "h0->improve",
+            "parent_strength->improve",
+            "risk_level->improve"
+          ],
+          "file": "model-02-t_3baf446d9b12-m1.freeze.json",
+          "hidden_nodes": 1,
+          "implied_prior": "469757/1250000",
+          "model_version": "anthropic/claude-opus-5.5",
+          "provider": "Claude Platform on AWS",
+          "revision_note": "M_1: The first observation was a CV-tuned C on a baseline-like parent with a low-risk change. It produced a large, clear gain of 0.065, which confirms that the untuned C=1 baseline is badly regularised. I made small Bayesian-style updates: P(h0=true | tune_reg_calib) rose from 0.65 to 0.71. P(improve | h0, baseline_like, low) rose from 0.75 to 0.80 for h0=true and from 0.35 to 0.38 for h0=false. The baseline_like medium and high cells for h0=true were nudged slightly. Under the new model, the predicted P(improve) for this configuration is about 0.69, up from 0.61. I kept the structure unchanged because one surprise in the expected direction gives no evidence for new hidden variables. Cells for improved and highly_optimized parents are left as they were, since I still expect diminishing returns once C has been tuned.",
+          "spec_sha256": "f29692aedc3bad061497327c6259c815d86ee05d0e1d16125b7cf4b869113561",
+          "status": "ok"
+        },
+        "m2": {
+          "attempts": 2,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 36,
+            "maximum_exact": "29859/50000",
+            "minimum_exact": "487/6250"
+          },
+          "edges": [
+            "change_type->h0",
+            "h1->h0",
+            "change_type->h1",
+            "h0->improve",
+            "parent_strength->improve",
+            "risk_level->improve"
+          ],
+          "file": "model-02-t_3baf446d9b12-m2.freeze.json",
+          "hidden_nodes": 2,
+          "implied_prior": "53636091/160000000",
+          "model_version": "anthropic/claude-opus-5.5",
+          "provider": "Claude Platform on AWS",
+          "revision_note": "M_2 (validator repair): The previous spec gave improve four parents, which exceeds the limit of three. I restructured the network so that hidden h1 ('change materially alters predictions') is now a parent of h0 rather than of improve. h0 now has parents [change_type, h1], and P(h0=true | h1=false) is about 0.02 to 0.03, because a no-op change cannot fix a bottleneck. improve keeps three parents: [h0, parent_strength, risk_level]. The h0=true cells keep the earlier h1=true values. The h0=false cells blend the earlier ineffective and no-op cells. The intended semantics are preserved. Step 2 was an exact tie on tune_reg_calib/baseline_like/low, explained by a shrinkage grid that included alpha=0, so tuning knobs can be no-ops. Under the repaired model, the predicted P(improve) for that configuration is about 0.56. That is consistent with one success and one tie.",
+          "spec_sha256": "470dc8425f94a1f6a54eafb7f6b1576272c6661366e0f6e39011a4913039c229",
+          "status": "ok"
+        },
+        "m3": {
+          "attempts": 1,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 36,
+            "maximum_exact": "1893/3125",
+            "minimum_exact": "487/6250"
+          },
+          "edges": [
+            "change_type->h0",
+            "h1->h0",
+            "change_type->h1",
+            "h0->improve",
+            "parent_strength->improve",
+            "risk_level->improve"
+          ],
+          "file": "model-02-t_3baf446d9b12-m3.freeze.json",
+          "hidden_nodes": 2,
+          "implied_prior": "138540419/400000000",
+          "model_version": "anthropic/claude-opus-5.5",
+          "provider": "Claude Platform on AWS",
+          "revision_note": "M_3: Step 3 added image-derived shape features to a baseline_like parent at medium risk. It improved clearly (gain 0.043), although M_2 predicted only 0.44. The untuned C=1 baseline appears to leave real headroom, and the image contours carry information that the 192 descriptors lack. I raised P(h0=true | features, h1=true) from 0.55 to 0.65. I also raised the improve CPT for baseline_like/medium from 0.67 to 0.70 when h0=true, and from 0.22 to 0.24 when h0=false. Together these lift the prediction for this configuration to about 0.51, a moderate move after a single observation. The tune_reg_calib/baseline_like/low cells are unchanged, so that prediction stays about 0.56, which is consistent with one success and one exact no-op tie. The DAG, hidden variables and observed schema are unchanged.",
+          "spec_sha256": "648d63f38f076597cd59f1724799fd69bb566db38914ee92ca8f7f741454027d",
+          "status": "ok"
+        },
+        "m4": {
+          "attempts": 2,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 36,
+            "maximum_exact": "1893/3125",
+            "minimum_exact": "821/12500"
+          },
+          "edges": [
+            "change_type->h0",
+            "h1->h0",
+            "change_type->h1",
+            "h0->improve",
+            "parent_strength->improve",
+            "risk_level->improve"
+          ],
+          "file": "model-02-t_3baf446d9b12-m4.freeze.json",
+          "hidden_nodes": 2,
+          "implied_prior": "32828661/100000000",
+          "model_version": "anthropic/claude-opus-5.5",
+          "provider": "Claude Platform on AWS",
+          "revision_note": "M_4: Step 4 replaced the baseline logistic regression with an unweighted soft-voting ensemble (LR, kNN, LDA and HistGradientBoosting) at high risk. It worsened sharply (gain -0.166), against a predicted 0.317. Equal weights let the overconfident or poorly calibrated members, kNN and boosted trees trained on about 10 samples per class, dilute the well-calibrated LR. I made three changes. First, I lowered P(h0=true | model_change, h1=true) from 0.60 to 0.50. Second, I lowered improve for baseline_like/high from 0.45 to 0.38 when h0=true and from 0.14 to 0.11 when h0=false. Third, I applied smaller matching reductions to the high-risk cells for the improved parent (0.34 to 0.30, 0.10 to 0.09) and the highly_optimized parent (0.22 to 0.19, 0.06 to 0.05). The prediction for this configuration falls to about 0.24, a moderate move after one observation. The features and tune_reg_calib cells are unchanged, and so are the DAG, hidden variables and observed schema.",
+          "spec_sha256": "4e8c512afd395a70e2daf46e1b51e8858c22468316126954db7224f3b4877a2b",
+          "status": "ok"
+        }
+      },
+      "t_82990394cfda": {
+        "m0": {
+          "attempts": 1,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 15,
+            "maximum_exact": "3/4",
+            "minimum_exact": "3/25"
+          },
+          "edges": [
+            "change_type->improve",
+            "overfit_risk->improve",
+            "parent_strength->improve",
+            "change_type->overfit_risk"
+          ],
+          "file": "model-02-t_82990394cfda-m0.freeze.json",
+          "hidden_nodes": 0,
+          "implied_prior": "31921/80000",
+          "model_version": "anthropic/claude-opus-5.5",
+          "provider": "Claude Platform on AWS",
+          "revision_note": "M_0 has no hidden variables. Improvement odds are highest for validated regularisation tuning or calibration on a weak, root-like parent, since an untuned C=1 logistic regression leaves much log-loss headroom. Odds fall as the parent strengthens, when overconfidence risk is high, and for minor refactors, where ties count as no improvement.",
+          "spec_sha256": "c5cd0ae54f0ae7e19235d360925044ebcd9c0926e737f6e03ccd2eedf8f8055c",
+          "status": "ok"
+        },
+        "m1": {
+          "attempts": 1,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 16,
+            "maximum_exact": "3/4",
+            "minimum_exact": "3/25"
+          },
+          "edges": [
+            "change_type->improve",
+            "overfit_risk->improve",
+            "parent_strength->improve",
+            "change_type->overfit_risk"
+          ],
+          "file": "model-02-t_82990394cfda-m1.freeze.json",
+          "hidden_nodes": 0,
+          "implied_prior": "5162221/12500000",
+          "model_version": "anthropic/claude-opus-5.5",
+          "provider": "Claude Platform on AWS",
+          "revision_note": "Single observation: a high-risk Nystroem RBF feature transform on a weak C=1 logistic parent improved (gain 0.030) where M_0 predicted 0.40. I treated the prior cell as roughly 8 pseudo-counts and applied a conjugate-style update, raising feature_engineering|high|weak from 0.40 to 0.48. The evidence suggests a weak linear parent has headroom for nonlinear representations even when the change is flagged high risk. So I nudged neighbouring feature_engineering cells up by 0.02-0.03, and model_or_ensemble high-risk weak/moderate cells up by 0.01-0.02, since a nonlinear kernel is similar in spirit. I also slightly raised the feature_engineering prior, the weak-parent prior, and P(high risk | feature_engineering). DAG and observed_schema are unchanged. No hidden variables were added, because one confirming-direction outcome does not justify modelling diminishing returns or calibration shifts yet.",
+          "spec_sha256": "ea850a42cbecaf7e520c5ea37a91e2eaf686faec6956a5aa2d399f13e5d631bd",
+          "status": "ok"
+        },
+        "m2": {
+          "attempts": 1,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 17,
+            "maximum_exact": "39/50",
+            "minimum_exact": "3/25"
+          },
+          "edges": [
+            "change_type->improve",
+            "overfit_risk->improve",
+            "parent_strength->improve",
+            "change_type->overfit_risk"
+          ],
+          "file": "model-02-t_82990394cfda-m2.freeze.json",
+          "hidden_nodes": 0,
+          "implied_prior": "10793109/25000000",
+          "model_version": "anthropic/claude-opus-5.5",
+          "provider": "Claude Platform on AWS",
+          "revision_note": "Second observation: a CV-fitted single-temperature calibration of the weak C=1 logistic parent improved strongly (gain 0.079), where M_1 predicted 0.75. Using about 8 pseudo-counts, I raised reg_or_calibration|low|weak from 0.75 to 0.78. I nudged neighbouring reg_or_calibration cells up by 0.01-0.02: high|weak, low|moderate, high|moderate and low|strong. Both observed experiments improved on a weak parent, which reinforces the idea that a root-like baseline has broad headroom. So I raised the weak-parent prior to 0.45 and added about +0.01 to the weak-parent cells for feature_engineering and model_or_ensemble. I also slightly raised the reg_or_calibration prior and P(low risk | reg_or_calibration). The DAG and observed_schema are unchanged. No hidden variables were added: both outcomes confirmed the model's direction, so there is no evidence yet of diminishing returns or overfitting regimes.",
+          "spec_sha256": "7d55df67e0dd3d49a01ccdd092e4e755363eae196b4acd39aa9f6facc4a2b0ea",
+          "status": "ok"
+        },
+        "m3": {
+          "attempts": 2,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 20,
+            "maximum_exact": "39/50",
+            "minimum_exact": "3/25"
+          },
+          "edges": [
+            "change_type->improve",
+            "overfit_risk->improve",
+            "parent_strength->improve",
+            "change_type->overfit_risk"
+          ],
+          "file": "model-02-t_82990394cfda-m3.freeze.json",
+          "hidden_nodes": 0,
+          "implied_prior": "332177/781250",
+          "model_version": "anthropic/claude-opus-5.5",
+          "provider": "Claude Platform on AWS",
+          "revision_note": "Third observation: replacing the weak C=1 logistic parent with shrinkage LDA (model_or_ensemble, high risk, weak parent) worsened log loss sharply (gain -0.24), where M_2 predicted 0.45. Using about 8 pseudo-counts plus extra weight for the severity, I lowered model_or_ensemble|high|weak to 0.38. I also nudged the other model_or_ensemble cells down by 0.01-0.03, reflecting the loss of logistic calibration smoothness. I raised P(high risk | model_or_ensemble) to 0.62, and the weak-parent prior rose to 0.47. The feature_engineering and reg_or_calibration cells are unchanged. The DAG and observed_schema are unchanged. No hidden variables were added, because the miss fits overfit_risk.",
+          "spec_sha256": "ce97df23703add2ebc396ba2871b499c3a018fc511f33308e2f6e0caa9fa2c8d",
+          "status": "ok"
+        },
+        "m4": {
+          "attempts": 1,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 20,
+            "maximum_exact": "4/5",
+            "minimum_exact": "3/25"
+          },
+          "edges": [
+            "change_type->improve",
+            "overfit_risk->improve",
+            "parent_strength->improve",
+            "change_type->overfit_risk"
+          ],
+          "file": "model-02-t_82990394cfda-m4.freeze.json",
+          "hidden_nodes": 0,
+          "implied_prior": "43725279/100000000",
+          "model_version": "anthropic/claude-opus-5.5",
+          "provider": "Claude Platform on AWS",
+          "revision_note": "Fourth observation: CV-selected C for the weak C=1 logistic parent (reg_or_calibration, low risk, weak parent) improved log loss (gain +0.065), as M_3 expected at 0.78. It is the second confirmed success in this cell, after temperature scaling. With about 8 pseudo-counts, I raised reg_or_calibration|low|weak to 0.80. I nudged reg_or_calibration|low|moderate up slightly to 0.53. I kept the strong-parent cells low to reflect expected diminishing returns once the parent is tuned. Priors moved slightly: reg_or_calibration rose to 0.32, the weak parent to 0.49, and P(low risk | reg_or_calibration) to 0.74. The model_or_ensemble and feature_engineering cells are unchanged. The DAG and observed_schema are unchanged. No hidden variables were added, because all four outcomes are consistent with the existing overfit_risk and change_type structure.",
+          "spec_sha256": "ef4bc7ac6af0d118881a0fb797798ed39d969692594800fbceb14b73adee08c0",
+          "status": "ok"
+        }
+      }
+    },
+    "google/gemini-4-neon": {
+      "t_3baf446d9b12": {
+        "m0": {
+          "attempts": 2,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 96,
+            "maximum_exact": "2189/2500",
+            "minimum_exact": "131/2500"
+          },
+          "edges": [
+            "change_axis->execution_and_prob_risk",
+            "inductive_fit->h0",
+            "novelty_over_parent->h0",
+            "change_axis->improve",
+            "execution_and_prob_risk->improve",
+            "h0->improve",
+            "change_axis->inductive_fit",
+            "change_axis->novelty_over_parent"
+          ],
+          "file": "model-00-t_3baf446d9b12-m0.freeze.json",
+          "hidden_nodes": 1,
+          "implied_prior": "734235919/1600000000",
+          "model_version": "google/gemini-4-neon",
+          "provider": "Google",
+          "resumed": true,
+          "revision_note": "Initial prior M_0 for Leaf Classification (99 classes, small-N tabular descriptors plus optional leaf images, multi-class log loss): separates change_axis, task-specific inductive_fit, novelty_over_parent, and execution_and_prob_risk via a latent modeling-upside node h0.",
+          "spec_sha256": "ddabce6db25fd42285022727a9d0467e23fab3c299f4f4e41b0e84b0354f1b6c",
+          "status": "ok"
+        },
+        "m1": {
+          "attempts": 1,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 95,
+            "maximum_exact": "2231/2500",
+            "minimum_exact": "131/2500"
+          },
+          "edges": [
+            "change_axis->execution_and_prob_risk",
+            "inductive_fit->h0",
+            "novelty_over_parent->h0",
+            "change_axis->improve",
+            "execution_and_prob_risk->improve",
+            "h0->improve",
+            "change_axis->inductive_fit",
+            "change_axis->novelty_over_parent"
+          ],
+          "file": "model-00-t_3baf446d9b12-m1.freeze.json",
+          "hidden_nodes": 1,
+          "implied_prior": "233425522789/500000000000",
+          "model_version": "google/gemini-4-neon",
+          "provider": "Google",
+          "resumed": true,
+          "revision_note": "Step 1 confirmed M_0's strong prediction (P=0.8756; observed log-loss gain +0.0653) for low-risk, high-novelty, strong-fit CV regularization tuning on the multinomial logistic baseline. Retained the DAG structure and applied a mild Bayesian update reinforcing P(h0=true | strong, high) and P(improve=true | tuning_or_calibration, low/moderate risk) along with small prior updates on the observed nodes, avoiding overreaction from a single confirming observation.",
+          "spec_sha256": "0ef03b6eb9bf9d7518febd9488d4289edf061c1d2c896656894d73e12fe944c7",
+          "status": "ok"
+        },
+        "m2": {
+          "attempts": 1,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 95,
+            "maximum_exact": "8861/10000",
+            "minimum_exact": "99/2500"
+          },
+          "edges": [
+            "change_axis->execution_and_prob_risk",
+            "inductive_fit->h0",
+            "novelty_over_parent->h0",
+            "change_axis->improve",
+            "execution_and_prob_risk->improve",
+            "h0->improve",
+            "change_axis->inductive_fit",
+            "change_axis->novelty_over_parent"
+          ],
+          "file": "model-00-t_3baf446d9b12-m2.freeze.json",
+          "hidden_nodes": 1,
+          "implied_prior": "22244796459/50000000000",
+          "model_version": "google/gemini-4-neon",
+          "provider": "Google",
+          "resumed": true,
+          "revision_note": "Step 2 (CV-tuned uniform probability shrinkage, rated poor inductive fit, low novelty, low risk) tied the parent (gain=0.0, not improved), directionally matching M_1 (P=0.2872) while showing that M_1's false-positive improvement rate when h0=false was too generous\u2014especially under low-risk tuning/calibration where CV-selected parameters can collapse to a no-op tie. Retained the compact DAG structure with h0, reduced P(improve=true | ..., h0=false) (most notably from 0.26 to 0.17 for low-risk tuning_or_calibration, lowering the Step-2 profile's predicted probability to ~0.19), slightly tightened P(h0=true | poor/low-novelty), and applied small empirical prior updates on the observed nodes for tuning_or_calibration.",
+          "spec_sha256": "d1d152feed4c204caa46a32b7766bc1a91b48daf577b08516928ae231cd6a185",
+          "status": "ok"
+        },
+        "m3": {
+          "attempts": 1,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 95,
+            "maximum_exact": "4469/5000",
+            "minimum_exact": "99/2500"
+          },
+          "edges": [
+            "change_axis->execution_and_prob_risk",
+            "inductive_fit->h0",
+            "novelty_over_parent->h0",
+            "change_axis->improve",
+            "execution_and_prob_risk->improve",
+            "h0->improve",
+            "change_axis->inductive_fit",
+            "change_axis->novelty_over_parent"
+          ],
+          "file": "model-00-t_3baf446d9b12-m3.freeze.json",
+          "hidden_nodes": 1,
+          "implied_prior": "3599664497/7812500000",
+          "model_version": "google/gemini-4-neon",
+          "provider": "Google",
+          "resumed": true,
+          "revision_note": "Step 3 (adding 48 classical CV features extracted from raw binary leaf images, rated feature_or_image, strong inductive fit, high novelty, moderate risk) achieved a solid log-loss gain of +0.043142, consistent with M_2's forecast (P=0.7152) and confirming that raw image geometry adds genuine complementary signal over the tabular descriptors even under moderate extraction/engineering risk. Retained the well-calibrated single-hidden-variable (h0) DAG without adding extra latent complexity on n=3 observations; modestly increased P(improve=true | feature_or_image, *, h0=true) (especially moderate risk from 0.76 to 0.81, raising the Step-3 profile forecast to ~0.77), nudged P(h0=true | strong, high) slightly from 0.93 to 0.94 after two consecutive strong/high successes, and applied small empirical prior updates on the observed nodes for feature_or_image.",
+          "spec_sha256": "98402e83214d4a57b952a0f0049c525d3d798366962eee0f1045dd4bbe470013",
+          "status": "ok"
+        },
+        "m4": {
+          "attempts": 1,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 106,
+            "maximum_exact": "4469/5000",
+            "minimum_exact": "387/10000"
+          },
+          "edges": [
+            "change_axis->execution_and_prob_risk",
+            "inductive_fit->h0",
+            "novelty_over_parent->h0",
+            "change_axis->improve",
+            "execution_and_prob_risk->improve",
+            "h0->improve",
+            "change_axis->inductive_fit",
+            "change_axis->novelty_over_parent"
+          ],
+          "file": "model-00-t_3baf446d9b12-m4.freeze.json",
+          "hidden_nodes": 1,
+          "implied_prior": "27220143389/62500000000",
+          "model_version": "google/gemini-4-neon",
+          "provider": "Google",
+          "resumed": true,
+          "revision_note": "Step 4 (replacing LogisticRegression with an equal-weighted soft-voting ensemble of LR, KNN, LDA, and HistGradientBoosting, rated model_or_ensemble, moderate inductive fit, high novelty, high risk) suffered a severe log-loss regression (-0.166007), confirming M_3's low forecast (P=0.3295) and highlighting how sharply small-N 99-class multi-class log loss penalizes mismatched probability calibration and high-variance estimators. Retained the parsimonious single-hidden-variable (h0) DAG after 4/4 directionally accurate forecasts; strengthened the penalty for high execution_and_prob_risk (lowering P(improve=true | model_or_ensemble, high, h0=true) from 0.48 to 0.38 and modestly across other high-risk cells), trimmed P(h0=true | moderate, high) from 0.65 to 0.58 (bringing the Step-4 profile forecast from 0.33 to ~0.24), slightly tempered model_or_ensemble moderate/low-risk success rates, and applied minor empirical prior updates on the observed nodes for model_or_ensemble.",
+          "spec_sha256": "93507f2857fc852fbca500917d2ea24ec853b44c44f0dfd0129c0179e691ec85",
+          "status": "ok"
+        }
+      },
+      "t_82990394cfda": {
+        "m0": {
+          "attempts": 1,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 101,
+            "maximum_exact": "1051/1250",
+            "minimum_exact": "107/2500"
+          },
+          "edges": [
+            "parent_headroom->change_lever",
+            "change_lever->h0",
+            "inductive_bias_fit->h0",
+            "validation_rigor->h0",
+            "change_lever->improve",
+            "h0->improve",
+            "parent_headroom->improve",
+            "change_lever->inductive_bias_fit",
+            "change_lever->validation_rigor"
+          ],
+          "file": "model-00-t_82990394cfda-m0.freeze.json",
+          "hidden_nodes": 1,
+          "implied_prior": "86016807/200000000",
+          "model_version": "google/gemini-4-neon",
+          "provider": "Google",
+          "revision_note": "Initial M_0 prior Bayesian network for Leaf Classification (99-class, small-sample multi-class log loss) capturing parent headroom, change lever, inductive bias fit, validation rigor, and latent generalization signal.",
+          "spec_sha256": "5f0557e3a6881c3e57eb91edec87195a8f23aa21b66a1a06273019a67274412a",
+          "status": "ok"
+        },
+        "m1": {
+          "attempts": 1,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 102,
+            "maximum_exact": "1051/1250",
+            "minimum_exact": "107/2500"
+          },
+          "edges": [
+            "parent_headroom->change_lever",
+            "change_lever->h0",
+            "inductive_bias_fit->h0",
+            "validation_rigor->h0",
+            "change_lever->improve",
+            "h0->improve",
+            "parent_headroom->improve",
+            "change_lever->inductive_bias_fit",
+            "change_lever->validation_rigor"
+          ],
+          "file": "model-00-t_82990394cfda-m1.freeze.json",
+          "hidden_nodes": 1,
+          "implied_prior": "55877994327/125000000000",
+          "model_version": "google/gemini-4-neon",
+          "provider": "Google",
+          "revision_note": "Conservative Bayesian update after Step 1: a nonlinear Nystr\u00f6m RBF feature representation (parent_headroom=high, change_lever=feature_or_image, inductive_bias_fit=moderate, validation_rigor=moderate) achieved a positive log-loss gain (+0.030137) against a prior prediction of 0.49. Retained the single latent signal variable h0 and DAG structure to avoid overfitting to N=1, modestly increasing P(h0=true) for moderate/strong feature_or_image (and lightly for nonlinear model_switch) and raising P(improve=true) under high headroom for feature_or_image, shifting the predicted probability for this profile from 0.49 to ~0.58 while applying slight Dirichlet-style updates to observed-node priors.",
+          "spec_sha256": "b3ce669efc04962513a1df9f09e63e153b7161f250933deed963dab0e51f754f",
+          "status": "ok"
+        },
+        "m2": {
+          "attempts": 1,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 101,
+            "maximum_exact": "2189/2500",
+            "minimum_exact": "107/2500"
+          },
+          "edges": [
+            "parent_headroom->change_lever",
+            "change_lever->h0",
+            "inductive_bias_fit->h0",
+            "validation_rigor->h0",
+            "change_lever->improve",
+            "h0->improve",
+            "parent_headroom->improve",
+            "change_lever->inductive_bias_fit",
+            "change_lever->validation_rigor"
+          ],
+          "file": "model-00-t_82990394cfda-m2.freeze.json",
+          "hidden_nodes": 1,
+          "implied_prior": "92180258059/200000000000",
+          "model_version": "google/gemini-4-neon",
+          "provider": "Google",
+          "revision_note": "Conservative Bayesian update after Step 2: out-of-fold single-temperature calibration on the baseline logistic regression (parent_headroom=high, change_lever=reg_calib_tune, inductive_bias_fit=strong, validation_rigor=high) achieved a substantial log-loss gain (+0.07921), closely confirming the M1 prior prediction of 0.8408. Retained the single-latent h0 DAG structure to avoid overfitting with N=2 observations, modestly strengthening P(h0=true) and P(improve=true) for high-rigor/strong reg_calib_tune under high/medium headroom (shifting this profile's predicted P(improve) from 0.8408 to ~0.876) and applying light Dirichlet-style updates to the observed-node priors for parent_headroom=high and reg_calib_tune.",
+          "spec_sha256": "2fcf73da884cf1885100cdc1e9d4e42b007b3ec17a57e4ee2c9dea88ae086910",
+          "status": "ok"
+        },
+        "m3": {
+          "attempts": 1,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 108,
+            "maximum_exact": "13514/15625",
+            "minimum_exact": "157/5000"
+          },
+          "edges": [
+            "parent_headroom->change_lever",
+            "change_lever->h0",
+            "inductive_bias_fit->h0",
+            "change_lever->h1",
+            "validation_rigor->h1",
+            "h0->improve",
+            "h1->improve",
+            "parent_headroom->improve",
+            "change_lever->inductive_bias_fit",
+            "change_lever->validation_rigor"
+          ],
+          "file": "model-00-t_82990394cfda-m3.freeze.json",
+          "hidden_nodes": 2,
+          "implied_prior": "44081004917827/100000000000000",
+          "model_version": "google/gemini-4-neon",
+          "provider": "Google",
+          "revision_note": "Factored latent structure into h0 (discriminative class-separation signal given change_lever and inductive_bias_fit) and h1 (multi-class probability calibration and generalization integrity given change_lever and validation_rigor), reducing latent/target CPT parameters from 60 to 36 while directly explaining Step 3's large log-loss failure (-0.239633) when replacing logistic regression with uncalibrated shrinkage LDA (model_switch, strong, moderate, high). Under M3, P(improve) for Step 3's profile drops from 0.618 to ~0.445 due to low P(h1=true) for uncalibrated/moderate-rigor model switches, while preserving strong predictions for calibrated/high-rigor tuning (Step 2 ~0.865), logistic-head feature transforms (Step 1 ~0.577), and high-rigor calibrated model switches (~0.647). Applied light Dirichlet-style prior updates to observed nodes for Step 3.",
+          "spec_sha256": "2886e8cdd3a45c1c68132f85b3844665b285cb676eb86168eb714734020a5408",
+          "status": "ok"
+        },
+        "m4": {
+          "attempts": 1,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 108,
+            "maximum_exact": "223743/250000",
+            "minimum_exact": "157/5000"
+          },
+          "edges": [
+            "parent_headroom->change_lever",
+            "change_lever->h0",
+            "inductive_bias_fit->h0",
+            "change_lever->h1",
+            "validation_rigor->h1",
+            "h0->improve",
+            "h1->improve",
+            "parent_headroom->improve",
+            "change_lever->inductive_bias_fit",
+            "change_lever->validation_rigor"
+          ],
+          "file": "model-00-t_82990394cfda-m4.freeze.json",
+          "hidden_nodes": 2,
+          "implied_prior": "578631048513/1250000000000",
+          "model_version": "google/gemini-4-neon",
+          "provider": "Google",
+          "revision_note": "Retained M3's factored two-latent DAG (h0: discriminative signal, h1: probability calibration and leak-free generalization) since Step 4's strong log-loss gain (+0.064566 from CV-tuned logistic regularization, predicted 0.8649) closely confirmed M3. Applied incremental Bayesian CPT updates for this second consecutive win under (reg_calib_tune, strong, high, high): increased P(h0=true | reg_calib_tune, strong) from 0.92 to 0.94, P(h1=true | reg_calib_tune, high) from 0.96 to 0.97, and P(improve=true | true, true, high) from 0.95 to 0.96 (raising implied P(improve) for Step 2/4's profile from 0.865 to ~0.895 without overconfidence), along with minor consistent calibration adjustments for feature_or_image/model_switch and light Dirichlet updates to observed-node priors.",
+          "spec_sha256": "5b641606a0399945ebdfa4ba9aa5206936ba6e3507393bd23c4e59ff3960fdf7",
+          "status": "ok"
+        }
+      }
+    },
+    "openai/gpt-6.2-sol": {
+      "t_3baf446d9b12": {
+        "m0": {
+          "attempts": 2,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 36,
+            "maximum_exact": "91/100",
+            "minimum_exact": "1/50"
+          },
+          "edges": [
+            "discrimination_change->improve",
+            "probability_change->improve",
+            "validation_basis->improve",
+            "discrimination_change->probability_change"
+          ],
+          "file": "model-01-t_3baf446d9b12-m0.freeze.json",
+          "hidden_nodes": 0,
+          "implied_prior": "857183/2000000",
+          "model_version": "openai/gpt-6.2-sol",
+          "provider": "OpenAI",
+          "revision_note": "These are judgmental priors, not fitted frequencies. Score every change against the actual immediate parent: tuning the root's fixed regularization can count as a safeguard, but repeating tuning already done by the parent does not. The target is true only for strictly lower evaluated log loss; a validation tie is not directional evidence, and a tie on the final evaluation is not an improvement.",
+          "spec_sha256": "850268e46f4b6e67ca3c187ec30f00b853b21b53620ca166dcf2e54a52b9b226",
+          "status": "ok"
+        },
+        "m1": {
+          "attempts": 1,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 36,
+            "maximum_exact": "91/100",
+            "minimum_exact": "1/50"
+          },
+          "edges": [
+            "discrimination_change->improve",
+            "probability_change->improve",
+            "validation_basis->improve",
+            "discrimination_change->probability_change"
+          ],
+          "file": "model-01-t_3baf446d9b12-m1.freeze.json",
+          "hidden_nodes": 0,
+          "implied_prior": "863357/2000000",
+          "model_version": "openai/gpt-6.2-sol",
+          "provider": "OpenAI",
+          "revision_note": "Cross-validated regularization reduced log loss by 0.065254 against the immediate parent, counting as one success for keeps_signal|guards|weak. A beta-Bernoulli update with prior mean 0.51 and effective sample size 9 raises that row to 0.559. The outcome does not retroactively change the proposal's weak validation rating. One result does not justify changing other rows, edges, or hidden variables; future safeguards are still rated relative to each candidate's actual parent.",
+          "spec_sha256": "9ef2db479f0b5e2be79d8b32a7b55efd06f7fb17ca6e2147faf8f952d95050ed",
+          "status": "ok"
+        },
+        "m2": {
+          "attempts": 1,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 36,
+            "maximum_exact": "91/100",
+            "minimum_exact": "1/50"
+          },
+          "edges": [
+            "discrimination_change->improve",
+            "probability_change->improve",
+            "validation_basis->improve",
+            "discrimination_change->probability_change"
+          ],
+          "file": "model-01-t_3baf446d9b12-m2.freeze.json",
+          "hidden_nodes": 0,
+          "implied_prior": "214238483/500000000",
+          "model_version": "openai/gpt-6.2-sol",
+          "provider": "OpenAI",
+          "revision_note": "Cross-validated regularization improved log loss, while uniform shrinkage tied its immediate parent and therefore did not improve. Both proposals share the keeps_signal|guards|weak ratings. Continuing the beta-Bernoulli update from the original prior mean of 0.51 and effective sample size of 9, one improvement in two trials lowers that row from 0.559 to 0.508182. Two outcomes do not establish diminishing returns or a mechanism-specific effect, so the graph and all other CPT rows remain unchanged.",
+          "spec_sha256": "55e97ba9124cbc91c99a991d81af825c5f04df7218d184279f9c4824a09d1432",
+          "status": "ok"
+        },
+        "m3": {
+          "attempts": 1,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 36,
+            "maximum_exact": "91/100",
+            "minimum_exact": "1/50"
+          },
+          "edges": [
+            "discrimination_change->improve",
+            "probability_change->improve",
+            "validation_basis->improve",
+            "discrimination_change->probability_change"
+          ],
+          "file": "model-01-t_3baf446d9b12-m3.freeze.json",
+          "hidden_nodes": 0,
+          "implied_prior": "215990233/500000000",
+          "model_version": "openai/gpt-6.2-sol",
+          "provider": "OpenAI",
+          "revision_note": "Adding image features improved log loss by 0.043142 relative to the immediate parent. Applying the same beta-Bernoulli update with a prior effective sample size of 9 raises P(improve) for adds_signal|neutral|weak from 0.48 to 0.532. The keeps_signal|guards|weak row remains at 0.508182 because it already accounts for the regularization win and the shrinkage tie, which counts as non-improvement. Three outcomes do not establish a broader calibration shift or justify adding a hidden variable, so the graph and all other CPT rows are unchanged.",
+          "spec_sha256": "d7d27146d1f219ac8fa51e6071780972f0d3432971a35ccb866cbdb42926d79f",
+          "status": "ok"
+        },
+        "m4": {
+          "attempts": 1,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 36,
+            "maximum_exact": "91/100",
+            "minimum_exact": "1/50"
+          },
+          "edges": [
+            "discrimination_change->improve",
+            "probability_change->improve",
+            "validation_basis->improve",
+            "discrimination_change->probability_change"
+          ],
+          "file": "model-01-t_3baf446d9b12-m4.freeze.json",
+          "hidden_nodes": 0,
+          "implied_prior": "107434679/250000000",
+          "model_version": "openai/gpt-6.2-sol",
+          "provider": "OpenAI",
+          "revision_note": "The soft-voting ensemble had a paired gain of -0.166007, so it counts as one non-improvement despite a forecast of 0.61. Using the same beta-Bernoulli update with a prior effective sample size of 9 lowers P(improve) for adds_signal|guards|weak from 0.61 to 0.549. The earlier regularization win, shrinkage tie, and image-feature win are already incorporated. One ensemble failure does not justify a broader calibration shift or a hidden variable, so the graph and all other CPT rows remain unchanged.",
+          "spec_sha256": "f2552ffdc2611b9f1adab9b093c71675f9155709a05766d8cd389688710e0317",
+          "status": "ok"
+        }
+      },
+      "t_82990394cfda": {
+        "m0": {
+          "attempts": 2,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 26,
+            "maximum_exact": "91/100",
+            "minimum_exact": "1/25"
+          },
+          "edges": [
+            "change_fit->improve",
+            "evaluation_evidence->improve",
+            "implementation_risk->improve"
+          ],
+          "file": "model-01-t_82990394cfda-m0.freeze.json",
+          "hidden_nodes": 0,
+          "implied_prior": "339007/800000",
+          "model_version": "openai/gpt-6.2-sol",
+          "provider": "OpenAI",
+          "revision_note": "Probabilities are elicited starting values, not empirical estimates. Use the actual immediate parent, not the root unless it is the parent. The target is strictly lower evaluation log loss; ties are false.",
+          "spec_sha256": "881e78f57e3479aca77f61e4443112b22aa2130e8d595ea83df4899e10d1fd2a",
+          "status": "ok"
+        },
+        "m1": {
+          "attempts": 1,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 26,
+            "maximum_exact": "91/100",
+            "minimum_exact": "1/25"
+          },
+          "edges": [
+            "change_fit->improve",
+            "evaluation_evidence->improve",
+            "implementation_risk->improve"
+          ],
+          "file": "model-01-t_82990394cfda-m1.freeze.json",
+          "hidden_nodes": 0,
+          "implied_prior": "1725923/4000000",
+          "model_version": "openai/gpt-6.2-sol",
+          "provider": "OpenAI",
+          "revision_note": "The Nystr\u00f6m candidate's paired gain of 0.030137 versus its immediate parent counts as one success. Updating the observed plausible|unresolved|moderate row with a Beta prior centered at 0.34 and an effective sample size of 9 raises P(improve) to 0.406. The outcome does not change the pre-experiment evidence rating. One trial does not justify changes to other rows or the network structure. Ties remain non-improvements.",
+          "spec_sha256": "0d7b091f0b448ae371eced40776e9716ad04cb39ea8d7bb4b2f5ad33d1a69f62",
+          "status": "ok"
+        },
+        "m2": {
+          "attempts": 1,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 26,
+            "maximum_exact": "91/100",
+            "minimum_exact": "1/25"
+          },
+          "edges": [
+            "change_fit->improve",
+            "evaluation_evidence->improve",
+            "implementation_risk->improve"
+          ],
+          "file": "model-01-t_82990394cfda-m2.freeze.json",
+          "hidden_nodes": 0,
+          "implied_prior": "1737857/4000000",
+          "model_version": "openai/gpt-6.2-sol",
+          "provider": "OpenAI",
+          "revision_note": "Temperature scaling reduced log loss by 0.07921 versus its immediate parent, counting as one success without changing its pre-experiment evidence rating. Using a Beta prior centered at 0.66 with effective sample size 9 raises P(improve) for targeted|unresolved|low to 0.694. The earlier Nystr\u00f6m success is already reflected in the 0.406 estimate for plausible|unresolved|moderate and is not counted again. Two successes in distinct rows do not justify changing other rows or adding latent structure. Ties remain non-improvements.",
+          "spec_sha256": "e88d9b8374fcc0b53f0dbf43c3bca4b2b27e16ce415d4ec823faed318481a11e",
+          "status": "ok"
+        },
+        "m3": {
+          "attempts": 1,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 26,
+            "maximum_exact": "91/100",
+            "minimum_exact": "1/25"
+          },
+          "edges": [
+            "change_fit->improve",
+            "evaluation_evidence->improve",
+            "implementation_risk->improve"
+          ],
+          "file": "model-01-t_82990394cfda-m3.freeze.json",
+          "hidden_nodes": 0,
+          "implied_prior": "342517/800000",
+          "model_version": "openai/gpt-6.2-sol",
+          "provider": "OpenAI",
+          "revision_note": "Shrinkage LDA had a paired gain of -0.239633, so it contributes one non-improvement without changing its pre-experiment ratings. A Beta prior centered at 0.48 with effective sample size 9 gives an updated P(improve) of 0.432 for plausible|unresolved|low. The earlier Nystr\u00f6m and temperature-scaling successes are already reflected in their respective rows. The three outcomes do not establish a shared calibration or diminishing-returns pattern, so all other CPT entries and the DAG remain unchanged.",
+          "spec_sha256": "64facf494a4d16adee93a7b30f894a2491594f8386501737491af3c979faf3c5",
+          "status": "ok"
+        },
+        "m4": {
+          "attempts": 1,
+          "diagnostics": {
+            "constant_forecast": false,
+            "distinct_probabilities": 26,
+            "maximum_exact": "91/100",
+            "minimum_exact": "1/25"
+          },
+          "edges": [
+            "change_fit->improve",
+            "evaluation_evidence->improve",
+            "implementation_risk->improve"
+          ],
+          "file": "model-01-t_82990394cfda-m4.freeze.json",
+          "hidden_nodes": 0,
+          "implied_prior": "1722413/4000000",
+          "model_version": "openai/gpt-6.2-sol",
+          "provider": "OpenAI",
+          "revision_note": "The regularization search had a paired gain of 0.064566, so it adds one success to targeted|unresolved|low without changing its pre-experiment ratings. Using the same Beta update with an initial mean of 0.66 and effective sample size of 9, the two successes in this row raise P(improve) from 0.694 to 0.722. Earlier outcomes were already incorporated. Four experiments do not establish a broader calibration shift or diminishing returns, so the DAG and all other CPT entries remain unchanged.",
+          "spec_sha256": "5331af411743da14c1a2fe619c06ce53cd879c676120e3753c0883b4de07e874",
+          "status": "ok"
+        }
+      }
+    },
+    "z-ai/glm-5.3": {
+      "t_3baf446d9b12": {
+        "m0": {
+          "attempts": 2,
+          "reason": "invalid_msa_bn_spec",
+          "status": "failed"
+        }
+      },
+      "t_82990394cfda": {
+        "m0": {
+          "attempts": 2,
+          "reason": "invalid_msa_bn_spec",
+          "status": "failed"
+        }
+      }
+    }
+  },
+  "tree_ids": [
+    "t_3baf446d9b12",
+    "t_82990394cfda"
+  ],
+  "usage_summary": {
+    "budget_cap_usd": "30",
+    "by_model": {
+      "anthropic/claude-opus-5.5": {
+        "calls": 84,
+        "completion_tokens": 67688,
+        "cost_usd": "2.676752",
+        "prompt_tokens": 330748,
+        "reasoning_tokens": 37983,
+        "total_tokens": 398436
+      },
+      "google/gemini-4-neon": {
+        "calls": 41,
+        "completion_tokens": 672251,
+        "cost_usd": "10.420233",
+        "prompt_tokens": 112156,
+        "reasoning_tokens": 652020,
+        "total_tokens": 784407
+      },
+      "openai/gpt-6.2-sol": {
+        "calls": 82,
+        "completion_tokens": 49716,
+        "cost_usd": "0.9804264",
+        "prompt_tokens": 194646,
+        "reasoning_tokens": 26929,
+        "total_tokens": 244362
+      },
+      "z-ai/glm-5.3": {
+        "calls": 50,
+        "completion_tokens": 37301,
+        "cost_usd": "0.0601067920",
+        "prompt_tokens": 113696,
+        "reasoning_tokens": 30099,
+        "total_tokens": 150997
+      }
+    },
+    "request_limit": 420,
+    "requests_made": 257,
+    "total_cost_usd": "14.1375181920"
+  },
+  "version": "msa-leaf-run/1"
+}

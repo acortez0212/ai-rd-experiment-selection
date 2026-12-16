@@ -1,9 +1,0 @@
-{
-  "fixture_only": true,
-  "candidate_id": "fixture-candidate-001",
-  "model_id": "fixture/simulated-model",
-  "model_version": "fictional-v1",
-  "provider": "offline-fixture",
-  "ratings": {"plausibility": "high", "execution_risk": "low"},
-  "provenance": "Handwritten responses under rating_rubric_v1; no real LLM call. Identical rating values to the preserved initial fixture."
-}

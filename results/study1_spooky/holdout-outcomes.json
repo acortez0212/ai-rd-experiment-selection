@@ -1,0 +1,152 @@
+{
+  "complete_holdout_pool": true,
+  "provenance": "real_holdout_outcomes_evaluation_only",
+  "rows": [
+    {
+      "candidate_id": "c_72582422934d1c8223d8",
+      "new_log_loss": "0.6048762525320183",
+      "parent_log_loss": "0.4322826399532309",
+      "prompted_direction": "improve"
+    },
+    {
+      "candidate_id": "c_b2dbc077bf595bd9f83c",
+      "new_log_loss": "0.35482615728217887",
+      "parent_log_loss": "0.4322826399532309",
+      "prompted_direction": "improve"
+    },
+    {
+      "candidate_id": "c_191bdeddf61ff299d72c",
+      "new_log_loss": "0.4087383130411036",
+      "parent_log_loss": "0.4322826399532309",
+      "prompted_direction": "improve"
+    },
+    {
+      "candidate_id": "c_fec294b506fe438bae0a",
+      "new_log_loss": "0.42534357589181465",
+      "parent_log_loss": "0.4322826399532309",
+      "prompted_direction": "improve"
+    },
+    {
+      "candidate_id": "c_8d4a2b4ebdceb9b1c03c",
+      "new_log_loss": "0.8139021630997989",
+      "parent_log_loss": "0.6052504807304221",
+      "prompted_direction": "worsen"
+    },
+    {
+      "candidate_id": "c_d20d161e003890a5b53e",
+      "new_log_loss": "0.6179328997316159",
+      "parent_log_loss": "0.6072103343616583",
+      "prompted_direction": "worsen"
+    },
+    {
+      "candidate_id": "c_f8881fc7d3c64ac343dc",
+      "new_log_loss": "0.3303120918320702",
+      "parent_log_loss": "0.35482615728217887",
+      "prompted_direction": "improve"
+    },
+    {
+      "candidate_id": "c_737e604dbbfd8fc30197",
+      "new_log_loss": "0.39893797262646125",
+      "parent_log_loss": "0.35482615728217887",
+      "prompted_direction": "worsen"
+    },
+    {
+      "candidate_id": "c_6a2d351f080db6804808",
+      "new_log_loss": "0.4818200156554359",
+      "parent_log_loss": "0.4087383130411036",
+      "prompted_direction": "worsen"
+    },
+    {
+      "candidate_id": "c_ed7c3623eb2719a76048",
+      "new_log_loss": "0.4368882695749242",
+      "parent_log_loss": "0.4087383130411036",
+      "prompted_direction": "worsen"
+    },
+    {
+      "candidate_id": "c_bc32137b1c16dd0017a0",
+      "new_log_loss": "0.3535108437215885",
+      "parent_log_loss": "0.42534357589181465",
+      "prompted_direction": "improve"
+    },
+    {
+      "candidate_id": "c_27f51e6f2d86b488f26d",
+      "new_log_loss": "0.3968998572142667",
+      "parent_log_loss": "0.42534357589181465",
+      "prompted_direction": "worsen"
+    },
+    {
+      "candidate_id": "c_d0e9483026cb9b328035",
+      "new_log_loss": "0.44125783839511057",
+      "parent_log_loss": "0.43228263999293437",
+      "prompted_direction": "improve"
+    },
+    {
+      "candidate_id": "c_c4cd4a7184f3923db9ef",
+      "new_log_loss": "0.5177130704429996",
+      "parent_log_loss": "0.43228263999293437",
+      "prompted_direction": "improve"
+    },
+    {
+      "candidate_id": "c_71b642cafc283e744087",
+      "new_log_loss": "0.36892532070836603",
+      "parent_log_loss": "0.43228263999293437",
+      "prompted_direction": "improve"
+    },
+    {
+      "candidate_id": "c_7512a68315fc91fd86d8",
+      "new_log_loss": "0.38201796287040907",
+      "parent_log_loss": "0.43228263999293437",
+      "prompted_direction": "improve"
+    },
+    {
+      "candidate_id": "c_bd0156668340c8440a1c",
+      "new_log_loss": "0.44361781459975597",
+      "parent_log_loss": "0.44125783839511057",
+      "prompted_direction": "improve"
+    },
+    {
+      "candidate_id": "c_a73d5c072c4bcdd6f61d",
+      "new_log_loss": "0.5746347654558883",
+      "parent_log_loss": "0.44125783839511057",
+      "prompted_direction": "worsen"
+    },
+    {
+      "candidate_id": "c_ab91e12e28160e9e3f21",
+      "new_log_loss": "0.6173623782055331",
+      "parent_log_loss": "0.5177130704429996",
+      "prompted_direction": "worsen"
+    },
+    {
+      "candidate_id": "c_e39aa2f09d21be6b0859",
+      "new_log_loss": "0.4805119447632379",
+      "parent_log_loss": "0.5177130704429996",
+      "prompted_direction": "worsen"
+    },
+    {
+      "candidate_id": "c_83e8d960f19030c05178",
+      "new_log_loss": "0.39183948172549893",
+      "parent_log_loss": "0.36892532070836603",
+      "prompted_direction": "worsen"
+    },
+    {
+      "candidate_id": "c_f929cfa7329ec43fdd21",
+      "new_log_loss": "0.3530246813225067",
+      "parent_log_loss": "0.36892532070836603",
+      "prompted_direction": "improve"
+    },
+    {
+      "candidate_id": "c_557dd0b1d5659cb7d706",
+      "new_log_loss": "0.42261575550721886",
+      "parent_log_loss": "0.38201796287040907",
+      "prompted_direction": "worsen"
+    },
+    {
+      "candidate_id": "c_3f61798bbc59223aab30",
+      "new_log_loss": "0.4421625541112688",
+      "parent_log_loss": "0.38201796287040907",
+      "prompted_direction": "worsen"
+    }
+  ],
+  "run_manifest_sha256": "e4246de36cd8e77ed17ec8c76ff2c5833a8d12dc55f85b7856ef9c99e838d72d",
+  "split": "holdout"
+}

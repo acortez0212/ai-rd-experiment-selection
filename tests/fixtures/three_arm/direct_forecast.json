@@ -1,9 +1,0 @@
-{
-  "fixture_only": true,
-  "candidate_id": "fixture-candidate-001",
-  "model_id": "fixture/simulated-model",
-  "model_version": "fictional-v1",
-  "provider": "offline-fixture",
-  "probability": 0.65,
-  "provenance": "Handwritten direct forecast from the blind proposal; distinct from the original rating-only aggregation fixture. No real model call."
-}
