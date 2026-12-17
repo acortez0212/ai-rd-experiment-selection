@@ -17,17 +17,12 @@ __pycache__/
 .venv/
 .DS_Store
 
-# Draft LaTeX manuscript and compiled PDFs.
-/paper/
-*.tex
-*.bib
-*.sty
-*.bst
+# LaTeX build artifacts (keep paper/*.tex, *.bib, *.sty, *.bst, and main.pdf tracked).
 *.bbl
 *.blg
 *.aux
+*.log
 *.out
 *.fls
 *.fdb_latexmk
 *.synctex.gz
-*.pdf
