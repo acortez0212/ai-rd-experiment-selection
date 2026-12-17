@@ -17,7 +17,13 @@ __pycache__/
 .venv/
 .DS_Store
 
-# LaTeX build artifacts (keep paper/*.tex, *.bib, *.sty, *.bst, and main.pdf tracked).
+# Track only the compiled paper PDF; ignore LaTeX sources and build artifacts.
+/paper/*
+!/paper/main.pdf
+*.tex
+*.bib
+*.sty
+*.bst
 *.bbl
 *.blg
 *.aux
